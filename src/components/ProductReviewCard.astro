@@ -1,0 +1,123 @@
+---
+import type { Product } from '../lib/data';
+import { getCategory, getTag, reviewUrl, tagUrl } from '../lib/data';
+import ProductImage from './ProductImage.astro';
+import CtaButton from './CtaButton.astro';
+import UnitValue from './UnitValue.astro';
+import UnitToggle from './UnitToggle.astro';
+import { formatDate, formatPrice, formatRating, formatSpecDual, ratingLabel } from '../lib/format';
+
+interface Props {
+  product: Product;
+  rank?: number;
+  from?: string;
+  showModelPageLink?: boolean;
+}
+const { product: p, rank, from, showModelPageLink = true } = Astro.props;
+const category = getCategory(p.category);
+const specRows = (category?.specFields ?? [])
+  .map((f) => ({ label: f.label, dual: formatSpecDual(f, p.specs[f.key]) }))
+  .filter((r) => r.dual.imperial !== '—');
+const tags = p.tags.map((t) => getTag(t)).filter((t) => t !== undefined);
+---
+
+<article class="review-card" id={`model-${p.id}`} aria-labelledby={`title-${p.id}`}>
+  <div class="review-top">
+    {rank && <span class:list={['rank', `rank-${rank}`]}>#{rank}</span>}
+    <span class="badge badge-code">{p.modelCode}</span>
+    <span class="score">
+      <b>{formatRating(p.rating)}</b><small>/10 · {ratingLabel(p.rating)}</small>
+    </span>
+    <span class="badge badge-feature">🏅 {p.badge}</span>
+  </div>
+
+  <div class="review-body">
+    <div class="review-aside">
+      <ProductImage src={p.image} alt={p.imageAlt} />
+      <div class="review-price">
+        <span class="price">{formatPrice(p.price)}</span>
+        <small>Typical street price</small>
+      </div>
+      <CtaButton product={p} from={from} label="Check price" showSecondary />
+      <div class="secondary-actions">
+        {showModelPageLink && <a class="link-secondary" href={reviewUrl(p.id)}>Specs &amp; details →</a>}
+        <a class="link-secondary" href={`/compare/?models=${p.id}`}>Compare ⇄</a>
+      </div>
+      <small class="muted">Updated: {formatDate(p.updatedAt)}</small>
+    </div>
+
+    <div>
+      <h3 class="review-title" id={`title-${p.id}`}>
+        {showModelPageLink ? <a href={reviewUrl(p.id)}>{p.name}</a> : p.name}
+      </h3>
+      <p class="muted" style="margin:2px 0 14px">
+        Brand: {p.brand}{category && ` · ${category.name}`}
+      </p>
+
+      <div class="best-for">
+        <strong>Best for</strong>
+        <p>{p.bestFor}</p>
+      </div>
+
+      <div class="review-summary" style="margin-top:14px">
+        {p.summaryParagraphs.map((para) => <p>{para}</p>)}
+      </div>
+
+      <div class="pc-grid">
+        <div class="pc-box pc-pros">
+          <h4>What we like</h4>
+          <ul>{p.pros.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <div class="pc-box pc-cons">
+          <h4>What could be better</h4>
+          <ul>{p.cons.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        {
+          p.notFor.length > 0 && (
+            <div class="pc-box pc-not">
+              <h4>Not ideal if…</h4>
+              <ul>
+                {p.notFor.map((x) => (
+                  <li>{x}</li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </div>
+
+      {
+        specRows.length > 0 && (
+          <div>
+            <div class="spec-table-head">
+              <h4>Key Specifications</h4>
+              <UnitToggle compact />
+            </div>
+            <table class="spec-table">
+              <tbody>
+                {specRows.map((r) => (
+                  <tr>
+                    <th scope="row">{r.label}</th>
+                    <td><UnitValue value={r.dual} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )
+      }
+
+      {
+        tags.length > 0 && (
+          <div class="tag-row" style="margin-top:14px">
+            {tags.map((t) => (
+              <a class="pill pill-sm" href={tagUrl(t!.slug)}>
+                #{t!.label}
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </div>
+</article>

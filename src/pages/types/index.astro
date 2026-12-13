@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getCategories, getProductsByCategory, categoryUrl } from '../../lib/data';
+const categories = getCategories();
+---
+
+<BaseLayout title="Shop Wheelchairs by Type" description="Browse wheelchairs by type: Lightweight & Folding, Electric / Power, Transport Chairs, Heavy-Duty & Bariatric, and Reclining & Tilt." activeNav="types">
+  <div class="container">
+    <header class="article-head">
+      <Breadcrumbs items={[{ label: 'Shop by Type' }]} />
+      <h1>Shop Wheelchairs by Type</h1>
+      <div class="lead"><p>Pick the wheelchair category that matches your mobility routine, caregiver needs, and home environment.</p></div>
+    </header>
+    <section class="section" style="padding-top:8px">
+      <div class="card-grid">
+        {
+          categories.map((c) => (
+            <a class="cat-card" href={categoryUrl(c.slug)}>
+              <span class="cat-icon" aria-hidden="true">{c.icon}</span>
+              <h3>{c.name}</h3>
+              <p>{c.description}</p>
+              <span class="more">{getProductsByCategory(c.slug).length} models reviewed →</span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+

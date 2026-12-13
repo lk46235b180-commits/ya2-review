@@ -1,0 +1,12 @@
+---
+import ArticleView from '../../components/ArticleView.astro';
+import { getArticlesByType, type Article } from '../../lib/data';
+
+export function getStaticPaths() {
+  return getArticlesByType('comparison').map((article) => ({ params: { slug: article.slug }, props: { article } }));
+}
+const { article } = Astro.props as { article: Article };
+---
+
+<ArticleView article={article} />
+

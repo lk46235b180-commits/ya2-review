@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import TopSummaryGrid from './TopSummaryGrid.astro';
+import MethodologyBox from './MethodologyBox.astro';
+import ProductReviewCard from './ProductReviewCard.astro';
+import ComparisonTable from './ComparisonTable.astro';
+import FaqAccordion from './FaqAccordion.astro';
+import RelatedArticles from './RelatedArticles.astro';
+import MobileStickyCta from './MobileStickyCta.astro';
+import type { Article } from '../lib/data';
+import {
+  UNIVERSAL_SPEC_FIELDS,
+  articleUrl,
+  categoryUrl,
+  getCategories,
+  getCategory,
+  getProductsByIds,
+  getRelatedArticles,
+} from '../lib/data';
+import { formatDate } from '../lib/format';
+import { SITE } from '../site';
+
+interface Props {
+  article: Article;
+}
+const { article } = Astro.props;
+const category = article.category === 'all' ? undefined : getCategory(article.category);
+const products = getProductsByIds(article.products);
+const related = getRelatedArticles(article);
+const allCategories = getCategories();
+const isCompare = article.type === 'comparison';
+const from = article.slug;
+const specFields = category ? category.specFields : UNIVERSAL_SPEC_FIELDS;
+const faq = [...article.faq, ...(category?.faq.filter((f) => !article.faq.some((x) => x.q === f.q)) ?? [])];
+const site = Astro.site ?? Astro.url;
+
+const crumbs = [
+  isCompare ? { label: 'Compare', href: '/compare/' } : { label: 'Best Wheelchairs', href: '/best/' },
+  ...(category ? [{ label: category.name, href: categoryUrl(category.slug) }] : []),
+  { label: article.title },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.title,
+    description: article.description,
+    datePublished: article.publishedAt,
+    dateModified: article.updatedAt,
+    author: { '@type': 'Organization', name: article.author },
+    publisher: { '@type': 'Organization', name: SITE.name },
+    mainEntityOfPage: new URL(articleUrl(article), site).toString(),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: article.title,
+    itemListElement: products.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: p.name,
+      url: new URL(`${articleUrl(article)}#model-${p.id}`, site).toString(),
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={article.title}
+  description={article.description}
+  image={products[0]?.image}
+  jsonLd={jsonLd}
+  activeNav={isCompare ? 'compare' : 'best'}
+>
+  <div class="container">
+    <header class="article-head">
+      <Breadcrumbs items={crumbs} />
+      <h1>{article.title}</h1>
+      <div class="article-meta">
+        <span>✍️ {article.author}</span>
+        <span>🗓️ Updated {formatDate(article.updatedAt)}</span>
+        <span>♿ {products.length} wheelchairs compared</span>
+        {article.methodology.hours && <span>⏱️ {article.methodology.hours}+ hours tested</span>}
+      </div>
+      <div class="disclosure">
+        <span aria-hidden="true">ℹ️</span>
+        <p>
+          <strong>Affiliate disclosure:</strong> We earn a small commission if you buy through our links, at no extra cost to you.
+          This never affects our rankings. <a href="#affiliate-disclosure">How we choose &amp; test</a>.
+        </p>
+      </div>
+      <div class="lead">{article.introParagraphs.map((p) => <p>{p}</p>)}</div>
+      <nav class="toc" aria-label="On this page">
+        <a class="pill pill-sm" href="#top-picks">Top Picks</a>
+        <a class="pill pill-sm" href="#comparison-table">Comparison Table</a>
+        <a class="pill pill-sm" href="#detailed-reviews">Detailed Reviews</a>
+        <a class="pill pill-sm" href="#methodology">How We Choose</a>
+        {article.considered.length > 0 && <a class="pill pill-sm" href="#other-models">Other Models</a>}
+        {faq.length > 0 && <a class="pill pill-sm" href="#faq">FAQ</a>}
+      </nav>
+    </header>
+
+    <TopSummaryGrid products={products} from={from} title={isCompare ? 'Quick Verdict' : 'Top Picks at a Glance'} />
+
+    <ComparisonTable
+      products={products}
+      fields={specFields}
+      from={from}
+      title={isCompare ? 'Head-to-Head Spec Comparison' : 'Quick Comparison Table'}
+    />
+
+    <section class="section" aria-labelledby="detailed-reviews">
+      <div class="section-head">
+        <h2 id="detailed-reviews">Model-by-Model Detailed Reviews</h2>
+      </div>
+      <div class="review-list">
+        {products.map((p, i) => <ProductReviewCard product={p} rank={i + 1} from={from} />)}
+      </div>
+    </section>
+
+    <MethodologyBox
+      summary={article.methodology.summary}
+      criteria={article.methodology.criteria}
+      hours={article.methodology.hours}
+      productCount={products.length}
+    />
+
+    {
+      article.considered.length > 0 && (
+        <section class="section" aria-labelledby="other-models" style="padding-top:8px">
+          <div class="considered-box">
+            <h2 id="other-models">Other models we considered</h2>
+            <p class="muted">Solid alternatives that came close to making this list—or fit narrower needs:</p>
+            <ul class="considered-list">
+              {article.considered.map((item) => (
+                <li>
+                  <strong>{item.name}</strong>
+                  <p>{item.reason}</p>
+                </li>
+              ))}
+            </ul>
+            <div class="pill-group" style="margin-top:16px">
+              {allCategories.map((c) => (
+                <a class="pill pill-sm" href={categoryUrl(c.slug)}>
+                  {c.icon} Browse {c.name} →
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    <FaqAccordion items={faq} />
+
+    <RelatedArticles articles={related} title="Keep reading" />
+  </div>
+
+  {products[0] && <MobileStickyCta product={products[0]} from={from} />}
+</BaseLayout>

@@ -1,0 +1,219 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import RelatedArticles from '../../components/RelatedArticles.astro';
+import ComparisonTable from '../../components/ComparisonTable.astro';
+import UnitToggle from '../../components/UnitToggle.astro';
+import {
+  UNIVERSAL_SPEC_FIELDS,
+  getArticlesByType,
+  getCategories,
+  getProducts,
+  getProductsByCategory,
+  categoryUrl,
+  goUrl,
+  reviewUrl,
+} from '../../lib/data';
+import { formatPrice, formatRating, formatSpecDual } from '../../lib/format';
+
+const comparisons = getArticlesByType('comparison');
+const categories = getCategories();
+const allProducts = getProducts();
+
+const compareData = allProducts.map((p) => {
+  const specs: Record<string, { imp: string; met: string; raw?: number }> = {};
+  for (const f of UNIVERSAL_SPEC_FIELDS) {
+    const dual = formatSpecDual(f, p.specs[f.key]);
+    specs[f.key] = {
+      imp: dual.imperial,
+      met: dual.metric,
+      raw: typeof p.specs[f.key] === 'number' ? Number(p.specs[f.key]) : undefined,
+    };
+  }
+  return {
+    id: p.id,
+    name: p.name,
+    modelCode: p.modelCode,
+    badge: p.badge,
+    image: p.image,
+    imageAlt: p.imageAlt,
+    bestFor: p.bestFor,
+    price: p.price,
+    priceText: formatPrice(p.price),
+    rating: p.rating,
+    ratingText: `${formatRating(p.rating)}/10`,
+    reviewHref: reviewUrl(p.id),
+    goHref: goUrl(p, 'compare-tool'),
+    specs,
+  };
+});
+const fieldMeta = UNIVERSAL_SPEC_FIELDS.map((f) => ({ key: f.key, label: f.label, better: f.better }));
+---
+
+<BaseLayout title="Compare Wheelchairs Side by Side" description="Pick any 2 to 4 wheelchairs to compare weights, capacities, seat widths, battery range, and prices in Imperial or Metric units." activeNav="compare">
+  <div class="container">
+    <header class="article-head">
+      <Breadcrumbs items={[{ label: 'Compare' }]} />
+      <h1>⚖️ Compare Wheelchairs Side by Side</h1>
+      <div class="lead"><p>Pick up to four wheelchairs below to compare verified specs side by side, or jump into our head-to-head comparison guides.</p></div>
+    </header>
+
+    <section class="section" aria-labelledby="interactive-compare" style="padding-top:16px">
+      <div class="section-head">
+        <div>
+          <h2 id="interactive-compare">Interactive Wheelchair Comparison Tool</h2>
+          <p>Switch models anytime—URL updates automatically so you can share your comparison.</p>
+        </div>
+        <UnitToggle compact />
+      </div>
+
+      <div class="compare-picker" data-compare-tool>
+        <div class="compare-picker-grid">
+          {
+            [0, 1, 2, 3].map((slot) => (
+              <label>
+                Model {slot + 1}{slot >= 2 ? ' (optional)' : ''}
+                <select class="sort-select" data-slot={slot}>
+                  {slot >= 2 && <option value="">— None —</option>}
+                  {allProducts.map((p) => (
+                    <option value={p.id}>{p.name} ({formatPrice(p.price)})</option>
+                  ))}
+                </select>
+              </label>
+            ))
+          }
+        </div>
+      </div>
+
+      <p class="compare-hint">← Swipe horizontally to compare all columns →</p>
+      <div class="compare-wrap" tabindex="0" role="region" aria-label="Interactive wheelchair comparison">
+        <table class="compare" id="live-compare-table">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <RelatedArticles articles={comparisons} title="Curated Head-to-Head Comparisons" />
+
+    {
+      categories.map((c) => (
+        <ComparisonTable
+          products={getProductsByCategory(c.slug)}
+          fields={c.specFields}
+          from="compare"
+          id={`compare-${c.slug}`}
+          title={`${c.icon} Compare ${c.name} Wheelchairs`}
+          anchor={false}
+        />
+      ))
+    }
+    <p class="muted">
+      Want to filter by tags instead? Explore by type:
+      {categories.map((c, i) => <>{i > 0 && ', '}<a href={categoryUrl(c.slug)}>{c.name}</a></>)}.
+    </p>
+  </div>
+
+  <script is:inline define:vars={{ compareData, fieldMeta }}>
+    (function () {
+      var byId = {};
+      compareData.forEach(function (p) { byId[p.id] = p; });
+      var selects = Array.prototype.slice.call(document.querySelectorAll('[data-compare-tool] select[data-slot]'));
+      var table = document.getElementById('live-compare-table');
+      if (!table || !selects.length) return;
+
+      var defaults = ['karman-s-ergo-115', 'pride-jazzy-carbon', 'medline-ultralight-transport', ''];
+      var qs = new URLSearchParams(location.search);
+      var fromUrl = (qs.get('models') || '').split(',').filter(function (id) { return Boolean(byId[id]); });
+
+      var initial = defaults.slice();
+      if (fromUrl.length === 1) {
+        initial[0] = fromUrl[0];
+        initial[1] = compareData.find(function (p) { return p.id !== fromUrl[0]; }).id;
+        initial[2] = '';
+        initial[3] = '';
+      } else if (fromUrl.length >= 2) {
+        initial = [fromUrl[0] || '', fromUrl[1] || '', fromUrl[2] || '', fromUrl[3] || ''];
+      }
+      selects.forEach(function (sel, i) { sel.value = initial[i] || ''; });
+
+      function esc(str) {
+        return String(str).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      function bestSet(list, getter, better) {
+        if (!better || list.length < 2) return {};
+        var nums = list.map(function (p) { return { id: p.id, v: getter(p) }; }).filter(function (x) { return typeof x.v === 'number' && !isNaN(x.v); });
+        if (nums.length < 2) return {};
+        var target = better === 'higher'
+          ? Math.max.apply(null, nums.map(function (x) { return x.v; }))
+          : Math.min.apply(null, nums.map(function (x) { return x.v; }));
+        var out = {};
+        nums.forEach(function (x) { if (x.v === target) out[x.id] = true; });
+        return out;
+      }
+
+      function render() {
+        var seen = {};
+        var chosen = [];
+        selects.forEach(function (sel) {
+          var id = sel.value;
+          if (id && byId[id] && !seen[id]) { seen[id] = true; chosen.push(byId[id]); }
+        });
+        if (!chosen.length) return;
+
+        var url = new URL(location.href);
+        url.searchParams.set('models', chosen.map(function (p) { return p.id; }).join(','));
+        history.replaceState(null, '', url);
+
+        var thead = '<tr><th scope="col"><span class="sr-only">Spec</span></th>' + chosen.map(function (p) {
+          return '<th scope="col"><div class="compare-prod">' +
+            '<div class="media media-square"><img src="' + esc(p.image) + '" alt="' + esc(p.imageAlt) + '" width="800" height="600" loading="lazy" /></div>' +
+            '<a class="name" href="' + esc(p.reviewHref) + '">' + esc(p.name) + '</a>' +
+            '<span class="badge badge-feature">' + esc(p.badge) + '</span>' +
+            '</div></th>';
+        }).join('') + '</tr>';
+
+        var bestPrice = bestSet(chosen, function (p) { return p.price; }, 'lower');
+        var bestRating = bestSet(chosen, function (p) { return p.rating; }, 'higher');
+
+        var rows = [];
+        rows.push('<tr><th scope="row">Best for</th>' + chosen.map(function (p) {
+          return '<td style="font-size:.84rem;text-align:left">' + esc(p.bestFor) + '</td>';
+        }).join('') + '</tr>');
+        rows.push('<tr><th scope="row">Rating</th>' + chosen.map(function (p) {
+          return '<td class="' + (bestRating[p.id] ? 'is-best' : '') + '">' + esc(p.ratingText) + '</td>';
+        }).join('') + '</tr>');
+        rows.push('<tr><th scope="row">Typical Price</th>' + chosen.map(function (p) {
+          return '<td class="' + (bestPrice[p.id] ? 'is-best' : '') + '">' + esc(p.priceText) + '</td>';
+        }).join('') + '</tr>');
+
+        fieldMeta.forEach(function (f) {
+          var any = chosen.some(function (p) { return p.specs[f.key] && p.specs[f.key].imp !== '—'; });
+          if (!any) return;
+          var best = bestSet(chosen, function (p) { return p.specs[f.key] ? p.specs[f.key].raw : undefined; }, f.better);
+          rows.push('<tr><th scope="row">' + esc(f.label) + '</th>' + chosen.map(function (p) {
+            var s = p.specs[f.key] || { imp: '—', met: '—' };
+            var cell = s.imp !== s.met
+              ? '<span class="u-imp">' + esc(s.imp) + '</span><span class="u-met">' + esc(s.met) + '</span>'
+              : esc(s.imp);
+            return '<td class="' + (best[p.id] ? 'is-best' : '') + '">' + cell + '</td>';
+          }).join('') + '</tr>');
+        });
+
+        rows.push('<tr><th scope="row">Price &amp; Stock</th>' + chosen.map(function (p) {
+          return '<td><a class="btn btn-cta btn-sm btn-block" href="' + esc(p.goHref) + '" rel="sponsored nofollow noopener" target="_blank">Check price →</a></td>';
+        }).join('') + '</tr>');
+
+        table.querySelector('thead').innerHTML = thead;
+        table.querySelector('tbody').innerHTML = rows.join('');
+      }
+
+      selects.forEach(function (sel) { sel.addEventListener('change', render); });
+      render();
+    })();
+  </script>
+</BaseLayout>
+

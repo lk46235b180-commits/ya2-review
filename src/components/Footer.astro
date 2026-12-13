@@ -1,0 +1,45 @@
+---
+import { SITE } from '../site';
+import { getCategories, getArticlesByType, articleUrl, categoryUrl, tagUrl } from '../lib/data';
+const categories = getCategories();
+const comparisons = getArticlesByType('comparison').slice(0, 4);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="/" class="logo"><img src="/favicon.svg" alt="" class="logo-mark" width="32" height="32" /> {SITE.name}</a>
+      <p style="margin-top:12px">{SITE.description}</p>
+      <p><small>Affiliate disclosure: When you buy through links on our site, we may earn an affiliate commission at no extra cost to you. <a href="/how-we-choose/#affiliate">Learn more</a>.</small></p>
+    </div>
+    <div>
+      <h3>Wheelchair Types</h3>
+      <ul>
+        {categories.map((c) => <li><a href={categoryUrl(c.slug)}>{c.name}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h3>Guides & Comparisons</h3>
+      <ul>
+        <li><a href="/best/">Best Wheelchairs</a></li>
+        <li><a href="/compare/">Interactive Compare Tool</a></li>
+        {comparisons.map((a) => <li><a href={articleUrl(a)}>{a.title.split(':')[0]}</a></li>)}
+        <li><a href={tagUrl('under-1000')}>Wheelchairs Under $1,000</a></li>
+        <li><a href={tagUrl('under-25-lbs')}>Wheelchairs Under 25 lbs</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>About {SITE.name}</h3>
+      <ul>
+        <li><a href="/how-we-choose/">How We Choose & Test</a></li>
+        <li><a href="/how-we-choose/#affiliate">Affiliate Transparency</a></li>
+        <li><a href="/reviews/">All Wheelchair Reviews</a></li>
+        <li><a href="/use-cases/">Shop by Use Case</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">© {year} {SITE.name}. Prices, availability, and airline battery rules may change—always confirm specs with the retailer or carrier before purchasing.</div>
+  </div>
+</footer>

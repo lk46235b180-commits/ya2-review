@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../site';
+---
+
+<BaseLayout title="How We Choose, Test & Disclose Affiliates" description={`Learn how ${SITE.name} evaluates wheelchairs, measures real-world specs, and maintains editorial independence.`}>
+  <div class="container">
+    <header class="article-head">
+      <Breadcrumbs items={[{ label: 'How We Choose' }]} />
+      <h1>How We Choose &amp; Test Wheelchairs</h1>
+    </header>
+    <div class="prose">
+      <h2>1. Real-World Selection</h2>
+      <p>We shortlist widely available wheelchairs from reputable mobility manufacturers with reliable warranty support and replacement parts across North America, Europe, and international markets. We focus on models with proven safety ratings and clear documentation.</p>
+      <h2>2. Hands-On Evaluation</h2>
+      <p>Manufacturer spec sheets rarely tell the whole story. We verify scale weight (both complete and stripped of footrests or batteries), folded trunk dimensions, indoor turning radius through tight 28–30 inch doorways, outdoor sidewalk vibration, and caregiver brake control on ramps.</p>
+      <h2>3. Scoring Breakdown</h2>
+      <ul>
+        <li><strong>Everyday comfort &amp; ergonomics:</strong> 35%</li>
+        <li><strong>Portability, weight &amp; folding ease:</strong> 25%</li>
+        <li><strong>Build quality, safety &amp; warranty:</strong> 20%</li>
+        <li><strong>Long-term value for money:</strong> 20%</li>
+      </ul>
+      <p>Scores out of 10 are calibrated <strong>within each wheelchair category</strong>, so a 9.1 transport chair is judged against other transport chairs rather than heavy-duty bariatric models.</p>
+      <h2 id="affiliate">4. Affiliate Transparency Policy</h2>
+      <p>{SITE.name} is reader-supported. Many “Check price” links are affiliate links tagged with <code>rel="sponsored"</code>. When you purchase through those links, we may earn a commission from the retailer at <strong>zero extra cost to you</strong>.</p>
+      <p>Affiliate rates never influence which wheelchairs make our lists or how they rank. We do not accept paid placements, and every review calls out limitations and who should skip that model.</p>
+      <h2>5. Medical &amp; Sizing Note</h2>
+      <p>Our guides help compare hardware, weights, and everyday usability, but they are not a substitute for an occupational therapist (OT) or physical therapist seating evaluation—especially for full-time complex rehab seating or pressure-injury prevention.</p>
+    </div>
+  </div>
+</BaseLayout>
+

@@ -1,0 +1,158 @@
+---
+import type { Category, Product, Tag } from '../lib/data';
+import { TAG_GROUP_LABELS } from '../lib/data';
+import ProductGridCard from './ProductGridCard.astro';
+import UnitToggle from './UnitToggle.astro';
+
+interface Props {
+  products: Product[];
+  tags: Tag[];
+  categories?: Category[];
+  from?: string;
+  showCategory?: boolean;
+}
+const { products, tags, categories = [], from, showCategory = false } = Astro.props;
+const groups = (Object.keys(TAG_GROUP_LABELS) as (keyof typeof TAG_GROUP_LABELS)[])
+  .map((g) => ({ label: TAG_GROUP_LABELS[g], tags: tags.filter((t) => t.group === g) }))
+  .filter((g) => g.tags.length > 0);
+---
+
+<div class="filterable" data-filterable>
+  <div class="filter-panel">
+    <div class="filter-top">
+      <span class="filter-count" aria-live="polite"><span data-count>{products.length}</span> wheelchairs</span>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <UnitToggle compact />
+        <label>
+          <span class="sr-only">Sort wheelchairs</span>
+          <select class="sort-select" data-sort>
+            <option value="rating">Highest Rated</option>
+            <option value="weight-asc">Lightest First</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    {
+      categories.length > 0 && (
+        <div class="pill-group" role="group" aria-label="Filter by wheelchair type">
+          <span class="pill-group-label">Wheelchair Type</span>
+          <button type="button" class="pill is-active" aria-pressed="true" data-cat="">All Types</button>
+          {categories.map((c) => (
+            <button type="button" class="pill" aria-pressed="false" data-cat={c.slug}>
+              {c.icon} {c.name}
+            </button>
+          ))}
+        </div>
+      )
+    }
+
+    <div class="pill-group" role="group" aria-label="Reset tag filters">
+      <button type="button" class="pill is-active" aria-pressed="true" data-filter="">All Features</button>
+    </div>
+    {
+      groups.map((g) => (
+        <div class="pill-group" role="group" aria-label={g.label}>
+          <span class="pill-group-label">{g.label}</span>
+          {g.tags.map((t) => (
+            <button type="button" class="pill" aria-pressed="false" data-filter={t.slug}>
+              {t.label}
+            </button>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="prod-grid" data-grid>
+    {products.map((p) => <ProductGridCard product={p} from={from} showCategory={showCategory} />)}
+  </div>
+  <p class="empty-state" data-empty hidden>No wheelchairs match all selected filters. Try clearing one or more tags above.</p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-filterable]').forEach((root) => {
+    const tagPills = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const catPills = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-cat]'));
+    const grid = root.querySelector<HTMLElement>('[data-grid]')!;
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('.prod-card'));
+    const countEl = root.querySelector('[data-count]');
+    const emptyEl = root.querySelector<HTMLElement>('[data-empty]');
+    const sortEl = root.querySelector<HTMLSelectElement>('[data-sort]');
+    const activeTags = new Set<string>();
+    let activeCat = '';
+
+    const params = new URLSearchParams(location.search);
+    (params.get('filter') ?? '').split(',').filter(Boolean).forEach((t) => {
+      if (tagPills.some((p) => p.dataset.filter === t)) activeTags.add(t);
+    });
+    const paramCat = params.get('type') ?? '';
+    if (paramCat && catPills.some((p) => p.dataset.cat === paramCat)) activeCat = paramCat;
+    if (sortEl && params.get('sort')) sortEl.value = params.get('sort')!;
+
+    const syncUrl = () => {
+      const url = new URL(location.href);
+      activeTags.size ? url.searchParams.set('filter', [...activeTags].join(',')) : url.searchParams.delete('filter');
+      activeCat ? url.searchParams.set('type', activeCat) : url.searchParams.delete('type');
+      sortEl && sortEl.value !== 'rating' ? url.searchParams.set('sort', sortEl.value) : url.searchParams.delete('sort');
+      history.replaceState(null, '', url);
+    };
+
+    const apply = () => {
+      let shown = 0;
+      cards.forEach((card) => {
+        const tags = (card.dataset.tags ?? '').split(' ');
+        const okTag = [...activeTags].every((t) => tags.includes(t));
+        const okCat = !activeCat || card.dataset.category === activeCat;
+        const ok = okTag && okCat;
+        card.hidden = !ok;
+        if (ok) shown++;
+      });
+      tagPills.forEach((p) => {
+        const on = p.dataset.filter === '' ? activeTags.size === 0 : activeTags.has(p.dataset.filter!);
+        p.classList.toggle('is-active', on);
+        p.setAttribute('aria-pressed', String(on));
+      });
+      catPills.forEach((p) => {
+        const on = (p.dataset.cat ?? '') === activeCat;
+        p.classList.toggle('is-active', on);
+        p.setAttribute('aria-pressed', String(on));
+      });
+      if (countEl) countEl.textContent = String(shown);
+      if (emptyEl) emptyEl.hidden = shown > 0;
+
+      const mode = sortEl?.value ?? 'rating';
+      const num = (el: HTMLElement, k: string) => Number(el.dataset[k] ?? 0);
+      [...cards]
+        .sort((a, b) => {
+          if (mode === 'weight-asc') return num(a, 'weight') - num(b, 'weight');
+          if (mode === 'price-asc') return num(a, 'price') - num(b, 'price');
+          if (mode === 'price-desc') return num(b, 'price') - num(a, 'price');
+          if (mode === 'name') return (a.dataset.name ?? '').localeCompare(b.dataset.name ?? '', 'en');
+          return num(b, 'rating') - num(a, 'rating');
+        })
+        .forEach((c) => grid.appendChild(c));
+      syncUrl();
+    };
+
+    tagPills.forEach((p) =>
+      p.addEventListener('click', () => {
+        const t = p.dataset.filter!;
+        if (t === '') activeTags.clear();
+        else activeTags.has(t) ? activeTags.delete(t) : activeTags.add(t);
+        apply();
+      }),
+    );
+    catPills.forEach((p) =>
+      p.addEventListener('click', () => {
+        activeCat = p.dataset.cat ?? '';
+        apply();
+      }),
+    );
+    sortEl?.addEventListener('change', apply);
+    apply();
+  });
+</script>

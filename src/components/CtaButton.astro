@@ -1,0 +1,32 @@
+---
+import type { Product } from '../lib/data';
+import { goUrl } from '../lib/data';
+
+interface Props {
+  product: Product;
+  from?: string;
+  label?: string;
+  size?: 'sm' | 'md';
+  block?: boolean;
+  showSecondary?: boolean;
+}
+const { product, from, label, size = 'md', block = true, showSecondary = false } = Astro.props;
+const text = label ?? 'Check price';
+---
+
+<a
+  class:list={['btn', 'btn-cta', { 'btn-block': block, 'btn-sm': size === 'sm' }]}
+  href={goUrl(product, from)}
+  rel="sponsored nofollow noopener"
+  target="_blank"
+  data-aff={product.id}
+>
+  {text} <span class="arrow" aria-hidden="true">→</span>
+</a>
+{
+  showSecondary && product.affiliate.secondary && (
+    <a class="link-secondary" href={goUrl(product, from, true)} rel="sponsored nofollow noopener" target="_blank">
+      {product.affiliate.secondary.label} ↗
+    </a>
+  )
+}

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FilterableProducts from '../../components/FilterableProducts.astro';
+import { getCategories, getProducts, getUsedTags } from '../../lib/data';
+
+const products = getProducts();
+const categories = getCategories();
+const tags = getUsedTags(products);
+---
+
+<BaseLayout title="All Wheelchair Reviews" description="Browse and filter every wheelchair we have tested by type, weight, price, and use case." activeNav="reviews">
+  <div class="container">
+    <header class="article-head">
+      <Breadcrumbs items={[{ label: 'Reviews' }]} />
+      <h1>All Wheelchair Reviews</h1>
+      <div class="lead"><p>Filter across all {products.length} tested wheelchairs by category, weight under 25 lbs, budget under $1,000, or daily environment.</p></div>
+    </header>
+    <section class="section" style="padding-top:12px">
+      <FilterableProducts products={products} tags={tags} categories={categories} from="reviews-hub" showCategory />
+    </section>
+  </div>
+</BaseLayout>
+

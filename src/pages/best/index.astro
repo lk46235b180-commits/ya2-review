@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import RelatedArticles from '../../components/RelatedArticles.astro';
+import { getArticlesByType, getCategories, categoryUrl } from '../../lib/data';
+
+const rankings = getArticlesByType('ranking');
+const categories = getCategories();
+---
+
+<BaseLayout title="Best Wheelchairs & Buying Guides" description="All our top wheelchair rankings across lightweight folding, electric power, transport, bariatric, and reclining models." activeNav="best">
+  <div class="container">
+    <header class="article-head">
+      <Breadcrumbs items={[{ label: 'Best Wheelchairs' }]} />
+      <h1>🏆 Best Wheelchairs &amp; Buying Guides</h1>
+      <div class="lead"><p>Hands-on rankings updated regularly with real-world lifted weights, doorway checks, and honest pros and limitations.</p></div>
+      <div class="pill-group">{categories.map((c) => <a class="pill" href={categoryUrl(c.slug)}>{c.icon} {c.name}</a>)}</div>
+    </header>
+    <RelatedArticles articles={rankings} title="All Wheelchair Rankings" />
+  </div>
+</BaseLayout>
+

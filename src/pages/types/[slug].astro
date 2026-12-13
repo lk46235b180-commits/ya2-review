@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FilterableProducts from '../../components/FilterableProducts.astro';
+import ComparisonTable from '../../components/ComparisonTable.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import RelatedArticles from '../../components/RelatedArticles.astro';
+import TopSummaryGrid from '../../components/TopSummaryGrid.astro';
+import {
+  getCategories,
+  getProductsByCategory,
+  getUsedTags,
+  getArticlesByCategory,
+  getArticles,
+  type Category,
+} from '../../lib/data';
+
+export function getStaticPaths() {
+  return getCategories().map((category) => ({ params: { slug: category.slug }, props: { category } }));
+}
+const { category } = Astro.props as { category: Category };
+const products = getProductsByCategory(category.slug);
+const tags = getUsedTags(products);
+const catArticles = getArticlesByCategory(category.slug);
+const related = [...catArticles, ...getArticles().filter((a) => a.category !== category.slug)].slice(0, 3);
+const from = `type-${category.slug}`;
+---
+
+<BaseLayout title={`${category.name} Wheelchairs: Reviews & Comparison`} description={category.description} activeNav="types">
+  <div class="container">
+    <header class="article-head">
+      <Breadcrumbs items={[{ label: 'Shop by Type', href: '/types/' }, { label: category.name }]} />
+      <h1><span aria-hidden="true">{category.icon}</span> {category.name} Wheelchairs</h1>
+      <div class="lead"><p>{category.description}</p></div>
+    </header>
+
+    <TopSummaryGrid
+      products={products.slice(0, 4)}
+      from={from}
+      title={`Top ${category.name} Picks`}
+      anchor={false}
+    />
+
+    <section class="section" aria-labelledby="all-in-type">
+      <div class="section-head">
+        <div>
+          <h2 id="all-in-type">Filter All {category.name} Models</h2>
+          <p>Select one or more criteria to narrow down the list.</p>
+        </div>
+      </div>
+      <FilterableProducts products={products} tags={tags} from={from} />
+    </section>
+
+    <ComparisonTable
+      products={products}
+      fields={category.specFields}
+      from={from}
+      anchor={false}
+      title={`Compare ${category.name} Specs`}
+    />
+
+    <FaqAccordion items={category.faq} />
+
+    <RelatedArticles articles={related} title="Keep reading" />
+  </div>
+</BaseLayout>
+

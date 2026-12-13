@@ -1,0 +1,20 @@
+---
+import type { DualUnitValue } from '../lib/format';
+
+interface Props {
+  value: DualUnitValue;
+}
+const { value } = Astro.props;
+---
+
+{
+  value.convertible ? (
+    <>
+      <span class="u-imp">{value.imperial}</span>
+      <span class="u-met">{value.metric}</span>
+    </>
+  ) : (
+    value.imperial
+  )
+}
+

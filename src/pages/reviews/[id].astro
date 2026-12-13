@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProductReviewCard from '../../components/ProductReviewCard.astro';
+import ComparisonTable from '../../components/ComparisonTable.astro';
+import RelatedArticles from '../../components/RelatedArticles.astro';
+import {
+  categoryUrl,
+  getArticlesForProduct,
+  getCategory,
+  getProducts,
+  getProductsByCategory,
+  type Product,
+} from '../../lib/data';
+
+export function getStaticPaths() {
+  return getProducts().map((product) => ({ params: { id: product.id }, props: { product } }));
+}
+const { product } = Astro.props as { product: Product };
+const category = getCategory(product.category)!;
+const peers = getProductsByCategory(product.category);
+const relatedArticles = getArticlesForProduct(product.id);
+---
+
+<BaseLayout
+  title={`${product.name} Review & Specs (${product.modelCode})`}
+  description={`${product.name} review: ${product.bestFor} Compare real weight, capacity, pros, limitations, and current pricing.`}
+  image={product.image}
+  activeNav="reviews"
+>
+  <div class="container">
+    <header class="article-head">
+      <Breadcrumbs
+        items={[
+          { label: 'Reviews', href: '/reviews/' },
+          { label: category.name, href: categoryUrl(category.slug) },
+          { label: product.name },
+        ]}
+      />
+      <h1>{product.name} Review &amp; Specs</h1>
+      <div class="disclosure">
+        <span aria-hidden="true">ℹ️</span>
+        <p><strong>Affiliate disclosure:</strong> We may earn a commission when you click “Check price” and buy, at no extra cost to you. <a href="/how-we-choose/#affiliate">Learn more</a>.</p>
+      </div>
+    </header>
+
+    <section class="section" style="padding-top:12px">
+      <ProductReviewCard product={product} from={`review-${product.id}`} showModelPageLink={false} />
+    </section>
+
+    {
+      peers.length > 1 && (
+        <ComparisonTable
+          products={peers}
+          fields={category.specFields}
+          from={`review-${product.id}`}
+          anchor={false}
+          title={`How ${product.name} Compares in ${category.name}`}
+        />
+      )
+    }
+
+    <RelatedArticles articles={relatedArticles} title="Guides featuring this wheelchair" />
+  </div>
+</BaseLayout>
+

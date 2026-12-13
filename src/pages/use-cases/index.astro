@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getTagsByGroup, getProductsByTag, tagUrl } from '../../lib/data';
+
+const groups = getTagsByGroup();
+const icons: Record<string, string> = { price: '💵', weight: '⚖️', 'use-case': '🧭' };
+---
+
+<BaseLayout title="Shop Wheelchairs by Use Case & Budget" description="Filter wheelchairs by price range, weight under 25 lbs, airline compliance, indoor turns, outdoor terrain, and caregiver ease.">
+  <div class="container">
+    <header class="article-head">
+      <Breadcrumbs items={[{ label: 'Use Cases' }]} />
+      <h1>🎯 Shop by Use Case, Weight &amp; Budget</h1>
+      <div class="lead"><p>Not sure which wheelchair type fits best? Start from your primary requirement—budget, trunk weight, flight rules, or terrain.</p></div>
+    </header>
+    {
+      groups.map((g) => (
+        <section class="section" style="padding-top:16px">
+          <div class="section-head"><h2>{icons[g.group]} {g.label}</h2></div>
+          <div class="card-grid">
+            {g.tags.map((t) => (
+              <a class="cat-card" href={tagUrl(t.slug)}>
+                <h3>{t.label}</h3>
+                <p>{getProductsByTag(t.slug).length} matching wheelchairs</p>
+                <span class="more">View picks →</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>
+

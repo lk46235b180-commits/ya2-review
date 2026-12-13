@@ -1,0 +1,36 @@
+---
+import type { Product } from '../lib/data';
+import { goUrl } from '../lib/data';
+import { formatPrice } from '../lib/format';
+
+interface Props {
+  product: Product;
+  from?: string;
+}
+const { product: p, from } = Astro.props;
+---
+
+<div class="mobile-cta" data-mobile-cta aria-hidden="true">
+  <div class="info">
+    <b>🏆 {p.name}</b>
+    <span class="muted">{formatPrice(p.price)} · {p.badge}</span>
+  </div>
+  <a class="btn btn-cta btn-sm" href={goUrl(p, from)} rel="sponsored nofollow noopener" target="_blank" tabindex="-1">
+    Check price →
+  </a>
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-mobile-cta]');
+  const anchor = document.getElementById('top-picks');
+  if (bar && anchor && 'IntersectionObserver' in window) {
+    document.body.classList.add('has-mobile-cta');
+    const io = new IntersectionObserver(([entry]) => {
+      const passed = entry.boundingClientRect.top < 0 && !entry.isIntersecting;
+      bar.classList.toggle('is-visible', passed);
+      bar.setAttribute('aria-hidden', String(!passed));
+      bar.querySelector('a')?.setAttribute('tabindex', passed ? '0' : '-1');
+    });
+    io.observe(anchor.closest('section') ?? anchor);
+  }
+</script>

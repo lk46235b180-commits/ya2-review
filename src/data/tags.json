@@ -1,0 +1,12 @@
+[
+  { "slug": "under-1000", "label": "Under $1,000", "group": "price" },
+  { "slug": "1000-2500", "label": "$1,000 – $2,500", "group": "price" },
+  { "slug": "over-2500", "label": "Over $2,500", "group": "price" },
+  { "slug": "under-25-lbs", "label": "Under 25 lbs", "group": "weight" },
+  { "slug": "airline-approved", "label": "Airline-Friendly", "group": "weight" },
+  { "slug": "indoor-tight-turns", "label": "Indoor & Tight Turns", "group": "use-case" },
+  { "slug": "outdoor-all-terrain", "label": "Outdoor & All-Terrain", "group": "use-case" },
+  { "slug": "all-day-comfort", "label": "All-Day Comfort", "group": "use-case" },
+  { "slug": "caregiver-friendly", "label": "Caregiver-Friendly", "group": "use-case" },
+  { "slug": "bariatric-400-plus", "label": "400+ lb Capacity", "group": "use-case" }
+]

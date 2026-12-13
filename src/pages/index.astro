@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TopSummaryGrid from '../components/TopSummaryGrid.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import MethodologyBox from '../components/MethodologyBox.astro';
+import RelatedArticles from '../components/RelatedArticles.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import { SITE } from '../site';
+import {
+  UNIVERSAL_SPEC_FIELDS,
+  getArticlesByType,
+  getArticles,
+  getCategories,
+  getProductsByCategory,
+  getProductsByIds,
+  getTagsByGroup,
+  articleUrl,
+  categoryUrl,
+  tagUrl,
+} from '../lib/data';
+
+const featured = getArticlesByType('ranking')[0];
+const featuredProducts = featured ? getProductsByIds(featured.products) : [];
+const categories = getCategories();
+const groups = getTagsByGroup();
+const latest = getArticles().slice(0, 6);
+const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+const homeFaq = [
+  {
+    q: `How does ${SITE.name} make money?`,
+    a: 'We earn affiliate commissions when readers purchase wheelchairs or mobility gear through links on our pages. Prices stay the same for you, and commission rates never influence our rankings.',
+  },
+  {
+    q: 'Can I view specs in both Imperial (lbs / in) and Metric (kg / cm)?',
+    a: 'Yes. Click the lbs/in or kg/cm toggle in the header or above any spec table to convert chair weights, weight capacities, seat widths, and battery ranges worldwide.',
+  },
+  {
+    q: 'How often are wheelchair recommendations updated?',
+    a: 'We review every top-picks list at least quarterly—or immediately when a model is discontinued, updated by the manufacturer, or outperformed in testing.',
+  },
+];
+---
+
+<BaseLayout title={SITE.name} description={SITE.description} activeNav="home">
+  <section class="hero">
+    <div class="container">
+      <div>
+        <span class="badge badge-feature">✨ Updated {monthYear}</span>
+        <h1 style="margin-top:12px">Choose the right wheelchair with hands-on reviews &amp; clear comparisons</h1>
+        <p class="lead">
+          Independent testing across lightweight folding, electric power, transport, heavy-duty bariatric, and reclining wheelchairs.
+          Every review shows <strong>who it fits best</strong>—and <strong>who should skip it</strong>.
+        </p>
+        <div class="hero-actions">
+          {featured && <a class="btn btn-cta" href={articleUrl(featured)}>See Best Wheelchairs of 2026 <span class="arrow">→</span></a>}
+          <a class="btn btn-outline" href="/compare/">Compare Models Side-by-Side</a>
+        </div>
+      </div>
+      <ul class="trust">
+        <li><span class="ic">⚖️</span><div><b>Verified Real-World Specs</b><span class="muted">Actual lifted weight, folded trunk width, and doorway clearance—in lbs/in or kg/cm.</span></div></li>
+        <li><span class="ic">🧭</span><div><b>Honest Trade-Offs</b><span class="muted">Every wheelchair card includes “What could be better” and “Not ideal if…”.</span></div></li>
+        <li><span class="ic">🤝</span><div><b>100% Transparent Affiliates</b><span class="muted">Zero paid placements. Our methodology is open and reader-first.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="disclosure" style="margin-top:20px">
+      <span aria-hidden="true">ℹ️</span>
+      <p>
+        <strong>Affiliate disclosure:</strong> {SITE.name} is reader-supported. When you buy via links on our site, we may earn an affiliate commission at no extra cost to you. <a href="/how-we-choose/#affiliate">Learn how we test</a>.
+      </p>
+    </div>
+
+    {
+      featured && (
+        <>
+          <div class="section-head" style="margin:24px 0 0">
+            <div>
+              <h2>🏆 {featured.title}</h2>
+              <p><a href={articleUrl(featured)}>Read the full buying guide →</a></p>
+            </div>
+          </div>
+          <TopSummaryGrid products={featuredProducts} from="home" title="Top Picks at a Glance" anchor={false} />
+          <ComparisonTable products={featuredProducts} fields={UNIVERSAL_SPEC_FIELDS} from="home" title="Quick Side-by-Side Comparison" anchor={false} />
+        </>
+      )
+    }
+
+    <section class="section" aria-labelledby="shop-by-type">
+      <div class="section-head">
+        <div>
+          <h2 id="shop-by-type">Shop by Wheelchair Type</h2>
+          <p>Explore tested models tailored to your mobility level, home layout, and travel routine.</p>
+        </div>
+      </div>
+      <div class="card-grid">
+        {
+          categories.map((c) => (
+            <a class="cat-card" href={categoryUrl(c.slug)}>
+              <span class="cat-icon" aria-hidden="true">{c.icon}</span>
+              <h3>{c.name}</h3>
+              <p>{c.description}</p>
+              <span class="more">{getProductsByCategory(c.slug).length} models reviewed →</span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:8px">
+      <div class="section-head">
+        <div>
+          <h2>Browse by Budget, Weight &amp; Use Case</h2>
+          <p>Jump straight to wheelchairs matching your exact constraints.</p>
+        </div>
+      </div>
+      {
+        groups.map((g) => (
+          <div class="pill-group" style="margin-bottom:10px">
+            <span class="pill-group-label">{g.label}</span>
+            {g.tags.map((t) => (
+              <a class="pill" href={tagUrl(t.slug)}>
+                {t.label}
+              </a>
+            ))}
+          </div>
+        ))
+      }
+    </section>
+
+    <MethodologyBox
+      summary="We compare wheelchairs on real trunk liftability, indoor doorway clearance, all-day seat comfort, and long-term parts availability—never on commission rates."
+      criteria={[
+        'Verified scale weight (with and without footrests or battery)',
+        'Doorway clearance, turning radius, and outdoor sidewalk stability',
+        'Seat ergonomics, transfer clearance, and caregiver brake reliability',
+        'Global parts support, warranty terms, and street-price value',
+      ]}
+    />
+
+    <RelatedArticles articles={latest} title="Keep reading: latest buying guides & comparisons" />
+
+    <FaqAccordion items={homeFaq} />
+  </div>
+</BaseLayout>

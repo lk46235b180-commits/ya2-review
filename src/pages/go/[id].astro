@@ -1,0 +1,64 @@
+---
+/**
+ * Centralized affiliate redirect: /go/[id]/
+ * All CTA buttons point here so updating a product URL or Amazon Associates tag
+ * only requires editing src/data/products.json or src/config/affiliate.ts.
+ * ?from=<slug> tracks non-Amazon campaign source; ?alt=1 uses the secondary link.
+ */
+import { getProducts, type Product } from '../../lib/data';
+import { SITE } from '../../site';
+import { AFFILIATE_CONFIG, buildAffiliateUrl } from '../../config/affiliate';
+
+export function getStaticPaths() {
+  return getProducts().map((product) => ({ params: { id: product.id }, props: { product } }));
+}
+const { product } = Astro.props as { product: Product };
+const mainUrl = buildAffiliateUrl(product.affiliate.url, 'go');
+const altUrl = product.affiliate.secondary ? buildAffiliateUrl(product.affiliate.secondary.url, 'go') : mainUrl;
+const amazonTag = AFFILIATE_CONFIG.amazonTag.trim();
+const utmParams = Object.entries(AFFILIATE_CONFIG.defaultUtmParams);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta http-equiv="refresh" content={`${AFFILIATE_CONFIG.redirectDelay + 2};url=${mainUrl}`} />
+    <title>Redirecting to {product.affiliate.merchant}… | {SITE.name}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: #f6f8fb; color: #0f172a; padding: 16px; text-align: center; }
+      .box { max-width: 440px; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 28px; box-shadow: 0 4px 16px rgb(15 23 42 / 6%); }
+      .spin { width: 36px; height: 36px; margin: 0 auto 16px; border: 4px solid #ffedd5; border-top-color: #ea580c; border-radius: 50%; animation: s 0.8s linear infinite; }
+      @keyframes s { to { transform: rotate(360deg); } }
+      a.btn { display: inline-block; margin-top: 12px; padding: 12px 20px; border-radius: 12px; background: #ea580c; color: #fff; font-weight: 700; text-decoration: none; }
+      small { color: #475569; display: block; margin-top: 14px; }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <div class="spin" aria-hidden="true"></div>
+      <p>Taking you to <strong>{product.affiliate.merchant}</strong> to check current pricing for <strong>{product.name}</strong>…</p>
+      <a class="btn" id="go" href={mainUrl} rel="sponsored nofollow noopener">Click here if not redirected</a>
+      <small>Affiliate link: we may earn a small commission at no extra cost to you.</small>
+    </div>
+    <script is:inline define:vars={{ mainUrl, altUrl, amazonTag, utmParams, delay: AFFILIATE_CONFIG.redirectDelay }}>
+      try {
+        var q = new URLSearchParams(location.search);
+        var target = new URL(q.get('alt') === '1' ? altUrl : mainUrl);
+        if (/(^|\.)amazon\./i.test(target.hostname)) {
+          if (amazonTag) target.searchParams.set('tag', amazonTag);
+        } else {
+          utmParams.forEach(function (kv) { if (!target.searchParams.has(kv[0])) target.searchParams.set(kv[0], kv[1]); });
+          var from = (q.get('from') || '').replace(/[^a-z0-9-]/gi, '').slice(0, 80);
+          if (from) target.searchParams.set('utm_campaign', from);
+        }
+        var href = target.toString();
+        document.getElementById('go').href = href;
+        setTimeout(function () { location.replace(href); }, delay * 1000);
+      } catch (e) {}
+    </script>
+  </body>
+</html>

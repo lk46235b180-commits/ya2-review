@@ -1,0 +1,64 @@
+---
+import type { Product } from '../lib/data';
+import { reviewUrl } from '../lib/data';
+import ProductImage from './ProductImage.astro';
+import CtaButton from './CtaButton.astro';
+import UnitValue from './UnitValue.astro';
+import UnitToggle from './UnitToggle.astro';
+import { formatDualUnit, formatPrice, formatRating } from '../lib/format';
+
+interface Props {
+  products: Product[];
+  from?: string;
+  title?: string;
+  /** Link title to #model-id on the same page instead of /reviews/id/ */
+  anchor?: boolean;
+}
+const { products, from, title = 'Top Picks at a Glance', anchor = true } = Astro.props;
+const cols = Math.min(products.length, 4);
+---
+
+<section class="section" aria-labelledby="top-picks" style="padding-top:16px">
+  <div class="section-head">
+    <h2 id="top-picks">{title}</h2>
+    <UnitToggle compact />
+  </div>
+  <div class="top-grid" style={`--cols:${cols}`}>
+    {
+      products.map((p, i) => (
+        <article class:list={['top-card', { 'is-first': i === 0 }]}>
+          <div class="top-card-head">
+            <span class:list={['rank', `rank-${i + 1}`]} aria-label={`Rank ${i + 1}`}>#{i + 1}</span>
+            <span class="badge badge-feature">{p.badge}</span>
+          </div>
+          <ProductImage src={p.image} alt={p.imageAlt} eager={i < 2} />
+          <h3>
+            <a href={anchor ? `#model-${p.id}` : reviewUrl(p.id)}>{p.name}</a>
+          </h3>
+          <div class="review-price">
+            <span class="price">{formatPrice(p.price)}</span>
+            <span class="score" title="Editorial rating">
+              <b>{formatRating(p.rating)}</b>
+              <small>/10</small>
+            </span>
+          </div>
+          <ul class="key-specs">
+            {p.keySpecs.map((s) => (
+              <li>
+                <span>{s.label}</span>
+                <span>
+                  {s.numericValue !== undefined && s.unitType ? (
+                    <UnitValue value={formatDualUnit(s.unitType, s.numericValue)} />
+                  ) : (
+                    s.value
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <CtaButton product={p} from={from} label="Check price" />
+        </article>
+      ))
+    }
+  </div>
+</section>

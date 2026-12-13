@@ -1,0 +1,68 @@
+---
+interface Props {
+  summary?: string;
+  criteria?: string[];
+  hours?: number;
+  productCount?: number;
+  title?: string;
+}
+const {
+  summary = 'Every wheelchair is evaluated in real homes, hallways, car trunks, and sidewalks before earning a recommendation.',
+  criteria = [],
+  hours,
+  productCount,
+  title = 'How we choose',
+} = Astro.props;
+---
+
+<section class="section" aria-labelledby="methodology" style="padding-top:8px">
+  <div class="method-box">
+    <div>
+      <h2 id="methodology"><span aria-hidden="true">🔍</span> {title}</h2>
+      <p>{summary}</p>
+      {
+        criteria.length > 0 && (
+          <ul>
+            {criteria.map((c) => (
+              <li>{c}</li>
+            ))}
+          </ul>
+        )
+      }
+      {
+        (hours || productCount) && (
+          <div class="method-stats">
+            {hours && (
+              <div class="stat">
+                <b>{hours}+</b>
+                <span>hours of hands-on testing</span>
+              </div>
+            )}
+            {productCount && (
+              <div class="stat">
+                <b>{productCount}</b>
+                <span>models recommended</span>
+              </div>
+            )}
+            <div class="stat">
+              <b>$0</b>
+              <span>paid placements accepted</span>
+            </div>
+          </div>
+        )
+      }
+    </div>
+    <aside class="method-aff" id="affiliate-disclosure">
+      <h3>💬 Affiliate transparency</h3>
+      <p>
+        Some <strong>“Check price”</strong> buttons on this page are affiliate links. If you purchase through them, we may earn a small
+        commission from the retailer at <strong>no extra cost to you</strong>.
+      </p>
+      <p>
+        Commissions never influence rankings or verdicts. We do not accept payment for inclusion, and every review highlights real-world
+        trade-offs and who should skip that model.
+      </p>
+      <p><a href="/how-we-choose/">Read our full testing &amp; review process →</a></p>
+    </aside>
+  </div>
+</section>

@@ -1,0 +1,89 @@
+---
+import type { Product, SpecField } from '../lib/data';
+import { reviewUrl } from '../lib/data';
+import ProductImage from './ProductImage.astro';
+import CtaButton from './CtaButton.astro';
+import UnitValue from './UnitValue.astro';
+import UnitToggle from './UnitToggle.astro';
+import { bestIdsFor, formatPrice, formatRating, formatSpecDual } from '../lib/format';
+
+interface Props {
+  products: Product[];
+  fields: SpecField[];
+  from?: string;
+  title?: string;
+  id?: string;
+  anchor?: boolean;
+}
+const { products, fields, from, title = 'Quick Comparison Table', id = 'comparison-table', anchor = true } = Astro.props;
+
+const priceField: SpecField = { key: '__price', label: 'Typical Price', unit: '', unitType: 'none', better: 'lower' };
+const ratingField: SpecField = { key: '__rating', label: 'Rating', unit: '', unitType: 'none', better: 'higher' };
+const withVirtual = products.map((p) => ({ ...p, specs: { ...p.specs, __price: p.price, __rating: p.rating } }));
+const bestPrice = bestIdsFor(priceField, withVirtual);
+const bestRating = bestIdsFor(ratingField, withVirtual);
+const rows = fields
+  .map((f) => ({ field: f, best: bestIdsFor(f, products) }))
+  .filter(({ field }) => products.some((p) => p.specs[field.key] !== undefined && p.specs[field.key] !== ''));
+---
+
+<section class="section" aria-labelledby={id}>
+  <div class="section-head">
+    <div>
+      <h2 id={id}>{title}</h2>
+      <p>Highlighted green cells (★) mark the category leader for that metric.</p>
+    </div>
+    <UnitToggle compact />
+  </div>
+  <p class="compare-hint">← Swipe horizontally to compare all models →</p>
+  <div class="compare-wrap" tabindex="0" role="region" aria-label={title}>
+    <table class="compare">
+      <thead>
+        <tr>
+          <th scope="col"><span class="sr-only">Specification</span></th>
+          {
+            products.map((p) => (
+              <th scope="col">
+                <div class="compare-prod">
+                  <ProductImage src={p.image} alt={p.imageAlt} ratio="square" />
+                  <a class="name" href={anchor ? `#model-${p.id}` : reviewUrl(p.id)}>{p.name}</a>
+                  <span class="badge badge-feature">{p.badge}</span>
+                </div>
+              </th>
+            ))
+          }
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Best for</th>
+          {products.map((p) => <td style="font-size:.84rem;text-align:left">{p.bestFor}</td>)}
+        </tr>
+        <tr>
+          <th scope="row">{ratingField.label}</th>
+          {products.map((p) => <td class:list={{ 'is-best': bestRating.has(p.id) }}>{formatRating(p.rating)}/10</td>)}
+        </tr>
+        <tr>
+          <th scope="row">{priceField.label}</th>
+          {products.map((p) => <td class:list={{ 'is-best': bestPrice.has(p.id) }}>{formatPrice(p.price)}</td>)}
+        </tr>
+        {
+          rows.map(({ field, best }) => (
+            <tr>
+              <th scope="row">{field.label}</th>
+              {products.map((p) => (
+                <td class:list={{ 'is-best': best.has(p.id) }}>
+                  <UnitValue value={formatSpecDual(field, p.specs[field.key])} />
+                </td>
+              ))}
+            </tr>
+          ))
+        }
+        <tr>
+          <th scope="row">Price &amp; Stock</th>
+          {products.map((p) => <td><CtaButton product={p} from={from} size="sm" label="Check price" /></td>)}
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

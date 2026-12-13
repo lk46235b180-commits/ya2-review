@@ -1,0 +1,46 @@
+---
+import type { Article } from '../lib/data';
+import { articleUrl, getCategory, getProduct } from '../lib/data';
+import ProductImage from './ProductImage.astro';
+import { formatDate } from '../lib/format';
+import { truncate } from '../lib/text';
+
+interface Props {
+  articles: Article[];
+  title?: string;
+  subtitle?: string;
+}
+const { articles, title = 'Keep reading', subtitle } = Astro.props;
+const typeLabel = { ranking: 'Buying Guide', comparison: 'Comparison' } as const;
+---
+
+{
+  articles.length > 0 && (
+    <section class="section" aria-label={title}>
+      <div class="section-head">
+        <div>
+          <h2>{title}</h2>
+          {subtitle && <p>{subtitle}</p>}
+        </div>
+      </div>
+      <div class="card-grid">
+        {articles.map((a) => {
+          const cover = getProduct(a.products[0]);
+          const cat = a.category === 'all' ? undefined : getCategory(a.category);
+          return (
+            <a class="art-card" href={articleUrl(a)}>
+              {cover && <ProductImage src={cover.image} alt={cover.imageAlt} ratio="wide" />}
+              <div class="tag-row">
+                <span class="badge">{typeLabel[a.type]}</span>
+                {cat && <span class="badge badge-feature">{cat.shortName}</span>}
+              </div>
+              <h3>{a.title}</h3>
+              <p>{truncate(a.description, 125)}</p>
+              <span class="meta">Updated {formatDate(a.updatedAt)} · {a.products.length} wheelchairs</span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  )
+}

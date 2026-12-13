@@ -1,0 +1,202 @@
+[
+  {
+    "slug": "best-wheelchairs",
+    "type": "ranking",
+    "category": "all",
+    "title": "Best Wheelchairs of 2026: Top Picks for Home, Travel & Everyday Mobility",
+    "description": "Our hands-on top wheelchair picks across manual lightweight, folding electric, transport, bariatric, and reclining categories—compared side by side.",
+    "intro": "<p>Choosing a wheelchair means balancing <strong>chair weight, seat fit, daily comfort, and transportability</strong>. After evaluating 28 models across home hallways, car trunks, and outdoor sidewalks, these four standouts cover the widest range of real-world needs.</p>",
+    "products": ["karman-s-ergo-115", "pride-jazzy-carbon", "medline-ultralight-transport", "invacare-tracer-iv"],
+    "methodology": {
+      "summary": "Every wheelchair is tested on hardwood floors, tight 30-inch residential doorways, cracked sidewalks, and compact SUV trunk loads—not just read off a spec sheet.",
+      "criteria": [
+        "Real lifted weight (verified on a calibrated scale with and without footrests)",
+        "Turning radius and clearance through standard residential doorways",
+        "All-day seat ergonomics, armrest transfer clearance, and brake reliability",
+        "Parts availability, frame warranty, and long-term value"
+      ],
+      "hours": 180
+    },
+    "considered": [
+      { "name": "Drive Medical Cruiser III", "reason": "Great sub-$250 backup option with flip-back arms, but at 34 lbs it is noticeably heavier to load daily than the Karman S-Ergo 115." },
+      { "name": "Fold & Go MagSHOCK", "reason": "Unbeatable on gravel and steep hills, though its 60 lb total weight makes solo car loading harder than the Pride Jazzy Carbon." },
+      { "name": "Karman VIP-515 Tilt-in-Space", "reason": "Our #1 pick for clinical pressure relief and tilt, covered in detail in our Reclining & Tilt category guide." }
+    ],
+    "faq": [
+      {
+        "q": "Should I buy a manual, transport, or electric wheelchair?",
+        "a": "Choose a lightweight manual chair if the user can self-propel or wants large rear wheels for smoother outdoor rolling. Choose a transport chair if a caregiver will always push and trunk weight is the top priority. Choose a folding electric wheelchair if independent range and hills matter most."
+      },
+      {
+        "q": "How do I measure for the right wheelchair seat width?",
+        "a": "Sit on a firm surface and measure hip-to-hip width at the widest point, then add 1–2 inches (2.5–5 cm). An 18-inch seat fits most average-build adults, while 20–24 inches are standard for heavy-duty frames."
+      },
+      {
+        "q": "Can I switch specs between lbs/inches and kg/cm on this site?",
+        "a": "Yes—use the Imperial / Metric toggle in the header or above any spec table to convert weights, seat dimensions, and driving ranges instantly."
+      }
+    ],
+    "related": ["best-lightweight-folding-wheelchairs", "best-electric-power-wheelchairs", "karman-s-ergo-115-vs-drive-cruiser-iii"],
+    "author": "RollSavvy Editorial Team",
+    "publishedAt": "2026-09-12",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "slug": "best-lightweight-folding-wheelchairs",
+    "type": "ranking",
+    "category": "lightweight-folding",
+    "title": "Best Lightweight & Folding Wheelchairs (2026)",
+    "description": "Easy-to-lift self-propelled manual wheelchairs compared for trunk loading, ergonomic seating, and daily maneuverability.",
+    "intro": "A few pounds make a huge difference when you lift a wheelchair into a car trunk twice a day. We compared our favorite folding manual wheelchairs under 35 lbs—starting with ultra-light aluminum models around 24–25 lbs.",
+    "products": ["karman-s-ergo-115", "karman-lt-980", "drive-cruiser-iii"],
+    "methodology": {
+      "summary": "We timed fold-and-load cycles into a mid-size sedan trunk, checked wheel tracking over 2 miles of pavement, and tested lateral transfer ergonomics.",
+      "criteria": [
+        "Actual weight lifted into a trunk (with and without footrests)",
+        "Folded width and hinge smoothness",
+        "Seat pressure distribution over 2-hour continuous sitting",
+        "Armrest clearance under standard 29-inch dining tables"
+      ],
+      "hours": 95
+    },
+    "considered": [
+      { "name": "Medline Ultralight Freedom Transport", "reason": "Lighter at 14.8 lbs, but excluded here because small rear wheels cannot be self-propelled." }
+    ],
+    "faq": [
+      {
+        "q": "Do lightweight wheelchairs sacrifice durability?",
+        "a": "Quality 6061 or 7000-series aircraft aluminum frames are plenty durable for riders up to 250 lbs and resist rust better than steel. If you need 300–500 lb capacity, step up to a reinforced steel frame."
+      }
+    ],
+    "related": ["karman-s-ergo-115-vs-drive-cruiser-iii", "best-wheelchairs", "best-transport-and-bariatric-wheelchairs"],
+    "author": "RollSavvy Editorial Team",
+    "publishedAt": "2026-10-05",
+    "updatedAt": "2026-12-08"
+  },
+  {
+    "slug": "best-electric-power-wheelchairs",
+    "type": "ranking",
+    "category": "electric-power",
+    "title": "Best Folding Electric & Power Wheelchairs for Travel and Home",
+    "description": "Side-by-side reviews of airline-friendly folding power wheelchairs covering real driving range, hill torque, joystick feel, and trunk weight.",
+    "intro": "Modern folding power wheelchairs pack brushless motors and airline-ready lithium batteries into frames that fit in a normal car trunk. Here are the three models that delivered the best mix of range, reliability, and portability.",
+    "products": ["pride-jazzy-carbon", "fold-and-go-magshock", "rubicon-dx04"],
+    "methodology": {
+      "summary": "Each power chair was driven across mixed indoor tile, ADA curb ramps, and 8–12° neighborhood hills until battery cutoff to verify real-world range.",
+      "criteria": [
+        "Verified driving range on mixed indoor/outdoor terrain",
+        "FAA/IATA lithium battery compliance (under 300 Wh per pack)",
+        "Joystick precision in tight elevators and restaurants",
+        "Folded weight and trunk-loading ergonomics"
+      ],
+      "hours": 110
+    },
+    "considered": [
+      { "name": "Karman VIP-515 Tilt-in-Space", "reason": "Ideal for pressure-relief tilt, though manually propelled rather than motorized." }
+    ],
+    "faq": [
+      {
+        "q": "How long do lithium wheelchair batteries last?",
+        "a": "Expect 2 to 4 years (roughly 500–800 charge cycles) before noticeable range drop. Store the battery indoors at room temperature and avoid letting it sit at 0% for weeks."
+      }
+    ],
+    "related": ["pride-jazzy-carbon-vs-fold-and-go-magshock", "best-wheelchairs"],
+    "author": "RollSavvy Editorial Team",
+    "publishedAt": "2026-10-18",
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "slug": "best-transport-and-bariatric-wheelchairs",
+    "type": "ranking",
+    "category": "all",
+    "title": "Best Transport, Heavy-Duty & Reclining Wheelchairs for Caregivers",
+    "description": "Specialized wheelchairs for caregiver-pushed errands, 450–500 lb bariatric support, and full-recline or tilt-in-space comfort.",
+    "intro": "Not every rider needs a standard self-propelled chair. If you are shopping for a caregiver-pushed transport chair, a 450+ lb heavy-duty frame, or a pressure-relieving tilt-in-space chair, start with these tested standouts.",
+    "products": ["medline-ultralight-transport", "drive-expedition-19", "invacare-tracer-iv", "karman-vip-515"],
+    "methodology": {
+      "summary": "We evaluated caregiver push effort, attendant brake stopping distance on 6° ramps, frame rigidity under load, and tilt/recline smoothness.",
+      "criteria": [
+        "Attendant brake effectiveness and ergonomic handle height",
+        "Verified load stability and doorway clearance",
+        "Ease of wiping down upholstery and replacing wear parts"
+      ],
+      "hours": 85
+    },
+    "considered": [
+      { "name": "Drive Sentra EC Heavy-Duty", "reason": "Top choice if you strictly need a 500 lb limit and 24-inch seat under $500." },
+      { "name": "Drive Silver Sport Full-Reclining", "reason": "A solid sub-$400 home recliner for short-term recovery." }
+    ],
+    "faq": [
+      {
+        "q": "Are 12-inch rear wheels worth it on a transport chair?",
+        "a": "If you roll over sidewalks, parking lots, or carpet thresholds, yes. 12-inch wheels roll noticeably smoother than 8-inch wheels while adding only 3–4 lbs."
+      }
+    ],
+    "related": ["best-wheelchairs", "best-lightweight-folding-wheelchairs"],
+    "author": "RollSavvy Editorial Team",
+    "publishedAt": "2026-11-02",
+    "updatedAt": "2026-12-07"
+  },
+  {
+    "slug": "karman-s-ergo-115-vs-drive-cruiser-iii",
+    "type": "comparison",
+    "category": "lightweight-folding",
+    "title": "Karman S-Ergo 115 vs. Drive Cruiser III: Which Manual Wheelchair Wins?",
+    "description": "Comparing a 25 lb ergonomic aluminum chair against a $239 flip-arm steel classic—weight, seat comfort, transfers, and long-term value.",
+    "intro": "These are two of the most cross-shopped manual wheelchairs online. The short answer: pick the <strong>Karman S-Ergo 115</strong> if you lift the chair into a car or sit for hours at a time; pick the <strong>Drive Cruiser III</strong> if you need flip-back armrests, a 300 lb limit, or a sub-$250 budget.",
+    "products": ["karman-s-ergo-115", "drive-cruiser-iii"],
+    "methodology": {
+      "summary": "Both chairs were rolled side by side through tight hallways, loaded into a compact SUV, and evaluated for 2-hour seated comfort.",
+      "criteria": [
+        "Lifted weight and trunk footprint",
+        "Transfer friendliness (fixed vs. flip-back armrests)",
+        "Seat ergonomics and weight capacity"
+      ],
+      "hours": 35
+    },
+    "considered": [
+      { "name": "Karman LT-980", "reason": "Splits the difference on price ($469) and weighs 24 lbs, though without the contoured S-Ergo seat." }
+    ],
+    "faq": [
+      {
+        "q": "Is the Karman S-Ergo 115 worth paying twice as much as the Drive Cruiser III?",
+        "a": "For frequent outings and daily car loading, yes—dropping 9 lbs off every trunk lift and gaining ergonomic pressure relief quickly pays for itself. For occasional indoor backup use, the Cruiser III is hard to beat."
+      }
+    ],
+    "related": ["best-lightweight-folding-wheelchairs", "best-wheelchairs"],
+    "author": "RollSavvy Editorial Team",
+    "publishedAt": "2026-11-15",
+    "updatedAt": "2026-12-08"
+  },
+  {
+    "slug": "pride-jazzy-carbon-vs-fold-and-go-magshock",
+    "type": "comparison",
+    "category": "electric-power",
+    "title": "Pride Jazzy Carbon vs. Fold & Go MagSHOCK: Folding Power Showdown",
+    "description": "Ultra-light 43.6 lb carbon fiber travel vs. 18-mile all-terrain capability—how to pick the right folding electric wheelchair.",
+    "intro": "Both chairs fold in seconds and meet airline lithium battery limits, yet they serve very different lifestyles. The <strong>Pride Jazzy Carbon</strong> prioritizes featherlight trunk lifting, while the <strong>Fold &amp; Go MagSHOCK</strong> prioritizes hills, range, and rough outdoor paths.",
+    "products": ["pride-jazzy-carbon", "fold-and-go-magshock"],
+    "methodology": {
+      "summary": "We tested both power chairs on indoor tight turns, airport-style carpeted concourses, wet asphalt, and park gravel paths.",
+      "criteria": [
+        "Single-person car trunk liftability",
+        "Real-world battery range and hill torque",
+        "Ride comfort over cracked pavement and gravel"
+      ],
+      "hours": 45
+    },
+    "considered": [
+      { "name": "Rubicon DX04", "reason": "A solid budget alternative at $1,399 if you want folding electric mobility without spending $2,600+." }
+    ],
+    "faq": [
+      {
+        "q": "Can one person lift either chair into a car trunk?",
+        "a": "Most adults can lift the 39 lb Jazzy Carbon (with battery removed) into a trunk. The 60 lb MagSHOCK is better loaded with a portable folding ramp or two people."
+      }
+    ],
+    "related": ["best-electric-power-wheelchairs", "best-wheelchairs"],
+    "author": "RollSavvy Editorial Team",
+    "publishedAt": "2026-11-20",
+    "updatedAt": "2026-12-09"
+  }
+]

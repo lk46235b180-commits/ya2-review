@@ -1,0 +1,60 @@
+---
+import type { Product } from '../lib/data';
+import { getCategory, reviewUrl } from '../lib/data';
+import ProductImage from './ProductImage.astro';
+import CtaButton from './CtaButton.astro';
+import UnitValue from './UnitValue.astro';
+import { formatDualUnit, formatPrice, formatRating } from '../lib/format';
+
+interface Props {
+  product: Product;
+  from?: string;
+  showCategory?: boolean;
+}
+const { product: p, from, showCategory = false } = Astro.props;
+const cat = getCategory(p.category);
+---
+
+<article
+  class="prod-card"
+  data-tags={p.tags.join(' ')}
+  data-category={p.category}
+  data-price={p.price}
+  data-rating={p.rating}
+  data-weight={typeof p.specs.weightLbs === 'number' ? p.specs.weightLbs : 999}
+  data-name={p.name}
+>
+  <ProductImage src={p.image} alt={p.imageAlt} />
+  <div class="tag-row">
+    <span class="badge badge-code">{p.modelCode}</span>
+    <span class="badge badge-feature">{p.badge}</span>
+    {showCategory && cat && <span class="badge">{cat.shortName}</span>}
+  </div>
+  <h3><a href={reviewUrl(p.id)}>{p.name}</a></h3>
+  <p class="summary">{p.summary}</p>
+  <div class="row">
+    <span class="price">{formatPrice(p.price)}</span>
+    <span class="score"><b>{formatRating(p.rating)}</b><small>/10</small></span>
+  </div>
+  <ul class="key-specs">
+    {p.keySpecs.map((s) => (
+      <li>
+        <span>{s.label}</span>
+        <span>
+          {s.numericValue !== undefined && s.unitType ? (
+            <UnitValue value={formatDualUnit(s.unitType, s.numericValue)} />
+          ) : (
+            s.value
+          )}
+        </span>
+      </li>
+    ))}
+  </ul>
+  <div class="actions">
+    <CtaButton product={p} from={from} label="Check price" />
+    <div class="secondary-actions">
+      <a class="link-secondary" href={reviewUrl(p.id)}>Specs &amp; details →</a>
+      <a class="link-secondary" href={`/compare/?models=${p.id}`}>Compare ⇄</a>
+    </div>
+  </div>
+</article>

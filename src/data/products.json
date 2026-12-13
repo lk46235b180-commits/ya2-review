@@ -1,0 +1,569 @@
+[
+  {
+    "id": "karman-s-ergo-115",
+    "modelCode": "KM-SE115",
+    "name": "Karman S-Ergo 115",
+    "brand": "Karman Healthcare",
+    "category": "lightweight-folding",
+    "image": "/images/products/karman-s-ergo-115.svg",
+    "imageAlt": "Karman S-Ergo 115 ultra-lightweight S-shaped ergonomic folding wheelchair",
+    "price": 549,
+    "rating": 9.4,
+    "badge": "Best Overall",
+    "summary": "<p>Weighing just <strong>25 lbs</strong> (22 lbs without footrests), the S-Ergo 115 uses a contoured <span style=\"color:#d9560c\">S-shaped ergonomic seat</span> that reduces sliding &amp; pressure buildup during multi-hour outings.</p>",
+    "bestFor": "Daily users and caregivers who want a genuinely light, self-propelled manual wheelchair with superior posture support under $600.",
+    "pros": [
+      "Contoured S-Ergo seat distributes pelvic pressure and prevents forward sliding",
+      "Aircraft-grade 6061 T6 aluminum frame weighs 25 lbs complete",
+      "Antimicrobial AEGIS seat and backrest cushions are removable and washable",
+      "Fixed ergonomic armrests and swing-away footrests simplify transfers"
+    ],
+    "cons": [
+      "Armrests are fixed rather than flip-back, which limits side-slide transfers",
+      "250 lb weight capacity is lower than heavier steel alternatives"
+    ],
+    "notFor": [
+      "Users who need flip-back armrests for lateral transfer boards",
+      "Riders over 250 lbs (113 kg)"
+    ],
+    "keySpecs": [
+      { "label": "Weight", "value": "25 lbs", "numericValue": 25, "unitType": "weight" },
+      { "label": "Capacity", "value": "250 lbs", "numericValue": 250, "unitType": "weight" },
+      { "label": "Seat Width", "value": "18 in", "numericValue": 18, "unitType": "length" }
+    ],
+    "specs": {
+      "weightLbs": 25,
+      "capacityLbs": 250,
+      "seatWidthIn": 18,
+      "foldedWidthIn": 12,
+      "frame": "6061 T6 Aircraft Aluminum",
+      "warranty": "Limited lifetime frame"
+    },
+    "tags": ["under-1000", "under-25-lbs", "airline-approved", "all-day-comfort", "caregiver-friendly"],
+    "affiliate": {
+      "merchant": "Amazon",
+      "url": "https://www.amazon.com/s?k=Karman+S-Ergo+115+wheelchair",
+      "secondary": { "label": "Shop Karman ergonomic wheelchairs on Amazon", "url": "https://www.amazon.com/s?k=Karman+Healthcare+S-Ergo+wheelchair" }
+    },
+    "updatedAt": "2026-12-08"
+  },
+  {
+    "id": "karman-lt-980",
+    "modelCode": "KM-LT980",
+    "name": "Karman LT-980 Ultra-Light",
+    "brand": "Karman Healthcare",
+    "category": "lightweight-folding",
+    "image": "/images/products/karman-lt-980.svg",
+    "imageAlt": "Karman LT-980 ultra-lightweight 24 lb folding manual wheelchair",
+    "price": 469,
+    "rating": 9.0,
+    "badge": "Best Ultra-Light Value",
+    "summary": "At 24 lbs with folding backrest and quick-release rear wheels, the LT-980 is one of the easiest self-propelled chairs to lift into a compact hatchback &mdash; without breaking the &quot;under $500&quot; ceiling.",
+    "bestFor": "Frequent travelers and older caregivers who need the lightest possible self-propelled chair under $500.",
+    "pros": [
+      "24 lbs total weight; drops to 19 lbs once rear wheels and footrests pop off",
+      "Fold-down backrest shrinks trunk height dramatically",
+      "Flat-free polyurethane tires need zero maintenance"
+    ],
+    "cons": [
+      "Nylon sling seat benefits from an added gel or foam cushion for long days",
+      "Armrests are fixed desk-length"
+    ],
+    "notFor": [
+      "Full-time 8+ hour daily sitting without an aftermarket cushion",
+      "Rough gravel trails or grass"
+    ],
+    "keySpecs": [
+      { "label": "Weight", "value": "24 lbs", "numericValue": 24, "unitType": "weight" },
+      { "label": "Capacity", "value": "250 lbs", "numericValue": 250, "unitType": "weight" },
+      { "label": "Folded Width", "value": "11 in", "numericValue": 11, "unitType": "length" }
+    ],
+    "specs": {
+      "weightLbs": 24,
+      "capacityLbs": 250,
+      "seatWidthIn": 18,
+      "foldedWidthIn": 11,
+      "frame": "Aircraft-grade Aluminum",
+      "warranty": "Limited lifetime frame"
+    },
+    "tags": ["under-1000", "under-25-lbs", "airline-approved", "indoor-tight-turns", "caregiver-friendly"],
+    "affiliate": {
+      "merchant": "Amazon",
+      "url": "https://www.amazon.com/s?k=Karman+LT-980+wheelchair",
+      "secondary": { "label": "Browse Karman ultra-light wheelchairs on Amazon", "url": "https://www.amazon.com/s?k=Karman+Healthcare+ultralight+wheelchair" }
+    },
+    "updatedAt": "2026-12-04"
+  },
+  {
+    "id": "drive-cruiser-iii",
+    "modelCode": "DM-CR3",
+    "name": "Drive Medical Cruiser III",
+    "brand": "Drive Medical",
+    "category": "lightweight-folding",
+    "image": "/images/products/drive-cruiser-iii.svg",
+    "imageAlt": "Drive Medical Cruiser III lightweight carbon steel folding wheelchair",
+    "price": 239,
+    "rating": 8.7,
+    "badge": "Best Budget Manual",
+    "summary": "A dependable, budget-friendly manual wheelchair with flip-back desk arms, dual axle hemi-height adjustability, and a sturdy 300 lb rating.",
+    "bestFor": "Short-term recovery, backup home use, or tight budgets that still require flip-back armrests and a 300 lb weight limit.",
+    "pros": [
+      "Flip-back removable desk arms pull cleanly under dining tables",
+      "300 lb capacity—50 lbs higher than most ultra-light chairs",
+      "Dual axle lets you lower the seat 2 inches for foot-propelling"
+    ],
+    "cons": [
+      "Heavier at 34 lbs (without riggings), so lifting into an SUV takes effort",
+      "Basic nylon upholstery gets warm in summer"
+    ],
+    "notFor": [
+      "Caregivers with back or shoulder strain who lift the chair daily",
+      "Frequent air travel"
+    ],
+    "keySpecs": [
+      { "label": "Weight", "value": "34 lbs", "numericValue": 34, "unitType": "weight" },
+      { "label": "Capacity", "value": "300 lbs", "numericValue": 300, "unitType": "weight" },
+      { "label": "Seat Width", "value": "18 in", "numericValue": 18, "unitType": "length" }
+    ],
+    "specs": {
+      "weightLbs": 34,
+      "capacityLbs": 300,
+      "seatWidthIn": 18,
+      "foldedWidthIn": 12.5,
+      "frame": "Carbon Steel (Silver Vein)",
+      "warranty": "Limited lifetime frame"
+    },
+    "tags": ["under-1000", "indoor-tight-turns"],
+    "affiliate": {
+      "merchant": "Amazon",
+      "url": "https://www.amazon.com/s?k=Drive+Medical+Cruiser+III+wheelchair",
+      "secondary": { "label": "Browse Drive Medical manual wheelchairs on Amazon", "url": "https://www.amazon.com/s?k=Drive+Medical+lightweight+folding+wheelchair" }
+    },
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "pride-jazzy-carbon",
+    "modelCode": "PR-JC24",
+    "name": "Pride Jazzy Carbon",
+    "brand": "Pride Mobility",
+    "category": "electric-power",
+    "image": "/images/products/pride-jazzy-carbon.svg",
+    "imageAlt": "Pride Jazzy Carbon ultra-light folding carbon fiber electric wheelchair",
+    "price": 2699,
+    "rating": 9.3,
+    "badge": "Best Folding Power",
+    "summary": "<div class=\"desc\">Built around a <b>carbon fiber frame</b>, the Jazzy Carbon weighs only <span style=\"font-weight:700\">43.6 lbs</span> with its airline-compliant lithium battery&nbsp;&mdash; folding flat in seconds for flights and rideshares.</div>",
+    "bestFor": "Active travelers and urban commuters who want a whisper-quiet, airline-friendly power chair that fits in almost any car trunk.",
+    "pros": [
+      "Carbon fiber chassis weighs just 39 lbs without the 4.6 lb battery",
+      "24V 12Ah lithium battery (288 Wh) meets FAA/IATA airline rules",
+      "Responsive joystick with built-in USB charger and smooth indoor turning",
+      "Front suspension softens sidewalk expansion joints"
+    ],
+    "cons": [
+      "Premium price tag above $2,500",
+      "9.3-mile rated range is shorter than dual-battery power chairs"
+    ],
+    "notFor": [
+      "Full-day theme park trips without carrying a spare battery",
+      "Deep mud, loose sand, or steep unpaved trails"
+    ],
+    "keySpecs": [
+      { "label": "Weight", "value": "43.6 lbs", "numericValue": 43.6, "unitType": "weight" },
+      { "label": "Range", "value": "9.3 mi", "numericValue": 9.3, "unitType": "distance" },
+      { "label": "Capacity", "value": "300 lbs", "numericValue": 300, "unitType": "weight" }
+    ],
+    "specs": {
+      "weightLbs": 43.6,
+      "capacityLbs": 300,
+      "rangeMiles": 9.3,
+      "seatWidthIn": 17,
+      "battery": "24V 12Ah Lithium (288 Wh, Airline-Compliant)",
+      "frame": "Carbon Fiber",
+      "warranty": "5-year frame, 13-month electronics"
+    },
+    "tags": ["over-2500", "airline-approved", "indoor-tight-turns", "caregiver-friendly"],
+    "affiliate": {
+      "merchant": "Amazon",
+      "url": "https://www.amazon.com/s?k=Pride+Jazzy+Carbon+electric+wheelchair",
+      "secondary": { "label": "Browse Pride Mobility power chairs on Amazon", "url": "https://www.amazon.com/s?k=Pride+Mobility+Jazzy+folding+power+wheelchair" }
+    },
+    "updatedAt": "2026-12-09"
+  },
+  {
+    "id": "fold-and-go-magshock",
+    "modelCode": "FG-MS26",
+    "name": "Fold & Go MagSHOCK",
+    "brand": "Fold & Go",
+    "category": "electric-power",
+    "image": "/images/products/fold-and-go-magshock.svg",
+    "imageAlt": "Fold and Go MagSHOCK all-terrain folding electric wheelchair",
+    "price": 3295,
+    "rating": 9.1,
+    "badge": "Best All-Terrain Power",
+    "summary": "A rugged magnesium-frame folding power chair with dual 250W brushless motors, mountain-bike style treaded tires, and up to 18 miles of range on two airline-compliant batteries.",
+    "bestFor": "Outdoor lovers who tackle cobblestone streets, park gravel, steep curb cuts, and rainy weather without giving up trunk portability.",
+    "pros": [
+      "Treaded 10-inch rear tires and dual motors climb up to 15° inclines confidently",
+      "Dual 144 Wh batteries deliver up to 18 miles (29 km) and remain flight-ready",
+      "Weatherproof wiring handles rain and wet sidewalks better than budget rivals"
+    ],
+    "cons": [
+      "At 60 lbs with batteries, two people or a folding ramp are recommended for SUV loading",
+      "Wide tire tread tracks more mud indoors if not wiped"
+    ],
+    "notFor": [
+      "Solo caregivers who must lift a power chair into a sedan trunk unaided",
+      "Buyers shopping under $2,000"
+    ],
+    "keySpecs": [
+      { "label": "Weight", "value": "60 lbs", "numericValue": 60, "unitType": "weight" },
+      { "label": "Range", "value": "18 mi", "numericValue": 18, "unitType": "distance" },
+      { "label": "Capacity", "value": "330 lbs", "numericValue": 330, "unitType": "weight" }
+    ],
+    "specs": {
+      "weightLbs": 60,
+      "capacityLbs": 330,
+      "rangeMiles": 18,
+      "seatWidthIn": 18,
+      "battery": "Dual 24V 6Ah Lithium (2 × 144 Wh, Airline-Compliant)",
+      "frame": "Magnesium Alloy",
+      "warranty": "5-year frame, 2-year motors"
+    },
+    "tags": ["over-2500", "airline-approved", "outdoor-all-terrain", "all-day-comfort"],
+    "affiliate": {
+      "merchant": "Amazon",
+      "url": "https://www.amazon.com/s?k=Fold+and+Go+MagSHOCK+electric+wheelchair",
+      "secondary": { "label": "Compare all-terrain folding power chairs on Amazon", "url": "https://www.amazon.com/s?k=all+terrain+folding+electric+wheelchair" }
+    },
+    "updatedAt": "2026-12-06"
+  },
+  {
+    "id": "rubicon-dx04",
+    "modelCode": "RB-DX04",
+    "name": "Rubicon DX04 Folding Power",
+    "brand": "Rubicon Mobility",
+    "category": "electric-power",
+    "image": "/images/products/rubicon-dx04.svg",
+    "imageAlt": "Rubicon DX04 affordable folding electric wheelchair",
+    "price": 1399,
+    "rating": 8.6,
+    "badge": "Best Value Power",
+    "summary": "An accessible, budget-conscious folding power wheelchair under $1,500 offering 12 miles of range, electromagnetic brakes, and solid everyday indoor/outdoor versatility.",
+    "bestFor": "First-time electric wheelchair buyers looking for dependable motorized independence under $1,500.",
+    "pros": [
+      "Strong value under $1,500 with dual 250W motors",
+      "Electromagnetic braking holds firmly on slopes the moment you release the joystick",
+      "Folds in 3 seconds and stands upright in closets"
+    ],
+    "cons": [
+      "50 lb frame weight is heavier than carbon-fiber travel chairs",
+      "Joystick response is slightly twitchy on the highest speed setting"
+    ],
+    "notFor": [
+      "Users who need plush suspension for cracked pavement",
+      "Riders taller than 6'2\" who want deeper seat options"
+    ],
+    "keySpecs": [
+      { "label": "Weight", "value": "50 lbs", "numericValue": 50, "unitType": "weight" },
+      { "label": "Range", "value": "12 mi", "numericValue": 12, "unitType": "distance" },
+      { "label": "Capacity", "value": "300 lbs", "numericValue": 300, "unitType": "weight" }
+    ],
+    "specs": {
+      "weightLbs": 50,
+      "capacityLbs": 300,
+      "rangeMiles": 12,
+      "seatWidthIn": 17.5,
+      "battery": "24V 12Ah Lithium (288 Wh, Airline-Compliant)",
+      "frame": "Aircraft Aluminum",
+      "warranty": "3-year frame, 1-year electronics"
+    },
+    "tags": ["1000-2500", "airline-approved", "indoor-tight-turns"],
+    "affiliate": {
+      "merchant": "Amazon",
+      "url": "https://www.amazon.com/s?k=Rubicon+DX04+folding+electric+wheelchair",
+      "secondary": { "label": "Compare folding power wheelchairs on Amazon", "url": "https://www.amazon.com/s?k=Rubicon+folding+electric+wheelchair" }
+    },
+    "updatedAt": "2026-12-01"
+  },
+  {
+    "id": "medline-ultralight-transport",
+    "modelCode": "MD-UT15",
+    "name": "Medline Ultralight Freedom Transport",
+    "brand": "Medline",
+    "category": "transport-chairs",
+    "image": "/images/products/medline-ultralight-transport.svg",
+    "imageAlt": "Medline Ultralight Freedom 15 lb aluminum transport chair",
+    "price": 179,
+    "rating": 9.1,
+    "badge": "Best Transport Chair",
+    "summary": "Weighing under 15 lbs with loop caregiver hand brakes, this aluminum transport chair makes doctor visits and airport transfers effortless for solo caregivers.",
+    "bestFor": "Caregivers who frequently lift a chair in and out of a car for appointments, malls, and travel.",
+    "pros": [
+      "Featherlight 14.8 lbs—nearly anyone can lift it with one hand",
+      "Attendant hand brakes provide confident downhill control",
+      "Folds down to 9.5 inches wide with a built-in carry strap"
+    ],
+    "cons": [
+      "Small 8-inch wheels transmit bumps on brick or gravel paths",
+      "Cannot be self-propelled by the rider"
+    ],
+    "notFor": [
+      "Independent users who want to push themselves",
+      "Outdoor trails or uneven cobblestones"
+    ],
+    "keySpecs": [
+      { "label": "Weight", "value": "14.8 lbs", "numericValue": 14.8, "unitType": "weight" },
+      { "label": "Capacity", "value": "300 lbs", "numericValue": 300, "unitType": "weight" },
+      { "label": "Folded Width", "value": "9.5 in", "numericValue": 9.5, "unitType": "length" }
+    ],
+    "specs": {
+      "weightLbs": 14.8,
+      "capacityLbs": 300,
+      "seatWidthIn": 19,
+      "foldedWidthIn": 9.5,
+      "frame": "Lightweight Aluminum",
+      "warranty": "Limited lifetime frame"
+    },
+    "tags": ["under-1000", "under-25-lbs", "airline-approved", "indoor-tight-turns", "caregiver-friendly"],
+    "affiliate": {
+      "merchant": "Amazon",
+      "url": "https://www.amazon.com/s?k=Medline+Ultralight+Freedom+transport+wheelchair",
+      "secondary": { "label": "Browse Medline transport chairs on Amazon", "url": "https://www.amazon.com/s?k=Medline+lightweight+transport+wheelchair" }
+    },
+    "updatedAt": "2026-12-05"
+  },
+  {
+    "id": "drive-expedition-19",
+    "modelCode": "DM-EX19",
+    "name": "Drive Medical Expedition 19\"",
+    "brand": "Drive Medical",
+    "category": "transport-chairs",
+    "image": "/images/products/drive-expedition-19.svg",
+    "imageAlt": "Drive Medical Expedition 19-inch transport chair with 12-inch rear wheels",
+    "price": 219,
+    "rating": 8.8,
+    "badge": "Best Outdoor Transport",
+    "summary": "Upgraded 12-inch rear flat-free wheels give the Expedition noticeably smoother rolling over sidewalks and thresholds while staying under 19 lbs.",
+    "bestFor": "Families who use a transport chair outdoors on sidewalks, parks, and cruises rather than strictly smooth hospital floors.",
+    "pros": [
+      "12-inch rear wheels glide over door thresholds and sidewalk cracks",
+      "19 lbs aluminum frame still lifts easily into small trunks",
+      "Includes companion loop brakes and seat belt out of the box"
+    ],
+    "cons": [
+      "Slightly bulkier when folded than 8-inch wheel transport chairs",
+      "Swing-away footrests feel a bit loose when unlatched"
+    ],
+    "notFor": [
+      "Users who need self-propulsion",
+      "Riders needing a narrow 16-inch seat"
+    ],
+    "keySpecs": [
+      { "label": "Weight", "value": "19 lbs", "numericValue": 19, "unitType": "weight" },
+      { "label": "Capacity", "value": "300 lbs", "numericValue": 300, "unitType": "weight" },
+      { "label": "Seat Width", "value": "19 in", "numericValue": 19, "unitType": "length" }
+    ],
+    "specs": {
+      "weightLbs": 19,
+      "capacityLbs": 300,
+      "seatWidthIn": 19,
+      "foldedWidthIn": 11,
+      "frame": "Powder-Coated Aluminum",
+      "warranty": "Limited lifetime frame"
+    },
+    "tags": ["under-1000", "under-25-lbs", "airline-approved", "outdoor-all-terrain", "caregiver-friendly"],
+    "affiliate": {
+      "merchant": "Amazon",
+      "url": "https://www.amazon.com/s?k=Drive+Medical+Expedition+19+transport+wheelchair"
+    },
+    "updatedAt": "2026-11-26"
+  },
+  {
+    "id": "invacare-tracer-iv",
+    "modelCode": "IN-TR4-22",
+    "name": "Invacare Tracer IV Heavy-Duty",
+    "brand": "Invacare",
+    "category": "heavy-duty-bariatric",
+    "image": "/images/products/invacare-tracer-iv.svg",
+    "imageAlt": "Invacare Tracer IV heavy-duty bariatric wheelchair",
+    "price": 589,
+    "rating": 9.2,
+    "badge": "Best Heavy-Duty Manual",
+    "summary": "A clinical-grade reinforced carbon-steel wheelchair rated for 450 lbs, featuring heavy-duty inner liners, dual-axle positioning, and rock-solid tracking.",
+    "bestFor": "Larger riders up to 450 lbs who want institutional reliability, zero frame flex, and easy parts availability worldwide.",
+    "pros": [
+      "450 lb weight capacity backed by heavy-duty gusseted steel frame",
+      "Available in 20\", 22\", and 24\" seat widths with reinforced upholstery",
+      "Removable desk-length arms and dual-axle hemi height adjustment"
+    ],
+    "cons": [
+      "Weighs 49 lbs—loading into a car requires a ramp or two people",
+      "Wide overall footprint (up to 32 in) can be tight in narrow bathrooms"
+    ],
+    "notFor": [
+      "Frequent trunk lifting without a vehicle ramp or lift",
+      "Homes with doorways narrower than 30 inches"
+    ],
+    "keySpecs": [
+      { "label": "Capacity", "value": "450 lbs", "numericValue": 450, "unitType": "weight" },
+      { "label": "Weight", "value": "49 lbs", "numericValue": 49, "unitType": "weight" },
+      { "label": "Seat Width", "value": "22 in", "numericValue": 22, "unitType": "length" }
+    ],
+    "specs": {
+      "capacityLbs": 450,
+      "weightLbs": 49,
+      "seatWidthIn": 22,
+      "foldedWidthIn": 13.5,
+      "frame": "Reinforced Carbon Steel",
+      "warranty": "5-year frame and crossbraces"
+    },
+    "tags": ["under-1000", "bariatric-400-plus", "all-day-comfort"],
+    "affiliate": {
+      "merchant": "Amazon",
+      "url": "https://www.amazon.com/s?k=Invacare+Tracer+IV+heavy+duty+wheelchair",
+      "secondary": { "label": "Browse Invacare bariatric wheelchairs on Amazon", "url": "https://www.amazon.com/s?k=Invacare+heavy+duty+bariatric+wheelchair" }
+    },
+    "updatedAt": "2026-12-03"
+  },
+  {
+    "id": "drive-sentra-ec-hd",
+    "modelCode": "DM-SEC24",
+    "name": "Drive Sentra EC Heavy-Duty",
+    "brand": "Drive Medical",
+    "category": "heavy-duty-bariatric",
+    "image": "/images/products/drive-sentra-ec-hd.svg",
+    "imageAlt": "Drive Sentra EC extra-wide 500 lb bariatric wheelchair",
+    "price": 479,
+    "rating": 8.7,
+    "badge": "Best 500 lb Capacity",
+    "summary": "Double cross-brace steel construction supports up to 500 lbs with an extra-wide 24-inch seat and reinforced steel side panels at a surprisingly approachable price.",
+    "bestFor": "Users needing a 500 lb weight rating and extra-wide 24-inch seating under $500.",
+    "pros": [
+      "500 lb capacity with double cross-brace stability",
+      "Easy-to-wipe heavy-duty vinyl upholstery resists tearing",
+      "Removable padded armrests aid safe transfers"
+    ],
+    "cons": [
+      "59 lbs chair weight makes solo lifting impractical",
+      "Vinyl seat benefits from a breathable pressure-relief cushion"
+    ],
+    "notFor": [
+      "Travel or daily car loading without a hitch carrier",
+      "Narrow apartments or hallways"
+    ],
+    "keySpecs": [
+      { "label": "Capacity", "value": "500 lbs", "numericValue": 500, "unitType": "weight" },
+      { "label": "Weight", "value": "59 lbs", "numericValue": 59, "unitType": "weight" },
+      { "label": "Seat Width", "value": "24 in", "numericValue": 24, "unitType": "length" }
+    ],
+    "specs": {
+      "capacityLbs": 500,
+      "weightLbs": 59,
+      "seatWidthIn": 24,
+      "foldedWidthIn": 14,
+      "frame": "Double-Braced Carbon Steel",
+      "warranty": "Limited lifetime frame"
+    },
+    "tags": ["under-1000", "bariatric-400-plus"],
+    "affiliate": {
+      "merchant": "Amazon",
+      "url": "https://www.amazon.com/s?k=Drive+Medical+Sentra+EC+heavy+duty+wheelchair"
+    },
+    "updatedAt": "2026-11-28"
+  },
+  {
+    "id": "karman-vip-515",
+    "modelCode": "KM-VIP515",
+    "name": "Karman VIP-515 Tilt-in-Space",
+    "brand": "Karman Healthcare",
+    "category": "reclining-tilt",
+    "image": "/images/products/karman-vip-515.svg",
+    "imageAlt": "Karman VIP-515 folding tilt-in-space wheelchair",
+    "price": 1795,
+    "rating": 9.2,
+    "badge": "Best Tilt-in-Space",
+    "summary": "A rare folding tilt-in-space wheelchair weighing just 36 lbs, offering 0° to 35° center-of-gravity tilt for pressure relief without sacrificing trunk portability.",
+    "bestFor": "All-day users who need clinical pressure redistribution and caregiver-controlled tilt while still folding the chair for car rides.",
+    "pros": [
+      "35° tilt-in-space shifts pressure off the tailbone without shear or sliding",
+      "Aluminum frame weighs 36 lbs—far lighter than typical 65 lb rehab tilt chairs",
+      "Folds compactly and includes height-adjustable headrest and anti-tippers"
+    ],
+    "cons": [
+      "Higher cost than standard reclining chairs",
+      "Limited to 255 lb weight capacity"
+    ],
+    "notFor": [
+      "Users who want to lie completely flat at 180°",
+      "Riders over 255 lbs"
+    ],
+    "keySpecs": [
+      { "label": "Weight", "value": "36 lbs", "numericValue": 36, "unitType": "weight" },
+      { "label": "Tilt Range", "value": "0° – 35°" },
+      { "label": "Capacity", "value": "255 lbs", "numericValue": 255, "unitType": "weight" }
+    ],
+    "specs": {
+      "weightLbs": 36,
+      "capacityLbs": 255,
+      "seatWidthIn": 18,
+      "reclineAngle": "0° – 35° Tilt-in-Space",
+      "frame": "6061 T6 Aircraft Aluminum",
+      "warranty": "Limited lifetime frame"
+    },
+    "tags": ["1000-2500", "all-day-comfort", "caregiver-friendly"],
+    "affiliate": {
+      "merchant": "Amazon",
+      "url": "https://www.amazon.com/s?k=Karman+VIP-515+tilt+in+space+wheelchair",
+      "secondary": { "label": "Compare tilt-in-space wheelchairs on Amazon", "url": "https://www.amazon.com/s?k=folding+tilt+in+space+wheelchair" }
+    },
+    "updatedAt": "2026-12-07"
+  },
+  {
+    "id": "drive-silver-sport-recline",
+    "modelCode": "DM-SSR18",
+    "name": "Drive Silver Sport Full-Reclining",
+    "brand": "Drive Medical",
+    "category": "reclining-tilt",
+    "image": "/images/products/drive-silver-sport-recline.svg",
+    "imageAlt": "Drive Medical Silver Sport full-reclining high-back wheelchair",
+    "price": 389,
+    "rating": 8.5,
+    "badge": "Best Budget Recliner",
+    "summary": "A hydraulic full-reclining wheelchair with elevating padded legrests, removable headrest extension, and rear anti-tippers—built for home recovery under $400.",
+    "bestFor": "Post-surgery recovery, orthostatic hypotension management, or resting comfortably at home on a budget.",
+    "pros": [
+      "Smooth hydraulic backrest reclines from 90° to 180°",
+      "Includes elevating legrests, headrest extension, and rear anti-tippers",
+      "Under $400 makes it accessible for short-term recovery"
+    ],
+    "cons": [
+      "Heavy at 48 lbs; best kept on one floor at home",
+      "Reclining without tilt can cause minor forward sliding if used all day"
+    ],
+    "notFor": [
+      "Frequent car transport",
+      "Users at high risk of pressure sores who need true tilt-in-space"
+    ],
+    "keySpecs": [
+      { "label": "Weight", "value": "48 lbs", "numericValue": 48, "unitType": "weight" },
+      { "label": "Recline", "value": "90° – 180°" },
+      { "label": "Capacity", "value": "300 lbs", "numericValue": 300, "unitType": "weight" }
+    ],
+    "specs": {
+      "weightLbs": 48,
+      "capacityLbs": 300,
+      "seatWidthIn": 18,
+      "reclineAngle": "90° – 180° Full Recline",
+      "frame": "Powder-Coated Carbon Steel",
+      "warranty": "Limited lifetime frame"
+    },
+    "tags": ["under-1000", "all-day-comfort"],
+    "affiliate": {
+      "merchant": "Amazon",
+      "url": "https://www.amazon.com/s?k=Drive+Medical+Silver+Sport+reclining+wheelchair",
+      "secondary": { "label": "Browse reclining wheelchairs on Amazon", "url": "https://www.amazon.com/s?k=Drive+Medical+full+reclining+wheelchair" }
+    },
+    "updatedAt": "2026-12-02"
+  }
+]

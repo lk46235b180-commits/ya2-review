@@ -1,0 +1,16 @@
+---
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<div class="unit-toggle" role="group" aria-label="Measurement units" data-unit-toggle>
+  <button type="button" data-set-unit="imperial" aria-pressed="true">
+    {compact ? 'lbs / in' : 'Imperial (lbs / in)'}
+  </button>
+  <button type="button" data-set-unit="metric" aria-pressed="false">
+    {compact ? 'kg / cm' : 'Metric (kg / cm)'}
+  </button>
+</div>
+

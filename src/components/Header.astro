@@ -1,0 +1,105 @@
+---
+import { SITE } from '../site';
+import UnitToggle from './UnitToggle.astro';
+import { getArticlesByType, getCategories, articleUrl, categoryUrl, tagUrl } from '../lib/data';
+
+interface Props {
+  active?: string;
+}
+const { active } = Astro.props;
+const categories = getCategories();
+const rankings = getArticlesByType('ranking');
+const path = Astro.url.pathname;
+const cur = (href: string) => (path === href ? 'page' : undefined);
+
+const quickPills = [
+  ...categories.map((c) => ({ label: c.name, href: categoryUrl(c.slug) })),
+  { label: 'Under $1,000', href: tagUrl('under-1000') },
+  { label: 'Under 25 lbs', href: tagUrl('under-25-lbs') },
+  { label: 'Airline-Friendly', href: tagUrl('airline-approved') },
+];
+---
+
+<header class="site-header">
+  <div class="container header-bar">
+    <a href="/" class="logo" aria-label={`${SITE.name} – Home`}>
+      <img src="/favicon.svg" alt="" class="logo-mark" width="32" height="32" />
+      {SITE.name}
+      <small>{SITE.tagline}</small>
+    </a>
+
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <ul>
+        <li>
+          <a href={rankings[0] ? articleUrl(rankings[0]) : '/best/'} class="nav-hot" aria-current={cur('/best/best-wheelchairs/')}>
+            🏆 Best Wheelchairs
+          </a>
+        </li>
+        <li>
+          <details class="nav-dd">
+            <summary class={active === 'types' ? 'is-active' : undefined}>Shop by Type</summary>
+            <ul class="dd-panel">
+              <li class="dd-title">Wheelchair Types</li>
+              {
+                categories.map((c) => (
+                  <li>
+                    <a href={categoryUrl(c.slug)} aria-current={cur(categoryUrl(c.slug))}>
+                      <span aria-hidden="true">{c.icon}</span> {c.name}
+                    </a>
+                  </li>
+                ))
+              }
+              <li class="dd-title">By Need & Budget</li>
+              <li><a href={tagUrl('under-1000')}>Under $1,000</a></li>
+              <li><a href={tagUrl('under-25-lbs')}>Under 25 lbs</a></li>
+              <li><a href="/use-cases/"><strong>All Use Cases →</strong></a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="/compare/" aria-current={cur('/compare/')}>Compare</a></li>
+        <li><a href="/reviews/" aria-current={cur('/reviews/')}>Reviews</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-tools">
+      <UnitToggle compact />
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="quick-bar">
+    <div class="container" role="navigation" aria-label="Quick wheelchair filters">
+      <span class="quick-label">Quick Filter:</span>
+      {
+        quickPills.map((p) => (
+          <a class="pill pill-sm" href={p.href} aria-current={cur(p.href)}>
+            {p.label}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.getElementById('main-nav');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    toggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+    nav?.classList.toggle('is-open', !open);
+  });
+  document.addEventListener('click', (e) => {
+    document.querySelectorAll<HTMLDetailsElement>('.nav-dd[open]').forEach((dd) => {
+      if (!dd.contains(e.target as Node)) dd.open = false;
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll<HTMLDetailsElement>('.nav-dd[open]').forEach((dd) => (dd.open = false));
+    if (nav?.classList.contains('is-open')) toggle?.click();
+  });
+</script>

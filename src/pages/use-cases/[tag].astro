@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FilterableProducts from '../../components/FilterableProducts.astro';
+import RelatedArticles from '../../components/RelatedArticles.astro';
+import { getTags, getTagsByGroup, getProductsByTag, getUsedTags, getArticles, getCategories, tagUrl, type Tag } from '../../lib/data';
+
+export function getStaticPaths() {
+  return getTags().map((tag) => ({ params: { tag: tag.slug }, props: { tag } }));
+}
+const { tag } = Astro.props as { tag: Tag };
+const products = getProductsByTag(tag.slug);
+const otherTags = getUsedTags(products).filter((t) => t.slug !== tag.slug);
+const usedCategories = getCategories().filter((c) => products.some((p) => p.category === c.slug));
+const relatedArticles = getArticles()
+  .filter((a) => a.products.some((id) => products.some((p) => p.id === id)))
+  .slice(0, 3);
+const groups = getTagsByGroup();
+---
+
+<BaseLayout title={`Best Wheelchairs: ${tag.label}`} description={`Tested wheelchair picks matching “${tag.label}”, compared side by side with real-world specs.`}>
+  <div class="container">
+    <header class="article-head">
+      <Breadcrumbs items={[{ label: 'Use Cases', href: '/use-cases/' }, { label: tag.label }]} />
+      <h1>Best Wheelchairs: {tag.label}</h1>
+      <div class="lead"><p>{products.length} tested wheelchairs matching “{tag.label}”, ranked by overall score. Combine additional filters below.</p></div>
+      {
+        groups.map((g) => (
+          <div class="pill-group" style="margin-bottom:8px">
+            <span class="pill-group-label">{g.label}</span>
+            {g.tags.map((t) => (
+              <a class="pill pill-sm" href={tagUrl(t.slug)} aria-current={t.slug === tag.slug ? 'page' : undefined}>
+                {t.label}
+              </a>
+            ))}
+          </div>
+        ))
+      }
+    </header>
+
+    <section class="section">
+      {
+        products.length > 0 ? (
+          <FilterableProducts
+            products={products}
+            tags={otherTags}
+            categories={usedCategories.length > 1 ? usedCategories : []}
+            from={`use-case-${tag.slug}`}
+            showCategory
+          />
+        ) : (
+          <p class="empty-state">No wheelchairs currently match this filter. Check back soon as we add more models.</p>
+        )
+      }
+    </section>
+
+    <RelatedArticles articles={relatedArticles} title="Keep reading" />
+  </div>
+</BaseLayout>
+

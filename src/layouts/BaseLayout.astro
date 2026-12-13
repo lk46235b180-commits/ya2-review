@@ -1,0 +1,80 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../site';
+import { cleanInline, truncate } from '../lib/text';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  activeNav?: string;
+  bodyClass?: string;
+}
+
+const { title, description = SITE.description, image, noindex = false, jsonLd, activeNav, bodyClass } = Astro.props;
+const cleanTitle = cleanInline(title);
+const fullTitle = cleanTitle === SITE.name ? `${SITE.name} — ${SITE.tagline}` : `${cleanTitle} | ${SITE.name}`;
+const metaDesc = truncate(description, 160);
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
+const ogImage = image ? new URL(image, Astro.site ?? Astro.url).toString() : undefined;
+const ldList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+
+<!doctype html>
+<html lang={SITE.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={metaDesc} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#ffffff" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={metaDesc} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      try {
+        var u = localStorage.getItem('rs_unit');
+        if (u === 'metric') document.documentElement.setAttribute('data-unit', 'metric');
+      } catch (e) {}
+    </script>
+    {ldList.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />)}
+    <slot name="head" />
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <Header active={activeNav} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      const applyUnit = (unit: string) => {
+        const isMetric = unit === 'metric';
+        if (isMetric) document.documentElement.setAttribute('data-unit', 'metric');
+        else document.documentElement.removeAttribute('data-unit');
+        try { localStorage.setItem('rs_unit', isMetric ? 'metric' : 'imperial'); } catch {}
+        document.querySelectorAll<HTMLButtonElement>('[data-set-unit]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.setUnit === (isMetric ? 'metric' : 'imperial')));
+        });
+      };
+      const initial = document.documentElement.getAttribute('data-unit') === 'metric' ? 'metric' : 'imperial';
+      applyUnit(initial);
+      document.addEventListener('click', (e) => {
+        const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-set-unit]');
+        if (btn?.dataset.setUnit) applyUnit(btn.dataset.setUnit);
+      });
+    </script>
+  </body>
+</html>
