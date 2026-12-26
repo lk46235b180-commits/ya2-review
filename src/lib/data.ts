@@ -7,6 +7,7 @@ import tagsRaw from '../data/tags.json';
 import productsRaw from '../data/products.json';
 import articlesRaw from '../data/articles.json';
 import { cleanInline, cleanText, toParagraphs } from './text';
+import { AFFILIATE_CONFIG, buildAffiliateUrl } from '../config/affiliate';
 
 export type Better = 'higher' | 'lower' | null;
 export type UnitType = 'weight' | 'length' | 'distance' | 'none';
@@ -62,6 +63,7 @@ export interface Product {
   brand: string;
   category: string;
   image: string;
+  images: string[];
   imageAlt: string;
   price: number;
   rating: number;
@@ -75,6 +77,8 @@ export interface Product {
   keySpecs: KeySpec[];
   specs: Record<string, string | number>;
   tags: string[];
+  /** Direct affiliate destination URL (Mobility Department with ?aff=340). */
+  affiliateUrl: string;
   affiliate: AffiliateLink;
   updatedAt: string;
 }
@@ -167,6 +171,7 @@ const products: Product[] = (productsRaw as any[]).map((p) => {
     brand: cleanInline(p.brand),
     category: String(p.category),
     image: String(p.image ?? ''),
+    images: Array.isArray(p.images) && p.images.length > 0 ? p.images.map(String) : [String(p.image ?? '')].filter(Boolean),
     imageAlt: cleanInline(p.imageAlt || p.name),
     price: Number(p.price) || 0,
     rating: Math.max(0, Math.min(10, Number(p.rating) || 0)),
@@ -185,11 +190,15 @@ const products: Product[] = (productsRaw as any[]).map((p) => {
     })),
     specs,
     tags: (p.tags ?? []).map(String),
+    affiliateUrl: buildAffiliateUrl(String(p.affiliateUrl || p.affiliate?.url || '')),
     affiliate: {
-      merchant: cleanInline(p.affiliate?.merchant || 'Store'),
-      url: String(p.affiliate?.url ?? ''),
+      merchant: cleanInline(p.affiliate?.merchant || AFFILIATE_CONFIG.partnerName),
+      url: buildAffiliateUrl(String(p.affiliateUrl || p.affiliate?.url || '')),
       secondary: p.affiliate?.secondary?.url
-        ? { label: cleanInline(p.affiliate.secondary.label), url: String(p.affiliate.secondary.url) }
+        ? {
+            label: cleanInline(p.affiliate.secondary.label),
+            url: buildAffiliateUrl(String(p.affiliate.secondary.url)),
+          }
         : undefined,
     },
     updatedAt: String(p.updatedAt ?? ''),
@@ -244,7 +253,7 @@ const articles: Article[] = (articlesRaw as any[]).map((a) => ({
   for (const p of products) {
     if (!catSet.has(p.category)) errors.push(`Product "${p.id}": unknown category "${p.category}"`);
     for (const t of p.tags) if (!tagSet.has(t)) errors.push(`Product "${p.id}": unknown tag "${t}"`);
-    if (!/^https?:\/\//.test(p.affiliate.url)) errors.push(`Product "${p.id}": invalid affiliate URL`);
+    if (!/^https?:\/\//.test(p.affiliateUrl)) errors.push(`Product "${p.id}": invalid affiliateUrl`);
     if (!p.name) errors.push(`Product "${p.id}": missing name`);
   }
   for (const a of articles) {

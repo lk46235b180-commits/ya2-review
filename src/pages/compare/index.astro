@@ -122,7 +122,7 @@ const fieldMeta = UNIVERSAL_SPEC_FIELDS.map((f) => ({ key: f.key, label: f.label
       var table = document.getElementById('live-compare-table');
       if (!table || !selects.length) return;
 
-      var defaults = ['karman-s-ergo-115', 'pride-jazzy-carbon', 'medline-ultralight-transport', ''];
+      var defaults = ['paiseec-q5', 'forcemech-ultralite-g10', 'karman-s-ergo-305', 'comfygo-x-1'];
       var qs = new URLSearchParams(location.search);
       var fromUrl = (qs.get('models') || '').split(',').filter(function (id) { return Boolean(byId[id]); });
 
@@ -204,7 +204,7 @@ const fieldMeta = UNIVERSAL_SPEC_FIELDS.map((f) => ({ key: f.key, label: f.label
         });
 
         rows.push('<tr><th scope="row">Price &amp; Stock</th>' + chosen.map(function (p) {
-          return '<td><a class="btn btn-cta btn-sm btn-block" href="' + esc(p.goHref) + '" rel="sponsored nofollow noopener" target="_blank">Check price →</a></td>';
+          return '<td><a class="btn btn-cta btn-sm btn-block" href="' + esc(p.goHref) + '" rel="sponsored nofollow noopener" target="_blank">View Latest Price →</a></td>';
         }).join('') + '</tr>');
 
         table.querySelector('thead').innerHTML = thead;

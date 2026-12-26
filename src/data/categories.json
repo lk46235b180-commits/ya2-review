@@ -1,76 +1,54 @@
 [
   {
-    "slug": "lightweight-folding",
-    "name": "Lightweight & Folding",
-    "shortName": "Lightweight",
-    "icon": "♿",
-    "description": "Self-propelled manual wheelchairs under 35 lbs engineered for easier car trunk loading, smooth everyday rolling, and compact storage.",
-    "specFields": [
-      { "key": "weightLbs", "label": "Chair Weight", "unit": "lbs", "unitType": "weight", "better": "lower" },
-      { "key": "capacityLbs", "label": "Weight Capacity", "unit": "lbs", "unitType": "weight", "better": "higher" },
-      { "key": "seatWidthIn", "label": "Seat Width", "unit": "in", "unitType": "length", "better": null },
-      { "key": "foldedWidthIn", "label": "Folded Width", "unit": "in", "unitType": "length", "better": "lower" },
-      { "key": "frame", "label": "Frame Material", "unit": "", "unitType": "none", "better": null },
-      { "key": "warranty", "label": "Frame Warranty", "unit": "", "unitType": "none", "better": null }
-    ],
-    "faq": [
-      {
-        "q": "What counts as a truly lightweight wheelchair?",
-        "a": "Standard steel wheelchairs weigh 36–45 lbs (16–20 kg). A lightweight manual chair typically weighs 25–34 lbs (11–15 kg), while ultra-lightweight models drop below 25 lbs (11.3 kg) using 7000-series aluminum or carbon fiber."
-      },
-      {
-        "q": "How do I pick the right seat width?",
-        "a": "Measure the widest part of the hips while seated and add 1 to 2 inches (2.5–5 cm) for clothing and comfort. Most adults fit an 18-inch (45.7 cm) seat, while narrower frames (16 in) pass through tight residential doorways more easily."
-      }
-    ]
-  },
-  {
     "slug": "electric-power",
     "name": "Electric / Power",
     "shortName": "Electric / Power",
     "icon": "⚡",
-    "description": "Folding travel power wheelchairs and everyday motorized chairs evaluated for real-world range, joystick control, turning radius, and airline battery compliance.",
+    "description": "Ultra-light carbon fiber folding power wheelchairs designed for single-person trunk loading, tight indoor turns, and airline travel.",
     "specFields": [
-      { "key": "weightLbs", "label": "Weight (with battery)", "unit": "lbs", "unitType": "weight", "better": "lower" },
+      { "key": "weightLbs", "label": "Chair Weight", "unit": "lbs", "unitType": "weight", "better": "lower" },
       { "key": "capacityLbs", "label": "Weight Capacity", "unit": "lbs", "unitType": "weight", "better": "higher" },
       { "key": "rangeMiles", "label": "Driving Range", "unit": "mi", "unitType": "distance", "better": "higher" },
       { "key": "seatWidthIn", "label": "Seat Width", "unit": "in", "unitType": "length", "better": null },
-      { "key": "battery", "label": "Battery & Airline Status", "unit": "", "unitType": "none", "better": null },
-      { "key": "warranty", "label": "Frame Warranty", "unit": "", "unitType": "none", "better": null }
+      { "key": "turningRadiusIn", "label": "Turning Radius", "unit": "in", "unitType": "length", "better": "lower" },
+      { "key": "motor", "label": "Motor", "unit": "", "unitType": "none", "better": null },
+      { "key": "battery", "label": "Battery", "unit": "", "unitType": "none", "better": null },
+      { "key": "frame", "label": "Frame Material", "unit": "", "unitType": "none", "better": null }
     ],
     "faq": [
       {
-        "q": "Can I fly internationally with a folding electric wheelchair?",
-        "a": "Most airlines follow IATA and FAA rules allowing lithium-ion wheelchair batteries up to 300 Wh (or two 160 Wh spares) when removed and carried in the cabin. Always confirm battery watt-hours with your airline at least 48 hours before departure."
+        "q": "Can I take a carbon fiber folding electric wheelchair on an airplane?",
+        "a": "Both the PAISEEC Q5 (24V 10Ah removable lithium) and Forcemech Ultralite G10 (24V 10Ah lithium, 2 lbs) are designed for airline travel. Remove the lithium battery to carry in the cabin and confirm with your airline before departure."
       },
       {
-        "q": "How realistic are manufacturer driving range claims?",
-        "a": "Real-world range is usually 70–85% of lab estimates once you factor in rider weight, hills, and textured sidewalks. For full-day outings, look for at least 12 miles (19 km) of rated range."
+        "q": "What is the real difference between 22 lbs and 27 lbs in a folding power chair?",
+        "a": "The PAISEEC Q5 weighs 22 lbs without its battery, while the Forcemech Ultralite G10 weighs 25 lbs without its battery (27 lbs with battery). Both are light enough for most adults to lift into a car trunk compared to standard 50–75 lb power chairs."
       }
     ]
   },
   {
-    "slug": "transport-chairs",
-    "name": "Transport Chairs",
-    "shortName": "Transport",
-    "icon": "🧳",
-    "description": "Ultra-compact caregiver-pushed wheelchairs with four small wheels, built for doctor visits, airport terminals, and quick trunk transfers.",
+    "slug": "lightweight-folding",
+    "name": "Lightweight & Folding",
+    "shortName": "Lightweight Manual",
+    "icon": "♿",
+    "description": "Folding manual wheelchairs with ergonomic seating, adjustable height options, and quick-detach wheels for everyday independence and car travel.",
     "specFields": [
       { "key": "weightLbs", "label": "Chair Weight", "unit": "lbs", "unitType": "weight", "better": "lower" },
       { "key": "capacityLbs", "label": "Weight Capacity", "unit": "lbs", "unitType": "weight", "better": "higher" },
       { "key": "seatWidthIn", "label": "Seat Width", "unit": "in", "unitType": "length", "better": null },
       { "key": "foldedWidthIn", "label": "Folded Width", "unit": "in", "unitType": "length", "better": "lower" },
-      { "key": "frame", "label": "Frame Material", "unit": "", "unitType": "none", "better": null },
-      { "key": "warranty", "label": "Frame Warranty", "unit": "", "unitType": "none", "better": null }
+      { "key": "unfoldedDims", "label": "Overall Dimensions", "unit": "", "unitType": "none", "better": null },
+      { "key": "frame", "label": "Frame & Build", "unit": "", "unitType": "none", "better": null },
+      { "key": "warranty", "label": "Warranty", "unit": "", "unitType": "none", "better": null }
     ],
     "faq": [
       {
-        "q": "What is the difference between a transport chair and a standard wheelchair?",
-        "a": "Transport chairs have four small wheels (usually 8–12 inches) and must be pushed by a caregiver. They cannot be self-propelled, but they are significantly lighter and narrower when folded."
+        "q": "How do I choose between the Karman S-Ergo 305 and the ComfyGO X-1?",
+        "a": "Choose the Karman S-Ergo 305 ($760) if you want the patented S-Shape ergonomic seating system, adjustable 18\"/19\"/20\" seat height, and a lighter 29 lb weight without riggings. Choose the X-1 ComfyGO ($499) if you want a higher 300 lb weight capacity, quick-detach rear wheels, and a 3-year frame warranty under $500."
       },
       {
-        "q": "Do I need caregiver hand brakes on a transport chair?",
-        "a": "Yes—if you navigate parking ramps, sloped sidewalks, or curbs, attendant loop hand brakes give the caregiver much safer speed control than wheel locks alone."
+        "q": "Will these manual wheelchairs fit through standard residential doorways?",
+        "a": "Yes. The Karman S-Ergo 305 measures 24\" or 26\" wide open (depending on the 16\" or 18\" seat), and the X-1 ComfyGO Standard measures 24.5\" wide open—both comfortably clear standard 28\"–32\" interior doorways."
       }
     ]
   },
@@ -79,48 +57,25 @@
     "name": "Heavy-Duty & Bariatric",
     "shortName": "Heavy-Duty",
     "icon": "🛡️",
-    "description": "Reinforced wide-seat wheelchairs rated for 350 to 500+ lbs, combining double cross-brace durability with comfortable all-day posture support.",
+    "description": "Reinforced 500 lb capacity folding electric wheelchairs with wide seating, dual motors, and dual shock absorbers for confident indoor and outdoor mobility.",
     "specFields": [
       { "key": "capacityLbs", "label": "Weight Capacity", "unit": "lbs", "unitType": "weight", "better": "higher" },
-      { "key": "weightLbs", "label": "Chair Weight", "unit": "lbs", "unitType": "weight", "better": "lower" },
+      { "key": "weightLbs", "label": "Total Weight (with battery)", "unit": "lbs", "unitType": "weight", "better": "lower" },
       { "key": "seatWidthIn", "label": "Seat Width", "unit": "in", "unitType": "length", "better": null },
+      { "key": "rangeMiles", "label": "Driving Range", "unit": "mi", "unitType": "distance", "better": "higher" },
       { "key": "foldedWidthIn", "label": "Folded Width", "unit": "in", "unitType": "length", "better": "lower" },
-      { "key": "frame", "label": "Frame Material", "unit": "", "unitType": "none", "better": null },
-      { "key": "warranty", "label": "Frame Warranty", "unit": "", "unitType": "none", "better": null }
+      { "key": "motor", "label": "Motors", "unit": "", "unitType": "none", "better": null },
+      { "key": "battery", "label": "Battery", "unit": "", "unitType": "none", "better": null },
+      { "key": "unfoldedDims", "label": "Unfolded Dimensions", "unit": "", "unitType": "none", "better": null }
     ],
     "faq": [
       {
-        "q": "Will a bariatric wheelchair fit through standard home doorways?",
-        "a": "Check total outside width—not just seat width. A 22-inch seat chair often measures 30 inches wheel-to-wheel, which fits a standard 32-inch doorway but may be tight in older homes with 28-inch bathroom doors."
+        "q": "Will the Mammoth EX fit through home doorways?",
+        "a": "The Mammoth EX measures 28.5 inches wide unfolded (38\" × 28.5\" × 37\") with a 21.5-inch wide seat, so it passes through standard 30\"–32\" doorways while giving larger riders substantially more room than standard 18\" chairs."
       },
       {
-        "q": "Should I leave a safety margin on weight capacity?",
-        "a": "Yes. Aim for a capacity rated at least 30–50 lbs (14–23 kg) above the user's weight to account for clothing, cushions, bags, and long-term frame longevity."
-      }
-    ]
-  },
-  {
-    "slug": "reclining-tilt",
-    "name": "Reclining & Tilt",
-    "shortName": "Reclining & Tilt",
-    "icon": "🛋️",
-    "description": "High-back reclining and tilt-in-space wheelchairs designed for pressure relief, post-surgery recovery, and extended seated comfort.",
-    "specFields": [
-      { "key": "weightLbs", "label": "Chair Weight", "unit": "lbs", "unitType": "weight", "better": "lower" },
-      { "key": "capacityLbs", "label": "Weight Capacity", "unit": "lbs", "unitType": "weight", "better": "higher" },
-      { "key": "seatWidthIn", "label": "Seat Width", "unit": "in", "unitType": "length", "better": null },
-      { "key": "reclineAngle", "label": "Recline / Tilt Range", "unit": "", "unitType": "none", "better": null },
-      { "key": "frame", "label": "Frame Material", "unit": "", "unitType": "none", "better": null },
-      { "key": "warranty", "label": "Frame Warranty", "unit": "", "unitType": "none", "better": null }
-    ],
-    "faq": [
-      {
-        "q": "What is the difference between reclining and tilt-in-space?",
-        "a": "A reclining wheelchair opens the angle between the backrest and seat, which is great for resting or transfers. Tilt-in-space pivots the entire seat and back together to redistribute pressure without causing sliding or shear."
-      },
-      {
-        "q": "Are anti-tippers required on reclining wheelchairs?",
-        "a": "Always keep rear anti-tippers installed on any reclining chair. Leaning the backrest past 120 degrees shifts the center of gravity rearward and makes anti-tippers essential for safety."
+        "q": "Can one person lift a 500 lb bariatric folding power chair into a car?",
+        "a": "At 70 lbs without the battery (77 lbs total), the Mammoth EX folds to 16.5\" × 28.5\" × 30\" for storage and vehicle transport, though most owners use a folding ramp or two-person lift for loading."
       }
     ]
   }

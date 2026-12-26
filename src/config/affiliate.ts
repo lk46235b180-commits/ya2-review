@@ -1,56 +1,31 @@
 /**
- * Centralized Affiliate Configuration
+ * Centralized Affiliate Configuration (Mobility Department — Shopify)
  * ---------------------------------------------------------------------------
- * Add your Amazon Associates tracking ID below (e.g. 'rollsavvy-20').
- * Every Amazon link routed through `/go/[id]/` will automatically append
- * `?tag=<amazonTag>` at build time and during client-side redirects.
+ * Every outbound Mobility Department product link routed through `/go/[id]/`
+ * or fetched by `scripts/fetch-products.mjs` uses `affParam` + `affValue`
+ * (`?aff=340`) automatically.
  */
 export const AFFILIATE_CONFIG = {
-  /** Amazon Associates tracking ID (leave '' until you have one). */
-  amazonTag: '',
-
-  /** Optional UTM parameters appended to non-Amazon outbound retailer links. */
-  defaultUtmParams: {
-    utm_source: 'rollsavvy',
-    utm_medium: 'affiliate',
-  } as Record<string, string>,
-
+  partnerName: 'Mobility Department',
+  storeBaseUrl: 'https://mobilitydepartment.com',
+  affParam: 'aff',
+  affValue: '340',
   /** Redirect delay in seconds on `/go/[id]/`. 0 = immediate redirect. */
   redirectDelay: 0,
 };
 
-/** Returns true if the URL belongs to an Amazon storefront domain. */
-export function isAmazonUrl(rawUrl: string): boolean {
-  try {
-    return /(^|\.)amazon\./i.test(new URL(rawUrl).hostname);
-  } catch {
-    return false;
-  }
-}
-
 /**
- * Builds the final outbound affiliate URL:
- * - Amazon URLs receive `tag` from `AFFILIATE_CONFIG.amazonTag` (when set).
- * - Non-Amazon URLs receive `defaultUtmParams` plus optional `utm_campaign`.
+ * Ensures the affiliate parameter (`?aff=340`) is attached to the target URL
+ * without duplicating or clobbering existing query parameters.
  */
-export function buildAffiliateUrl(rawUrl: string, subId?: string): string {
+export function buildAffiliateUrl(rawUrl: string): string {
   try {
     const url = new URL(rawUrl);
-    if (isAmazonUrl(rawUrl)) {
-      const tag = AFFILIATE_CONFIG.amazonTag.trim();
-      if (tag) {
-        url.searchParams.set('tag', tag);
-      }
-      return url.toString();
+    if (AFFILIATE_CONFIG.affParam && AFFILIATE_CONFIG.affValue) {
+      url.searchParams.set(AFFILIATE_CONFIG.affParam, AFFILIATE_CONFIG.affValue);
     }
-
-    for (const [k, v] of Object.entries(AFFILIATE_CONFIG.defaultUtmParams)) {
-      if (!url.searchParams.has(k)) url.searchParams.set(k, v);
-    }
-    if (subId) url.searchParams.set('utm_campaign', subId);
     return url.toString();
   } catch {
     return rawUrl;
   }
 }
-

@@ -1,9 +1,8 @@
 ---
 /**
  * Centralized affiliate redirect: /go/[id]/
- * All CTA buttons point here so updating a product URL or Amazon Associates tag
- * only requires editing src/data/products.json or src/config/affiliate.ts.
- * ?from=<slug> tracks non-Amazon campaign source; ?alt=1 uses the secondary link.
+ * Uses the product's direct `affiliateUrl` (Mobility Department with ?aff=340).
+ * ?alt=1 redirects to the secondary URL if configured.
  */
 import { getProducts, type Product } from '../../lib/data';
 import { SITE } from '../../site';
@@ -13,10 +12,8 @@ export function getStaticPaths() {
   return getProducts().map((product) => ({ params: { id: product.id }, props: { product } }));
 }
 const { product } = Astro.props as { product: Product };
-const mainUrl = buildAffiliateUrl(product.affiliate.url, 'go');
-const altUrl = product.affiliate.secondary ? buildAffiliateUrl(product.affiliate.secondary.url, 'go') : mainUrl;
-const amazonTag = AFFILIATE_CONFIG.amazonTag.trim();
-const utmParams = Object.entries(AFFILIATE_CONFIG.defaultUtmParams);
+const mainUrl = buildAffiliateUrl(product.affiliateUrl);
+const altUrl = product.affiliate.secondary ? buildAffiliateUrl(product.affiliate.secondary.url) : mainUrl;
 ---
 
 <!doctype html>
@@ -40,22 +37,14 @@ const utmParams = Object.entries(AFFILIATE_CONFIG.defaultUtmParams);
   <body>
     <div class="box">
       <div class="spin" aria-hidden="true"></div>
-      <p>Taking you to <strong>{product.affiliate.merchant}</strong> to check current pricing for <strong>{product.name}</strong>…</p>
-      <a class="btn" id="go" href={mainUrl} rel="sponsored nofollow noopener">Click here if not redirected</a>
-      <small>Affiliate link: we may earn a small commission at no extra cost to you.</small>
+      <p>Taking you to <strong>{product.affiliate.merchant}</strong> to view the latest price for <strong>{product.name}</strong>…</p>
+      <a class="btn" id="go" href={mainUrl} rel="sponsored nofollow noopener">View Latest Price</a>
+      <small>Disclosure: Some links on this site are affiliate links. We may earn a commission at no extra cost to you if you make a purchase.</small>
     </div>
-    <script is:inline define:vars={{ mainUrl, altUrl, amazonTag, utmParams, delay: AFFILIATE_CONFIG.redirectDelay }}>
+    <script is:inline define:vars={{ mainUrl, altUrl, delay: AFFILIATE_CONFIG.redirectDelay }}>
       try {
         var q = new URLSearchParams(location.search);
-        var target = new URL(q.get('alt') === '1' ? altUrl : mainUrl);
-        if (/(^|\.)amazon\./i.test(target.hostname)) {
-          if (amazonTag) target.searchParams.set('tag', amazonTag);
-        } else {
-          utmParams.forEach(function (kv) { if (!target.searchParams.has(kv[0])) target.searchParams.set(kv[0], kv[1]); });
-          var from = (q.get('from') || '').replace(/[^a-z0-9-]/gi, '').slice(0, 80);
-          if (from) target.searchParams.set('utm_campaign', from);
-        }
-        var href = target.toString();
+        var href = q.get('alt') === '1' ? altUrl : mainUrl;
         document.getElementById('go').href = href;
         setTimeout(function () { location.replace(href); }, delay * 1000);
       } catch (e) {}

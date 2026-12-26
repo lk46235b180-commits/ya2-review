@@ -1,4 +1,4 @@
-export { AFFILIATE_CONFIG, buildAffiliateUrl, isAmazonUrl } from './config/affiliate';
+export { AFFILIATE_CONFIG, buildAffiliateUrl } from './config/affiliate';
 
 export const SITE = {
   name: 'RollSavvy',

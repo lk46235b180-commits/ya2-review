@@ -1,0 +1,9 @@
+# Dán URL sản phẩm Mobility Department vào bên dưới (mỗi dòng 1 link, dòng bắt đầu bằng # sẽ được bỏ qua).
+# Ví dụ:
+# https://mobilitydepartment.com/products/ten-san-pham
+# Sau khi dán xong, chạy: npm run fetch:products
+https://mobilitydepartment.com/products/paiseec-q5-ultra-lightweight-carbon-fiber-electric-wheelchair-22-lbs-folding-airline-friendly
+https://mobilitydepartment.com/products/forcemech-ultralite-g10-carbon-fiber-powerchair-only-26-lbs
+https://mobilitydepartment.com/products/mammoth-ex
+https://mobilitydepartment.com/products/karman-s-ergo-305-ultra-lightweight-ergonomic-wheelchair
+https://mobilitydepartment.com/products/x-1-comfygo-manual-lightweight-wheelchair

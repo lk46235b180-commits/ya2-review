@@ -34,11 +34,20 @@ const tags = p.tags.map((t) => getTag(t)).filter((t) => t !== undefined);
   <div class="review-body">
     <div class="review-aside">
       <ProductImage src={p.image} alt={p.imageAlt} />
+      {
+        p.images.length > 1 && (
+          <div class="review-gallery" aria-label={`More photos of ${p.name}`}>
+            {p.images.slice(1, 2).map((img, idx) => (
+              <ProductImage src={img} alt={`${p.imageAlt} – view ${idx + 2}`} />
+            ))}
+          </div>
+        )
+      }
       <div class="review-price">
         <span class="price">{formatPrice(p.price)}</span>
         <small>Typical street price</small>
       </div>
-      <CtaButton product={p} from={from} label="Check price" showSecondary />
+      <CtaButton product={p} from={from} label="Check Price" showSecondary />
       <div class="secondary-actions">
         {showModelPageLink && <a class="link-secondary" href={reviewUrl(p.id)}>Specs &amp; details →</a>}
         <a class="link-secondary" href={`/compare/?models=${p.id}`}>Compare ⇄</a>

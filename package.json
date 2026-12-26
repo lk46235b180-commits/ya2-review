@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "images": "node scripts/gen-placeholders.mjs",
+    "fetch:products": "node scripts/fetch-products.mjs",
     "astro": "astro"
   },
   "dependencies": {
