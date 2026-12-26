@@ -1,11 +1,17 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
-// Replace `site` with your production domain when deploying (used for canonical URLs & JSON-LD).
 export default defineConfig({
   site: 'https://wheelchairpicks.pages.dev',
   trailingSlash: 'always',
   build: {
     format: 'directory',
   },
+  integrations: [
+    sitemap({
+      // Exclude noindex affiliate redirect routes from the SEO sitemap.
+      filter: (page) => !page.includes('/go/'),
+    }),
+  ],
 });

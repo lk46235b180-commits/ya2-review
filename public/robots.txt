@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wheelchairpicks.pages.dev/sitemap-index.xml
