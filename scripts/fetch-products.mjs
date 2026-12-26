@@ -18,7 +18,7 @@ const IMAGES_DIR = join(ROOT, 'public/images/products');
 const AFF_PARAM = 'aff';
 const AFF_VALUE = '340';
 const MAX_IMAGES = 2;
-const USER_AGENT = 'RollSavvyProductFetcher/1.0 (+https://mobilitydepartment.com)';
+const USER_AGENT = 'WheelchairPicksProductFetcher/1.0 (+https://wheelchairpicks.pages.dev)';
 
 const NAMED_ENTITIES = {
   amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ',

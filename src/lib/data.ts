@@ -225,7 +225,7 @@ const articles: Article[] = (articlesRaw as any[]).map((a) => ({
     : [],
   faq: cleanFaq(a.faq),
   related: (a.related ?? []).map(String),
-  author: cleanInline(a.author || 'RollSavvy Editorial Team'),
+  author: cleanInline(a.author || 'WheelchairPicks Editorial Team'),
   publishedAt: String(a.publishedAt ?? ''),
   updatedAt: String(a.updatedAt ?? a.publishedAt ?? ''),
 }));
