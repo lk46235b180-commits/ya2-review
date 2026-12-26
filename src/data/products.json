@@ -275,5 +275,280 @@
       "url": "https://mobilitydepartment.com/products/x-1-comfygo-manual-lightweight-wheelchair?aff=340"
     },
     "updatedAt": "2026-12-26"
+  },
+  {
+    "id": "oas-air-carbon",
+    "modelCode": "OAS-FR08",
+    "name": "OAS Air Carbon Electric Wheelchair",
+    "brand": "OAS Mobility",
+    "category": "electric-power",
+    "image": "/images/products/oas-air-carbon-electric-wheelchair-1.png",
+    "images": [
+      "/images/products/oas-air-carbon-electric-wheelchair-1.png",
+      "/images/products/oas-air-carbon-electric-wheelchair-2.png"
+    ],
+    "imageAlt": "OAS Air Carbon 24 lb folding carbon fiber electric wheelchair",
+    "price": 2599,
+    "rating": 9.4,
+    "badge": "Best Premium Carbon Power",
+    "summary": "Weighing 24 lbs without its battery (28 lbs total) and folding in about three seconds to 28.3\" × 12.4\" × 27.5\", the OAS Air Carbon delivers up to 15 miles per charge from a TSA-approved 25.2V 10.2Ah lithium battery.\n\nDual 180W brushless motors climb up to 12° slopes at a quiet 50 dB, paired with a compact 30.47\" turning radius, 17.7\" cushioned seat (18.9\" inside armrests), IPX4 splash-resistant display with USB port, and a 5-year frame warranty backed by OAS Carbon Care+.",
+    "bestFor": "Active travelers and daily commuters who want a whisper-quiet (50 dB) 24 lb carbon fiber power chair with 15-mile range, 12° hill climbing, and 5-year frame coverage.",
+    "pros": [
+      "24 lbs without battery (28 lbs total) with 300 lb weight capacity and 3-second fold (28.3\" × 12.4\" × 27.5\")",
+      "Up to 15 miles per charge from a TSA-approved 25.2V 10.2Ah lithium battery (3–4 hr recharge, rated for 80% capacity after 800 cycles)",
+      "Dual 180W brushless motors handle 12° inclines at a quiet 50 dB with automatic electromagnetic ramp brakes and manual push clutch",
+      "5-year limited frame warranty plus Carbon Care+ program, left/right 360° joystick with LED light & USB port, and 4 color options"
+    ],
+    "cons": [
+      "Higher $2,599 price than the $1,599 PAISEEC Q5",
+      "2\" ground clearance and IPX4 splash rating are suited to paved paths and firm surfaces rather than heavy rain or rough trails"
+    ],
+    "notFor": [
+      "Shoppers looking for a folding electric chair under $1,500",
+      "Deep grass, loose gravel, or wet-weather off-road use"
+    ],
+    "keySpecs": [
+      { "label": "Weight (no battery)", "value": "24 lbs", "numericValue": 24, "unitType": "weight" },
+      { "label": "Range", "value": "15 mi", "numericValue": 15, "unitType": "distance" },
+      { "label": "Capacity", "value": "300 lbs", "numericValue": 300, "unitType": "weight" }
+    ],
+    "specs": {
+      "weightLbs": 24,
+      "capacityLbs": 300,
+      "rangeMiles": 15,
+      "seatWidthIn": 17.7,
+      "foldedWidthIn": 12.4,
+      "turningRadiusIn": 30.5,
+      "groundClearanceIn": 2,
+      "motor": "2 × 180W brushless RWD (10 N.m, 50 dB, 12° climb)",
+      "battery": "25.2V 10.2Ah TSA-approved lithium (3–4 hr charge)",
+      "frame": "Carbon fiber (5-year frame warranty + Carbon Care+)",
+      "unfoldedDims": "35.4\" L × 22.3\" W × 33.8\" H",
+      "foldedDims": "28.3\" × 12.4\" × 27.5\"",
+      "wheels": "7\" front / 10\" rear flat-free PU on magnesium rims"
+    },
+    "tags": ["over-2500", "under-25-lbs", "airline-approved", "indoor-tight-turns", "all-day-comfort", "caregiver-friendly"],
+    "affiliateUrl": "https://mobilitydepartment.com/products/oas-air-carbon-electric-wheelchair?aff=340",
+    "affiliate": {
+      "merchant": "Mobility Department",
+      "url": "https://mobilitydepartment.com/products/oas-air-carbon-electric-wheelchair?aff=340"
+    },
+    "updatedAt": "2026-12-26"
+  },
+  {
+    "id": "reyhee-roamer",
+    "modelCode": "REYHEEROAMER",
+    "name": "Reyhee Roamer Folding Electric Wheelchair",
+    "brand": "Reyhee",
+    "category": "electric-power",
+    "image": "/images/products/reyhee-roamer-folding-electric-wheelchair-1.jpg",
+    "images": [
+      "/images/products/reyhee-roamer-folding-electric-wheelchair-1.jpg",
+      "/images/products/reyhee-roamer-folding-electric-wheelchair-2.jpg"
+    ],
+    "imageAlt": "Reyhee Roamer folding electric wheelchair with rear shock absorption",
+    "price": 999,
+    "rating": 8.8,
+    "badge": "Best Power Under $1,000",
+    "summary": "At $999, the FDA-cleared Class II Reyhee Roamer is one of the most affordable folding electric wheelchairs offering a 300 lb weight capacity, up to 15.5 miles of range from a 24V 12Ah lithium-ion battery, and rear shock absorption springs.\n\nIt pairs a 24V 200W brushless DC motor (3.7 mph top speed) with solid 8\" front / 12.5\" rear wheels, an 18\" × 17.7\" seat, a 33.5\" turning radius, and a joystick controller with horn, headlight, battery indicator, and USB charging port.",
+    "bestFor": "Budget-focused buyers who want an FDA-cleared folding electric wheelchair under $1,000 with 15.5-mile range, rear shock springs, and an 18\" seat.",
+    "pros": [
+      "Unbeatable $999 price for a folding power chair with 15.5-mile range and 300 lb capacity",
+      "Rear shock absorption springs and large 12.5\" solid rear wheels smooth out outdoor sidewalks",
+      "Full-featured joystick includes speed controls, battery meter, horn, headlight, and USB port plus off-board charging",
+      "Roomy 18\" W × 17.7\" D seat, FDA-cleared Class II medical device, available in Blue, Red, Black, or Purple"
+    ],
+    "cons": [
+      "Heavy at 65.9 lbs (29.9 kg) without the battery box—far heavier than 22–27 lb carbon fiber models",
+      "2.2\" ground clearance is modest for high thresholds or steep curbs"
+    ],
+    "notFor": [
+      "Solo caregivers who need to lift a power chair into a car trunk without a ramp",
+      "Frequent flyers prioritizing ultra-light carry weight"
+    ],
+    "keySpecs": [
+      { "label": "Range", "value": "15.5 mi", "numericValue": 15.5, "unitType": "distance" },
+      { "label": "Capacity", "value": "300 lbs", "numericValue": 300, "unitType": "weight" },
+      { "label": "Weight (no battery)", "value": "65.9 lbs", "numericValue": 65.9, "unitType": "weight" }
+    ],
+    "specs": {
+      "weightLbs": 65.9,
+      "capacityLbs": 300,
+      "rangeMiles": 15.5,
+      "seatWidthIn": 18,
+      "turningRadiusIn": 33.5,
+      "groundClearanceIn": 2.2,
+      "motor": "24V 200W brushless DC (3.7 mph max)",
+      "battery": "24V 12Ah lithium-ion (off-board charging option)",
+      "frame": "FDA-cleared Class II folding frame with rear shock springs",
+      "wheels": "8\" front caster / 12.5\" solid rear"
+    },
+    "tags": ["under-1000", "airline-approved", "outdoor-all-terrain", "all-day-comfort"],
+    "affiliateUrl": "https://mobilitydepartment.com/products/reyhee-roamer-folding-electric-wheelchair?aff=340",
+    "affiliate": {
+      "merchant": "Mobility Department",
+      "url": "https://mobilitydepartment.com/products/reyhee-roamer-folding-electric-wheelchair?aff=340"
+    },
+    "updatedAt": "2026-12-26"
+  },
+  {
+    "id": "journey-so-lite",
+    "modelCode": "SOLITE-C2",
+    "name": "Journey So Lite® Super Lightweight Folding Wheelchair",
+    "brand": "Journey",
+    "category": "lightweight-folding",
+    "image": "/images/products/journey-so-lite--super-lightweight-folding-wheelchair-1.jpg",
+    "images": [
+      "/images/products/journey-so-lite--super-lightweight-folding-wheelchair-1.jpg",
+      "/images/products/journey-so-lite--super-lightweight-folding-wheelchair-2.jpg"
+    ],
+    "imageAlt": "Journey So Lite super-lightweight 24 lb folding manual wheelchair",
+    "price": 695,
+    "rating": 9.3,
+    "badge": "Lightest Manual (24 lbs)",
+    "summary": "At 24 lbs total weight—and just 14 lbs for the bare frame—the Journey So Lite C2 is the lightest manual wheelchair in our lineup, built for effortless single-person lifting into a car trunk.\n\nIt supports up to 250 lbs on a 17.7\" × 17\" seat (18.9\" seat-to-floor height), rolls on 6\" front / 20\" rear wheels with a 33\" max turning radius, folds to 13\" wide × 29.5\" high, and includes a 12-month limited warranty.",
+    "bestFor": "Caregivers and independent travelers who want the easiest-to-lift folding manual wheelchair under 25 lbs with a 14 lb bare frame.",
+    "pros": [
+      "Only 24 lbs complete (14 lbs bare frame)—markedly lighter to load than 29–34 lb manual chairs",
+      "Folds compactly to 13\" wide × 29.5\" high for smaller car trunks and closets",
+      "Comfortable 17.7\" W × 17\" D seat dimensions with 18.9\" seat-to-floor height and 250 lb limit",
+      "Backed by a 12-month Journey Health & Lifestyle warranty, available in Blue or Red"
+    ],
+    "cons": [
+      "27\" overall open width is slightly wider than the Karman Star 2 (23\"/25\") or Karman LT-800T (22\"/24\")",
+      "20\" rear wheels are smaller than standard 24\" self-propelling wheels"
+    ],
+    "notFor": [
+      "Riders weighing over 250 lbs",
+      "Narrow residential doorways under 28\" wide"
+    ],
+    "keySpecs": [
+      { "label": "Total Weight", "value": "24 lbs", "numericValue": 24, "unitType": "weight" },
+      { "label": "Frame Weight", "value": "14 lbs", "numericValue": 14, "unitType": "weight" },
+      { "label": "Capacity", "value": "250 lbs", "numericValue": 250, "unitType": "weight" }
+    ],
+    "specs": {
+      "weightLbs": 24,
+      "capacityLbs": 250,
+      "seatWidthIn": 17.7,
+      "foldedWidthIn": 13,
+      "turningRadiusIn": 33,
+      "unfoldedDims": "42\" L × 27\" W × 36.5\" H (Folded: 13\" W × 29.5\" H)",
+      "frame": "Super-lightweight folding frame (14 lb frame; 6\" front / 20\" rear wheels)",
+      "warranty": "12-month limited warranty"
+    },
+    "tags": ["under-1000", "under-25-lbs", "airline-approved", "caregiver-friendly"],
+    "affiliateUrl": "https://mobilitydepartment.com/products/journey-so-lite%C2%AE-super-lightweight-folding-wheelchair?aff=340",
+    "affiliate": {
+      "merchant": "Mobility Department",
+      "url": "https://mobilitydepartment.com/products/journey-so-lite%C2%AE-super-lightweight-folding-wheelchair?aff=340"
+    },
+    "updatedAt": "2026-12-26"
+  },
+  {
+    "id": "karman-star-2",
+    "modelCode": "KM1514Q",
+    "name": "Karman Star 2 Ultra Lightweight Compact Wheelchair",
+    "brand": "Karman",
+    "category": "lightweight-folding",
+    "image": "/images/products/karman-star-2-ultra-lightweight-compact-wheelchair-1.jpg",
+    "images": [
+      "/images/products/karman-star-2-ultra-lightweight-compact-wheelchair-1.jpg",
+      "/images/products/karman-star-2-ultra-lightweight-compact-wheelchair-2.jpg"
+    ],
+    "imageAlt": "Karman Star 2 ultra-lightweight 28 lb compact folding wheelchair",
+    "price": 570,
+    "rating": 9.0,
+    "badge": "Best Compact Travel Manual",
+    "summary": "At $570, the Karman Star 2 combines a 28 lb weight (without riggings), folding backrest and seat, and a narrow 12\" folded width for road trips and everyday errands.\n\nIt comes in 16\" × 17\" or 18\" × 17\" seat sizes (23\" or 25\" open width) with a breathable mesh sling, anti-bacterial AEIGIS cushion, backrest storage pouch, patented swing-away non-removable footrest, and 24\" flat-free rear wheels with ergonomic handrims.",
+    "bestFor": "Daily manual users who want a compact folding backrest, breathable AEIGIS seating, and full 24\" self-propelling wheels for under $600.",
+    "pros": [
+      "28 lbs without riggings with both a folding seat and folding backrest (12\" folded width)",
+      "Compact 39\" overall length and 23\"/25\" open width maneuver cleanly through tight indoor hallways",
+      "Breathable mesh sling with anti-bacterial AEIGIS cushion and built-in backrest storage pouch",
+      "Full 24\" flat-free rear tires with ergonomic handrims and 7\" front casters at $570"
+    ],
+    "cons": [
+      "Non-removable swing-away footrests cannot be detached to shave off extra lifting weight",
+      "250 lb weight capacity and 6-month warranty"
+    ],
+    "notFor": [
+      "Riders over 250 lbs",
+      "Users who require completely removable footrests or a 3-year frame warranty"
+    ],
+    "keySpecs": [
+      { "label": "Weight (no riggings)", "value": "28 lbs", "numericValue": 28, "unitType": "weight" },
+      { "label": "Folded Width", "value": "12 in", "numericValue": 12, "unitType": "length" },
+      { "label": "Capacity", "value": "250 lbs", "numericValue": 250, "unitType": "weight" }
+    ],
+    "specs": {
+      "weightLbs": 28,
+      "capacityLbs": 250,
+      "seatWidthIn": 18,
+      "foldedWidthIn": 12,
+      "unfoldedDims": "39\" L × 23\"/25\" W × 36\" H (16\" or 18\" seat)",
+      "frame": "Pearl silver compact folding frame with folding backrest (7\" / 24\" flat-free)",
+      "warranty": "6-month warranty"
+    },
+    "tags": ["under-1000", "indoor-tight-turns", "all-day-comfort", "caregiver-friendly"],
+    "affiliateUrl": "https://mobilitydepartment.com/products/karman-star-2-ultra-lightweight-compact-wheelchair?aff=340",
+    "affiliate": {
+      "merchant": "Mobility Department",
+      "url": "https://mobilitydepartment.com/products/karman-star-2-ultra-lightweight-compact-wheelchair?aff=340"
+    },
+    "updatedAt": "2026-12-26"
+  },
+  {
+    "id": "karman-lt-800t",
+    "modelCode": "LT-800T",
+    "name": "Karman LT-800T Lightweight Steel Wheelchair",
+    "brand": "Karman",
+    "category": "lightweight-folding",
+    "image": "/images/products/karman-lt-800t-lightweight-steel-wheelchair-1.jpg",
+    "images": [
+      "/images/products/karman-lt-800t-lightweight-steel-wheelchair-1.jpg",
+      "/images/products/karman-lt-800t-lightweight-steel-wheelchair-2.jpg"
+    ],
+    "imageAlt": "Karman LT-800T silver vein lightweight steel manual wheelchair",
+    "price": 477,
+    "rating": 8.6,
+    "badge": "Best Budget Steel Manual",
+    "summary": "The Karman LT-800T (HCPCS K0003) delivers a straightforward, durable silver-vein steel frame at $477 with a 250 lb weight capacity, padded flame-retardant nylon upholstery, and swing-away height-adjustable footrests with heel loops.\n\nAvailable in compact 16\" × 16\" (22\" open width) or 18\" × 16\" (24\" open width) sizes, it rolls smoothly on 8\" front casters and 24\" flat-free polyurethane rear tires with push-to-lock wheel brakes.",
+    "bestFor": "Home use, short-term recovery, or narrow hallways where a durable $477 steel wheelchair with 22\"–24\" total width fits best.",
+    "pros": [
+      "Most affordable wheelchair in our lineup at $477 (HCPCS Code K0003)",
+      "Narrow 22\" (16\" seat) or 24\" (18\" seat) open width passes easily through tight residential doors",
+      "Low-maintenance 24\" flat-free polyurethane rear tires, 8\" front casters, and push-to-lock wheel brakes",
+      "Fixed padded full-length armrests with alloy side guards and swing-away height-adjustable footrests"
+    ],
+    "cons": [
+      "Heavier 34 lb steel frame (without riggings) compared to aluminum models like the 24 lb Journey So Lite",
+      "Fixed full-length armrests do not flip back for side transfers or tuck under low desks; 6-month warranty"
+    ],
+    "notFor": [
+      "Caregivers lifting the chair into a car trunk every day",
+      "Riders over 250 lbs or needing flip-back desk armrests"
+    ],
+    "keySpecs": [
+      { "label": "Weight (no riggings)", "value": "34 lbs", "numericValue": 34, "unitType": "weight" },
+      { "label": "Open Width", "value": "22–24 in" },
+      { "label": "Capacity", "value": "250 lbs", "numericValue": 250, "unitType": "weight" }
+    ],
+    "specs": {
+      "weightLbs": 34,
+      "capacityLbs": 250,
+      "seatWidthIn": 18,
+      "foldedWidthIn": 12,
+      "unfoldedDims": "22\"/24\" open width × 36\" H (16\" or 18\" × 16\" seat; HCPCS K0003)",
+      "frame": "Silver vein steel frame (8\" front / 24\" flat-free PU rear)",
+      "warranty": "6-month warranty"
+    },
+    "tags": ["under-1000", "indoor-tight-turns"],
+    "affiliateUrl": "https://mobilitydepartment.com/products/karman-lt-800t-lightweight-steel-wheelchair?aff=340",
+    "affiliate": {
+      "merchant": "Mobility Department",
+      "url": "https://mobilitydepartment.com/products/karman-lt-800t-lightweight-steel-wheelchair?aff=340"
+    },
+    "updatedAt": "2026-12-26"
   }
 ]
