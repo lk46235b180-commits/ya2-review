@@ -75,7 +75,28 @@
       },
       {
         "q": "Can one person lift a 500 lb bariatric folding power chair into a car?",
-        "a": "At 70 lbs without the battery (77 lbs total), the Mammoth EX folds to 16.5\" × 28.5\" × 30\" for storage and vehicle transport, though most owners use a folding ramp or two-person lift for loading."
+        "a": "At 70 lbs without the battery (77 lbs total), the Mammoth EX folds to 16.5\" × 28.5\" × 30\" for storage and vehicle transport, though most owners use a folding ramp or two-person lift for loading. Lighter 400–440 lb folding chairs like the 50 lb Pegasus Plus HD or SkyHawk are noticeably easier to load."
+      }
+    ]
+  },
+  {
+    "slug": "rollators-walkers",
+    "name": "Rollators & Upright Walkers",
+    "shortName": "Rollators",
+    "icon": "🚶",
+    "description": "Upright rolling walkers with forearm support, built-in rest seats, and locking hand brakes for confident posture and everyday walking independence.",
+    "specFields": [
+      { "key": "weightLbs", "label": "Overall Weight", "unit": "lbs", "unitType": "weight", "better": "lower" },
+      { "key": "capacityLbs", "label": "Weight Capacity", "unit": "lbs", "unitType": "weight", "better": "higher" },
+      { "key": "seatWidthIn", "label": "Width Between Arms", "unit": "in", "unitType": "length", "better": null },
+      { "key": "foldedWidthIn", "label": "Folded Depth", "unit": "in", "unitType": "length", "better": "lower" },
+      { "key": "frame", "label": "Frame & Wheels", "unit": "", "unitType": "none", "better": null },
+      { "key": "warranty", "label": "Warranty", "unit": "", "unitType": "none", "better": null }
+    ],
+    "faq": [
+      {
+        "q": "Who benefits most from an upright rollator instead of a standard walker?",
+        "a": "Upright rollators support your forearms at 48\"–53\" handle height so you stand tall and look forward instead of hunching over, reducing wrist, neck, and lower-back strain while giving you a built-in seat for rest breaks."
       }
     ]
   }

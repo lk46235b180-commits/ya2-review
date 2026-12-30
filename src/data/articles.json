@@ -42,9 +42,9 @@
     "type": "ranking",
     "category": "electric-power",
     "title": "Best Carbon Fiber & Folding Electric Wheelchairs (2026)",
-    "description": "In-depth reviews of 4 folding electric wheelchairs from $999 to $2,899: PAISEEC Q5 (22 lbs), OAS Air Carbon (24 lbs), Forcemech Ultralite G10 (27 lbs), and Reyhee Roamer ($999).",
-    "intro": "Whether you want a 22–24 lb carbon fiber travel chair for flights or a $999 folding electric wheelchair with rear shock springs, these four models cover every budget and travel style.",
-    "products": ["paiseec-q5", "oas-air-carbon", "forcemech-ultralite-g10", "reyhee-roamer"],
+    "description": "In-depth reviews of 6 folding electric wheelchairs from $999 to $2,899: PAISEEC Q5 (22 lbs), OAS Air Carbon (24 lbs), Forcemech Ultralite G10 (27 lbs), MAJESTIC IQ-7000, Phoenix HD, and Reyhee Roamer.",
+    "intro": "Whether you want a 22–24 lb carbon fiber travel chair for flights, an auto-folding remote chair with 350 lb capacity, or a $999 folding electric wheelchair, these six models cover every budget and travel style.",
+    "products": ["paiseec-q5", "oas-air-carbon", "forcemech-ultralite-g10", "majestic-iq-7000", "phoenix-hd", "reyhee-roamer"],
     "methodology": {
       "summary": "We compared lifted weight, battery specs, turning radius, ground clearance, and seat fit across both carbon fiber power chairs.",
       "criteria": [
@@ -76,10 +76,10 @@
     "slug": "best-lightweight-manual-wheelchairs",
     "type": "ranking",
     "category": "lightweight-folding",
-    "title": "Best Lightweight Manual Wheelchairs Under $800 (2026)",
-    "description": "Comparing 5 folding manual wheelchairs from $477 to $760: Journey So Lite (24 lbs), Karman S-Ergo 305, Karman Star 2, X-1 ComfyGO, and Karman LT-800T.",
-    "intro": "From the 24 lb Journey So Lite to the contoured Karman S-Ergo 305 and budget-friendly $477 Karman LT-800T, these five folding manual wheelchairs cover every weight, capacity, and budget priority under $800.",
-    "products": ["journey-so-lite", "karman-s-ergo-305", "karman-star-2", "comfygo-x-1", "karman-lt-800t"],
+    "title": "Best Lightweight Manual Wheelchairs Under $900 (2026)",
+    "description": "Comparing 6 folding manual wheelchairs from $477 to $860: Journey So Lite (24 lbs), Karman S-Ergo 125 (25 lbs), Karman S-Ergo 305, Karman Star 2, X-1 ComfyGO, and Karman LT-800T.",
+    "intro": "From the 24 lb Journey So Lite and 25 lb Karman S-Ergo 125 to the value-packed $477 Karman LT-800T, these six folding manual wheelchairs cover every weight, capacity, and budget priority under $900.",
+    "products": ["journey-so-lite", "karman-s-ergo-125", "karman-s-ergo-305", "karman-star-2", "comfygo-x-1", "karman-lt-800t"],
     "methodology": {
       "summary": "We compared weight, capacity, seat adjustability, folded width, and warranty coverage side by side.",
       "criteria": [

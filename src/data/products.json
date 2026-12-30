@@ -550,5 +550,343 @@
       "url": "https://mobilitydepartment.com/products/karman-lt-800t-lightweight-steel-wheelchair?aff=340"
     },
     "updatedAt": "2026-12-26"
+  },
+  {
+    "id": "pegasus-plus-hd",
+    "modelCode": "PEGASUSPLUS",
+    "name": "Pegasus Plus HD Bariatric Foldable Wheelchair",
+    "brand": "Discover Your Mobility",
+    "category": "heavy-duty-bariatric",
+    "image": "/images/products/pegasus-plus-hd-bariatric-foldable-wheelchair-1.jpg",
+    "images": [
+      "/images/products/pegasus-plus-hd-bariatric-foldable-wheelchair-1.jpg",
+      "/images/products/pegasus-plus-hd-bariatric-foldable-wheelchair-2.jpg"
+    ],
+    "imageAlt": "Pegasus Plus HD 440 lb carbon fiber bariatric foldable power wheelchair",
+    "price": 3295,
+    "rating": 9.4,
+    "badge": "Lightest 440 lb Carbon Bariatric",
+    "summary": "Crafted from 100% carbon fiber, the Pegasus Plus HD delivers a remarkable 440 lb weight capacity at just 50 lbs—27 lbs lighter than standard bariatric folding power chairs—while staying only 23.5\" wide unfolded with a tight 23\" turning radius.\n\nIt includes two removable 24V 6Ah lithium batteries (12 miles per battery, 24 miles combined, 1.5-hour charge), a 250W brushless motor (4.5 mph), front and rear suspension, a 19.3\" × 19.3\" 2-inch memory foam seat, flip-up armrests, and a full accessory bundle.",
+    "bestFor": "Riders up to 440 lbs who want bariatric strength in a 50 lb carbon fiber chair that still fits narrow 24\"+ doorways, turns in 23\", and travels on flights or cruises.",
+    "pros": [
+      "100% carbon fiber frame holds up to 440 lbs while weighing only 50 lbs and folding to 13.4\" thick",
+      "Compact 23.5\" unfolded width and tight 23\" turning radius glide through residential hallways",
+      "Two easy-remove 24V 6Ah FAA & cruise-approved lithium batteries deliver up to 24 miles combined with fast 1.5-hour charging",
+      "Front & rear suspension, 4.5 mph top speed, 19.3\" × 19.3\" 2\" memory foam seat, flip-up armrests, and 9 free accessories included"
+    ],
+    "cons": [
+      "19.3\" seat width is slightly narrower than the Mammoth EX's 21.5\" bariatric seat",
+      "Manufacturer warranty covers batteries for 6 months and replacement parts for 1 year (excludes labor)"
+    ],
+    "notFor": [
+      "Riders weighing between 441 and 500 lbs (consider the 500 lb Mammoth EX instead)",
+      "Shoppers looking for a heavy-duty power chair under $2,500"
+    ],
+    "keySpecs": [
+      { "label": "Capacity", "value": "440 lbs", "numericValue": 440, "unitType": "weight" },
+      { "label": "Weight", "value": "50 lbs", "numericValue": 50, "unitType": "weight" },
+      { "label": "Range (2 bat.)", "value": "24 mi", "numericValue": 24, "unitType": "distance" }
+    ],
+    "specs": {
+      "capacityLbs": 440,
+      "weightLbs": 50,
+      "seatWidthIn": 19.3,
+      "rangeMiles": 24,
+      "foldedWidthIn": 13.4,
+      "turningRadiusIn": 23,
+      "motor": "250W brushless / 24V (4.5 mph max, 8° incline)",
+      "battery": "2 × 24V 6Ah removable lithium (12 mi / 24 mi; 1.5 hr charge; FAA & cruise approved)",
+      "frame": "100% Carbon Fiber with front & rear suspension",
+      "unfoldedDims": "37.5\" L × 23.5\" W × 37.5\" H (Folded: 23.5\" × 31.5\" × 13.4\")",
+      "wheels": "6.9\" front / 12.8\" rear flat-free non-marking",
+      "warranty": "1-year parts, 6-month batteries"
+    },
+    "tags": ["over-2500", "airline-approved", "indoor-tight-turns", "outdoor-all-terrain", "all-day-comfort", "bariatric-400-plus"],
+    "affiliateUrl": "https://mobilitydepartment.com/products/pegasus-plus-hd-bariatric-foldable-wheelchair?aff=340",
+    "affiliate": {
+      "merchant": "Mobility Department",
+      "url": "https://mobilitydepartment.com/products/pegasus-plus-hd-bariatric-foldable-wheelchair?aff=340"
+    },
+    "updatedAt": "2026-12-30"
+  },
+  {
+    "id": "skyhawk-reclining-hd",
+    "modelCode": "SKYHAWK-HD",
+    "name": "SkyHawk 400 lb Heavy Duty Reclining Folding Electric Wheelchair",
+    "brand": "Elevate Home Mobility",
+    "category": "heavy-duty-bariatric",
+    "image": "/images/products/skyhawk-bariatric-reclining-folding-electric-wheelchair-1.png",
+    "images": [
+      "/images/products/skyhawk-bariatric-reclining-folding-electric-wheelchair-1.png",
+      "/images/products/skyhawk-bariatric-reclining-folding-electric-wheelchair-2.png"
+    ],
+    "imageAlt": "SkyHawk 400 lb heavy-duty reclining folding electric wheelchair",
+    "price": 2887,
+    "rating": 9.3,
+    "badge": "Best 400 lb Reclining Power",
+    "summary": "The SkyHawk combines a 400 lb aircraft-aluminum frame (50 lbs without batteries, 58 lbs total) with infinite lever-controlled reclining up to 40°, four-wheel shock suspension, and a narrow 23.5\" doorway-friendly width.\n\nIt arrives fully assembled with two FAA-approved 6Ah lithium batteries (up to 18 miles, 90-minute charge), dual 250W brushless motors, a talking digital joystick with headlight, a 50-foot caregiver remote control, flip-back armrests, and both home and car chargers.",
+    "bestFor": "Riders up to 400 lbs who want infinite 40° backrest recline, four-shock outdoor comfort, a caregiver remote control, and two FAA-approved batteries included.",
+    "pros": [
+      "Infinite backrest recline up to 40° with no preset notches, plus breathable memory-foam cushion and adjustable lumbar support",
+      "400 lb capacity on a 50 lb (without batteries) folding aluminum frame that measures just 23.5\" wide for standard doorways",
+      "Dual 250W brushless motors, four shocks (2 front, 2 rear), flat-free 7\"/12.5\" tires, and 1.5\" obstacle climbing",
+      "Ships fully assembled with second FAA-approved 6Ah battery (18 mi total), 50 ft remote control, talking joystick, home & car chargers, cup holder, and cover"
+    ],
+    "cons": [
+      "Standard 18\" width between armrests requires the optional HD Spacer Kit to expand to 21.5\"",
+      "1-year parts warranty is shorter than 3-to-5 year frame warranties on some competitors"
+    ],
+    "notFor": [
+      "Riders over 400 lbs (step up to the 440 lb Pegasus Plus HD or 500 lb Mammoth EX)",
+      "Users who need an ultra-light sub-30 lb carbon fiber chair"
+    ],
+    "keySpecs": [
+      { "label": "Capacity", "value": "400 lbs", "numericValue": 400, "unitType": "weight" },
+      { "label": "Recline", "value": "Up to 40°" },
+      { "label": "Range (2 bat.)", "value": "18 mi", "numericValue": 18, "unitType": "distance" }
+    ],
+    "specs": {
+      "capacityLbs": 400,
+      "weightLbs": 58,
+      "seatWidthIn": 18,
+      "rangeMiles": 18,
+      "foldedWidthIn": 18,
+      "turningRadiusIn": 32,
+      "motor": "2 × 250W brushless (3.75 mph max, electromagnetic brakes)",
+      "battery": "2 × 6Ah removable FAA-approved lithium (18 mi; 90-min charge)",
+      "frame": "Reinforced aircraft aluminum, 40° infinite recline, 4 shocks",
+      "unfoldedDims": "39\" L × 24.5\" W × 40.5\" H (23.5\" doorway width; Folded: 18\" × 24.5\" × 32\")",
+      "wheels": "7\" front / 12.5\" solid rear flat-free",
+      "warranty": "1-year parts warranty"
+    },
+    "tags": ["over-2500", "airline-approved", "indoor-tight-turns", "outdoor-all-terrain", "all-day-comfort", "bariatric-400-plus", "caregiver-friendly"],
+    "affiliateUrl": "https://mobilitydepartment.com/products/skyhawk-bariatric-reclining-folding-electric-wheelchair?aff=340",
+    "affiliate": {
+      "merchant": "Mobility Department",
+      "url": "https://mobilitydepartment.com/products/skyhawk-bariatric-reclining-folding-electric-wheelchair?aff=340"
+    },
+    "updatedAt": "2026-12-30"
+  },
+  {
+    "id": "phoenix-hd",
+    "modelCode": "PHOENIX-HD",
+    "name": "Phoenix HD Power Wheelchair",
+    "brand": "Discover Your Mobility",
+    "category": "electric-power",
+    "image": "/images/products/phoenix-hd-power-wheelchair-1.jpg",
+    "images": [
+      "/images/products/phoenix-hd-power-wheelchair-1.jpg",
+      "/images/products/phoenix-hd-power-wheelchair-2.jpg"
+    ],
+    "imageAlt": "Phoenix HD folding lightweight aluminum power wheelchair",
+    "price": 2287,
+    "rating": 9.0,
+    "badge": "Best 22-Mile Travel Power",
+    "summary": "Built from aircraft-quality aluminum, the Phoenix HD weighs 44 lbs without batteries (52 lbs with its two standard 150 Wh lithium-ion packs) and delivers up to 22 miles of range plus 12° hill climbing.\n\nIt features a roomy 19\" wide × 17\" deep memory foam seat, dual 180W brushless DC motors (3.75 mph), 7\" front / 12.5\" solid PU rear wheels, a 32\" turning radius, and a compact 25\" × 12.5\" × 29\" fold—bundled with 9 free travel accessories.",
+    "bestFor": "Riders up to 265 lbs who want long 22-mile dual-battery range, a wider 19\" memory foam seat, and strong 12° hill climbing under $2,300.",
+    "pros": [
+      "Long 22-mile driving range from two standard 150 Wh (24V) airline-ready lithium-ion batteries",
+      "Generous 19\" wide × 17\" deep memory foam cushion (19\" between arms) with 24.5\" unfolded width",
+      "Dual 180W brushless DC motors climb up to 12° grades with intelligent electromagnetic braking",
+      "Folds to 25\" × 12.5\" × 29\", comes in 6 colors, and includes umbrella, cup/cane holders, bag, chargers, and weather cover"
+    ],
+    "cons": [
+      "265 lb weight capacity is lower than 300 lb carbon fiber alternatives like the PAISEEC Q5",
+      "52 lb total weight with batteries is heavier to lift than 22–28 lb carbon fiber chairs"
+    ],
+    "notFor": [
+      "Riders weighing over 265 lbs",
+      "Solo caregivers who need an ultra-light sub-30 lb frame"
+    ],
+    "keySpecs": [
+      { "label": "Range (2 bat.)", "value": "22 mi", "numericValue": 22, "unitType": "distance" },
+      { "label": "Weight (no bat.)", "value": "44 lbs", "numericValue": 44, "unitType": "weight" },
+      { "label": "Seat Width", "value": "19 in", "numericValue": 19, "unitType": "length" }
+    ],
+    "specs": {
+      "weightLbs": 44,
+      "capacityLbs": 265,
+      "rangeMiles": 22,
+      "seatWidthIn": 19,
+      "foldedWidthIn": 12.5,
+      "turningRadiusIn": 32,
+      "motor": "2 × 180W brushless DC (3.75 mph max, 12° grade)",
+      "battery": "2 × 150 Wh 24V lithium-ion (airline-approved)",
+      "frame": "Aircraft-quality aluminum (52 lbs with both batteries)",
+      "unfoldedDims": "37\" L × 24.5\" W × 37\" H (Folded: 25\" × 12.5\" × 29\")",
+      "wheels": "7\" front / 12.5\" rear solid PU",
+      "warranty": "1-year parts, 6-month batteries"
+    },
+    "tags": ["1000-2500", "airline-approved", "indoor-tight-turns", "all-day-comfort"],
+    "affiliateUrl": "https://mobilitydepartment.com/products/phoenix-hd-power-wheelchair?aff=340",
+    "affiliate": {
+      "merchant": "Mobility Department",
+      "url": "https://mobilitydepartment.com/products/phoenix-hd-power-wheelchair?aff=340"
+    },
+    "updatedAt": "2026-12-30"
+  },
+  {
+    "id": "majestic-iq-7000",
+    "modelCode": "MAJIQ-7000",
+    "name": "MAJESTIC IQ-7000 Auto Folding Remote Controlled Electric Wheelchair",
+    "brand": "ComfyGo",
+    "category": "electric-power",
+    "image": "/images/products/majestic-iq-7000-remote-controlled-electric-wheelchair-1.jpg",
+    "images": [
+      "/images/products/majestic-iq-7000-remote-controlled-electric-wheelchair-1.jpg",
+      "/images/products/majestic-iq-7000-remote-controlled-electric-wheelchair-2.jpg"
+    ],
+    "imageAlt": "ComfyGo MAJESTIC IQ-7000 auto-folding remote-controlled electric wheelchair",
+    "price": 2199,
+    "rating": 9.1,
+    "badge": "Best Auto-Folding Power",
+    "summary": "The ComfyGo MAJESTIC IQ-7000 pairs a 350 lb weight capacity and dual 250W brushless motors (4 mph, 10° safe slope) with automatic remote-controlled folding and an adjustable 18\"–24\" backrest.\n\nAvailable in 12Ah (13-mile) or 20Ah (17-mile) lithium-ion configurations across multiple frame and cushion colors, it rides on 8\" solid front and 12\" inflatable rear tires and is backed by ComfyGo's 3-year frame warranty.",
+    "bestFor": "Riders up to 350 lbs who want hands-free automatic remote folding, a deep 18\" × 18\" seat with height-adjustable backrest, and 3-year frame coverage at $2,199.",
+    "pros": [
+      "350 lb capacity with dual 24V 250W brushless DC motors (4 mph top speed, 10° max safe slope)",
+      "Automatic remote-controlled folding (67 lbs auto / 64 lbs manual) collapses to 26\" × 17\" × 30\"",
+      "18\" × 18\" seat with 18\"–24\" adjustable backrest height, 12\" inflatable rear tires for cushion, and 13- or 17-mile battery options",
+      "Strong 3-year frame, 1-year motor/battery/electronics warranty and wide color customization"
+    ],
+    "cons": [
+      "64–67 lb weight is heavy for solo trunk lifting without a ramp",
+      "12\" inflatable rear tires require occasional air checks and carry puncture risk compared to flat-free solids"
+    ],
+    "notFor": [
+      "Solo travelers needing a sub-30 lb chair they can lift into a sedan unaided",
+      "Users who strictly prefer zero-maintenance solid rear tires"
+    ],
+    "keySpecs": [
+      { "label": "Capacity", "value": "350 lbs", "numericValue": 350, "unitType": "weight" },
+      { "label": "Range", "value": "17 mi", "numericValue": 17, "unitType": "distance" },
+      { "label": "Weight (auto)", "value": "67 lbs", "numericValue": 67, "unitType": "weight" }
+    ],
+    "specs": {
+      "weightLbs": 67,
+      "capacityLbs": 350,
+      "rangeMiles": 17,
+      "seatWidthIn": 18,
+      "foldedWidthIn": 17,
+      "turningRadiusIn": 33,
+      "motor": "2 × 250W brushless DC (4 mph max, 10° slope)",
+      "battery": "12Ah (13 mi) or 20Ah (17 mi) lithium-ion (6–8 hr charge)",
+      "frame": "Auto-folding heavy-duty frame (64 lbs manual / 67 lbs auto)",
+      "unfoldedDims": "40\" × 26\" × 39\" (Folded: 26\" × 17\" × 30\")",
+      "wheels": "8\" solid front / 12\" inflatable rear",
+      "warranty": "3-year frame, 1-year motor/battery/electronics"
+    },
+    "tags": ["1000-2500", "airline-approved", "outdoor-all-terrain", "all-day-comfort", "caregiver-friendly"],
+    "affiliateUrl": "https://mobilitydepartment.com/products/majestic-iq-7000-remote-controlled-electric-wheelchair?aff=340",
+    "affiliate": {
+      "merchant": "Mobility Department",
+      "url": "https://mobilitydepartment.com/products/majestic-iq-7000-remote-controlled-electric-wheelchair?aff=340"
+    },
+    "updatedAt": "2026-12-30"
+  },
+  {
+    "id": "karman-s-ergo-125",
+    "modelCode": "S-ERGO125",
+    "name": "Karman S-Ergo 125 Ultra Lightweight Ergonomic Wheelchair",
+    "brand": "Karman",
+    "category": "lightweight-folding",
+    "image": "/images/products/karman-s-125-ergonomic-wheelchair-1.jpg",
+    "images": [
+      "/images/products/karman-s-125-ergonomic-wheelchair-1.jpg",
+      "/images/products/karman-s-125-ergonomic-wheelchair-2.jpg"
+    ],
+    "imageAlt": "Karman S-Ergo 125 25 lb ultra-lightweight ergonomic folding wheelchair",
+    "price": 860,
+    "rating": 9.3,
+    "badge": "Lightest S-Ergo Manual (25 lbs)",
+    "summary": "Shaving 4 lbs off the Karman S-Ergo 305, the Karman S-Ergo 125 weighs just 25 lbs without riggings while keeping Karman's globally patented S-Shape Ergonomic Seating System and a folding backrest and seat.\n\nMeasuring 39\" long and 23\" or 25\" wide open (12\" folded width), it supports up to 250 lbs in 16\" × 17\" or 18\" × 17\" seat sizes across Red, Silver, and Silver/Orange Imola finishes.",
+    "bestFor": "Daily manual riders and caregivers who want patented S-Shape ergonomic pressure relief at just 25 lbs (without riggings) with a compact folding backrest.",
+    "pros": [
+      "Only 25 lbs without riggings—4 lbs lighter to lift into a car trunk than the S-Ergo 305",
+      "Globally patented S-Shape Ergonomic Seating System supports natural posture and reduces pressure buildup",
+      "Folding backrest and seat collapse to a slim 12\" folded width; compact 39\" length and 23\"/25\" open width",
+      "Available in 16\" × 17\" or 18\" × 17\" seats across 3 finishes (Red, Silver, Orange Imola Edition)"
+    ],
+    "cons": [
+      "Fixed 19\" seat height (unlike the S-Ergo 305's 18\"/19\"/20\" adjustable seat height) and higher $860 price",
+      "250 lb weight capacity and 6-month warranty"
+    ],
+    "notFor": [
+      "Riders weighing over 250 lbs",
+      "Users who need adjustable seat height or a manual chair under $500"
+    ],
+    "keySpecs": [
+      { "label": "Weight (no riggings)", "value": "25 lbs", "numericValue": 25, "unitType": "weight" },
+      { "label": "Folded Width", "value": "12 in", "numericValue": 12, "unitType": "length" },
+      { "label": "Capacity", "value": "250 lbs", "numericValue": 250, "unitType": "weight" }
+    ],
+    "specs": {
+      "weightLbs": 25,
+      "capacityLbs": 250,
+      "seatWidthIn": 18,
+      "foldedWidthIn": 12,
+      "unfoldedDims": "39\" L × 23\"/25\" W × 36\" H (16\" or 18\" × 17\" seat)",
+      "frame": "Ultra-lightweight S-Ergo folding frame with folding backrest",
+      "warranty": "6-month warranty"
+    },
+    "tags": ["under-1000", "under-25-lbs", "indoor-tight-turns", "all-day-comfort", "caregiver-friendly"],
+    "affiliateUrl": "https://mobilitydepartment.com/products/karman-s-125-ergonomic-wheelchair?aff=340",
+    "affiliate": {
+      "merchant": "Mobility Department",
+      "url": "https://mobilitydepartment.com/products/karman-s-125-ergonomic-wheelchair?aff=340"
+    },
+    "updatedAt": "2026-12-30"
+  },
+  {
+    "id": "nova-phoenix-rise-up",
+    "modelCode": "NOVAPHENOIX",
+    "name": "Nova Medical Phoenix Rise UP Rollator – Upright Rolling Walker",
+    "brand": "Nova",
+    "category": "rollators-walkers",
+    "image": "/images/products/nova-medical-phoenix-rise-up-rollator-upright-rolling-walker-1.jpg",
+    "images": [
+      "/images/products/nova-medical-phoenix-rise-up-rollator-upright-rolling-walker-1.jpg",
+      "/images/products/nova-medical-phoenix-rise-up-rollator-upright-rolling-walker-2.jpg"
+    ],
+    "imageAlt": "Nova Medical Phoenix Rise UP upright rolling walker rollator",
+    "price": 279.95,
+    "rating": 9.1,
+    "badge": "Best Upright Rollator",
+    "summary": "Weighing 20.5 lbs with a 300 lb weight capacity, the Nova Medical Phoenix Rise UP upright rollator supports an upright, forward-looking walking posture through contoured padded forearm cuffs adjustable from 48\" to 53\" high.\n\nBuilt on a foldable aluminum frame (12\" folded depth) with 10\" front and 8\" rear wheels, locking hand brakes, an extra-wide padded backrest, and a 21.5\" high rest seat, it is backed by a limited lifetime metal frame warranty and 5-year brake coverage.",
+    "bestFor": "Walkers who want upright forearm support to reduce hunching and back fatigue, a built-in rest seat, and a 20.5 lb folding aluminum frame under $300.",
+    "pros": [
+      "Upright forearm cuffs (48\"–53\" height adjustment) promote natural forward posture and reduce wrist and back strain",
+      "Lightweight 20.5 lb aluminum frame supports up to 300 lbs and folds to 12\" deep for car trunks",
+      "Large 10\" front / 8\" rear wheels, locking hand brakes, 32\" stride clearance, and built-in 21.5\" seat with extra-wide backrest",
+      "Strong warranty: Limited Lifetime on metal frame, 5 years on brakes, 1 year on parts; Blue, Purple, or Red"
+    ],
+    "cons": [
+      "Tall 49.25\"–53.25\" folded height requires checking compact trunk length before loading",
+      "Designed for assisted walking with rest breaks—not for being pushed like a transport wheelchair"
+    ],
+    "notFor": [
+      "Users who cannot walk independently and need a wheelchair or transport chair",
+      "Very petite users who fall below the 48\" minimum forearm handle height"
+    ],
+    "keySpecs": [
+      { "label": "Weight", "value": "20.5 lbs", "numericValue": 20.5, "unitType": "weight" },
+      { "label": "Capacity", "value": "300 lbs", "numericValue": 300, "unitType": "weight" },
+      { "label": "Folded Depth", "value": "12 in", "numericValue": 12, "unitType": "length" }
+    ],
+    "specs": {
+      "weightLbs": 20.5,
+      "capacityLbs": 300,
+      "seatWidthIn": 19,
+      "foldedWidthIn": 12,
+      "unfoldedDims": "25\" W × 33\" D × 49.25\"–53.25\" H (21.5\" seat height)",
+      "frame": "Foldable Aluminum (10\" front / 8\" rear wheels, locking hand brakes)",
+      "warranty": "Limited lifetime metal frame, 5-year brakes, 1-year parts"
+    },
+    "tags": ["under-1000", "under-25-lbs", "indoor-tight-turns", "all-day-comfort", "caregiver-friendly"],
+    "affiliateUrl": "https://mobilitydepartment.com/products/nova-medical-phoenix-rise-up-rollator-upright-rolling-walker?aff=340",
+    "affiliate": {
+      "merchant": "Mobility Department",
+      "url": "https://mobilitydepartment.com/products/nova-medical-phoenix-rise-up-rollator-upright-rolling-walker?aff=340"
+    },
+    "updatedAt": "2026-12-30"
   }
 ]
