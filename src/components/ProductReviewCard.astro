@@ -1,7 +1,6 @@
 ---
-import type { Product } from '../lib/data';
-import { getCategory, getTag, reviewUrl, tagUrl } from '../lib/data';
-import ProductImage from './ProductImage.astro';
+import type { Product, SpecField } from '../lib/data';
+import { categoryUrl, getCategory, getTag, reviewUrl, tagUrl } from '../lib/data';
 import CtaButton from './CtaButton.astro';
 import UnitValue from './UnitValue.astro';
 import UnitToggle from './UnitToggle.astro';
@@ -15,53 +14,101 @@ interface Props {
 }
 const { product: p, rank, from, showModelPageLink = true } = Astro.props;
 const category = getCategory(p.category);
-const specRows = (category?.specFields ?? [])
+
+// Build a thorough 2-column spec list (category fields + extra useful fields like foldedDims, wheels, warranty).
+const extraFields: SpecField[] = [
+  { key: 'foldedDims', label: 'Folded Size', unit: '', unitType: 'none', better: null },
+  { key: 'wheels', label: 'Wheels', unit: '', unitType: 'none', better: null },
+  { key: 'warranty', label: 'Warranty', unit: '', unitType: 'none', better: null },
+];
+const seenKeys = new Set<string>();
+const combinedFields: SpecField[] = [];
+for (const f of [...(category?.specFields ?? []), ...extraFields]) {
+  if (!seenKeys.has(f.key)) {
+    seenKeys.add(f.key);
+    combinedFields.push(f);
+  }
+}
+
+const specRows = combinedFields
   .map((f) => ({ label: f.label, dual: formatSpecDual(f, p.specs[f.key]) }))
   .filter((r) => r.dual.imperial !== '—');
+
+const notIdealItems =
+  p.notFor.length > 0
+    ? p.notFor
+    : p.cons.length > 0
+      ? p.cons.slice(0, 2)
+      : ['You require a different seat width or weight capacity than listed in the specs below.'];
+
 const tags = p.tags.map((t) => getTag(t)).filter((t) => t !== undefined);
+const galleryImages = p.images.length > 0 ? p.images : [p.image].filter(Boolean);
 ---
 
-<article class="review-card" id={`model-${p.id}`} aria-labelledby={`title-${p.id}`}>
-  <div class="review-top">
-    {rank && <span class:list={['rank', `rank-${rank}`]}>#{rank}</span>}
-    <span class="badge badge-code">{p.modelCode}</span>
-    <span class="score">
-      <b>{formatRating(p.rating)}</b><small>/10 · {ratingLabel(p.rating)}</small>
-    </span>
-    <span class="badge badge-feature">🏅 {p.badge}</span>
-  </div>
-
+<article class="review-card" id={`model-${p.id}`} aria-labelledby={`title-${p.id}`} data-review-card>
   <div class="review-body">
     <div class="review-aside">
-      <ProductImage src={p.image} alt={p.imageAlt} />
+      <div class="media review-main-media">
+        <img
+          src={galleryImages[0]}
+          alt={p.imageAlt}
+          width="800"
+          height="600"
+          loading="lazy"
+          decoding="async"
+          data-main-img
+        />
+      </div>
+
       {
-        p.images.length > 1 && (
-          <div class="review-gallery" aria-label={`More photos of ${p.name}`}>
-            {p.images.slice(1, 2).map((img, idx) => (
-              <ProductImage src={img} alt={`${p.imageAlt} – view ${idx + 2}`} />
+        galleryImages.length > 1 && (
+          <div class="review-thumbs" role="group" aria-label={`Photos of ${p.name}`}>
+            {galleryImages.map((img, idx) => (
+              <button
+                type="button"
+                class:list={['review-thumb', { 'is-active': idx === 0 }]}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                aria-label={`View photo ${idx + 1} of ${p.name}`}
+                data-thumb-src={img}
+                data-thumb-alt={`${p.imageAlt} — view ${idx + 1}`}
+              >
+                <img src={img} alt="" width="160" height="120" loading="lazy" decoding="async" />
+              </button>
             ))}
           </div>
         )
       }
-      <div class="review-price">
-        <span class="price">{formatPrice(p.price)}</span>
-        <small>Typical street price</small>
+
+      <div class="review-aside-meta">
+        <div class="review-price">
+          <span class="price">{formatPrice(p.price)}</span>
+          <span class="score" title="Editorial rating">
+            <b>{formatRating(p.rating)}</b><small>/10 · {ratingLabel(p.rating)}</small>
+          </span>
+        </div>
+        <small class="muted">Updated: {formatDate(p.updatedAt)}</small>
       </div>
-      <CtaButton product={p} from={from} label="Check Price" showSecondary />
-      <div class="secondary-actions">
-        {showModelPageLink && <a class="link-secondary" href={reviewUrl(p.id)}>Specs &amp; details →</a>}
-        <a class="link-secondary" href={`/compare/?models=${p.id}`}>Compare ⇄</a>
-      </div>
-      <small class="muted">Updated: {formatDate(p.updatedAt)}</small>
     </div>
 
-    <div>
+    <div class="review-content">
+      <div class="review-badges">
+        {
+          rank ? (
+            <span class:list={['rank-pill', `rank-${rank}`]}>
+              #{rank} {p.badge}
+            </span>
+          ) : (
+            <span class="badge badge-feature">🏅 {p.badge}</span>
+          )
+        }
+        <span class="badge badge-code">{p.modelCode}</span>
+        {category && <a class="badge" href={categoryUrl(category.slug)}>{category.shortName}</a>}
+      </div>
+
       <h3 class="review-title" id={`title-${p.id}`}>
         {showModelPageLink ? <a href={reviewUrl(p.id)}>{p.name}</a> : p.name}
       </h3>
-      <p class="muted" style="margin:2px 0 14px">
-        Brand: {p.brand}{category && ` · ${category.name}`}
-      </p>
+      <p class="muted" style="margin:2px 0 12px">Brand: {p.brand}</p>
 
       <div class="best-for">
         <strong>Best for</strong>
@@ -77,29 +124,24 @@ const tags = p.tags.map((t) => getTag(t)).filter((t) => t !== undefined);
           <h4>What we like</h4>
           <ul>{p.pros.map((x) => <li>{x}</li>)}</ul>
         </div>
-        <div class="pc-box pc-cons">
+        <div class="pc-box pc-cons-red">
           <h4>What could be better</h4>
           <ul>{p.cons.map((x) => <li>{x}</li>)}</ul>
         </div>
-        {
-          p.notFor.length > 0 && (
-            <div class="pc-box pc-not">
-              <h4>Not ideal if…</h4>
-              <ul>
-                {p.notFor.map((x) => (
-                  <li>{x}</li>
-                ))}
-              </ul>
-            </div>
-          )
-        }
+      </div>
+
+      <div class="not-ideal-box">
+        <h4>Not ideal if:</h4>
+        <ul>
+          {notIdealItems.map((x) => <li>{x}</li>)}
+        </ul>
       </div>
 
       {
         specRows.length > 0 && (
           <div>
             <div class="spec-table-head">
-              <h4>Key Specifications</h4>
+              <h4>Specifications</h4>
               <UnitToggle compact />
             </div>
             <table class="spec-table">
@@ -116,6 +158,21 @@ const tags = p.tags.map((t) => getTag(t)).filter((t) => t !== undefined);
         )
       }
 
+      <div class="review-cta-row">
+        <CtaButton
+          product={p}
+          from={from}
+          label="Check price on Mobility Department"
+          block={false}
+          showSecondary={false}
+        />
+        <div class="review-cta-links">
+          {showModelPageLink && <a class="link-secondary" href={reviewUrl(p.id)}>Read full review →</a>}
+          {category && <a class="link-secondary" href={categoryUrl(category.slug)}>All {category.shortName} →</a>}
+          <a class="link-secondary" href={`/compare/?models=${p.id}`}>Compare ⇄</a>
+        </div>
+      </div>
+
       {
         tags.length > 0 && (
           <div class="tag-row" style="margin-top:14px">
@@ -130,3 +187,24 @@ const tags = p.tags.map((t) => getTag(t)).filter((t) => t !== undefined);
     </div>
   </div>
 </article>
+
+<script>
+  // Interactive thumbnail switcher for every ProductReviewCard on the page
+  if (!(window as any).__rsThumbInit) {
+    (window as any).__rsThumbInit = true;
+    document.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-thumb-src]');
+      if (!btn) return;
+      const card = btn.closest<HTMLElement>('[data-review-card]');
+      const mainImg = card?.querySelector<HTMLImageElement>('[data-main-img]');
+      if (!card || !mainImg) return;
+      mainImg.src = btn.dataset.thumbSrc || mainImg.src;
+      if (btn.dataset.thumbAlt) mainImg.alt = btn.dataset.thumbAlt;
+      card.querySelectorAll<HTMLButtonElement>('[data-thumb-src]').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+    });
+  }
+</script>

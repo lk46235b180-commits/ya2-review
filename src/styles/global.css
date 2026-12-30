@@ -223,13 +223,24 @@ button { font: inherit; }
 .review-top { display: flex; align-items: center; gap: 10px; padding: 14px 20px; background: var(--c-bg-soft); border-bottom: 1px solid var(--c-border); flex-wrap: wrap; }
 .review-top .badge-feature { margin-left: auto; }
 .review-body { display: grid; gap: 20px; padding: 20px; }
-@media (min-width: 860px) { .review-body { grid-template-columns: 300px 1fr; gap: 28px; padding: 24px; } }
+@media (min-width: 860px) { .review-body { grid-template-columns: 320px 1fr; gap: 28px; padding: 26px; } }
 .review-aside { display: flex; flex-direction: column; gap: 12px; }
 @media (min-width: 860px) { .review-aside { position: sticky; top: calc(var(--header-h) + 16px); align-self: start; } }
-.review-title { font-size: clamp(1.3rem, 1.1rem + .8vw, 1.6rem); margin: 0; }
+.review-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 84px)); gap: 8px; }
+.review-thumb { padding: 4px; border-radius: var(--radius-sm); border: 2px solid var(--c-border); background: #fff; cursor: pointer; aspect-ratio: 4 / 3; overflow: hidden; transition: border-color .15s, box-shadow .15s; }
+.review-thumb:hover { border-color: var(--c-primary); }
+.review-thumb.is-active { border-color: var(--c-cta); box-shadow: 0 0 0 2px rgb(234 88 12 / 18%); }
+.review-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.review-aside-meta { background: var(--c-bg-soft); border: 1px solid var(--c-border); border-radius: var(--radius-sm); padding: 10px 12px; display: grid; gap: 2px; }
+.review-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.rank-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--c-text); color: #fff; font-weight: 800; font-size: .82rem; letter-spacing: .01em; }
+.rank-pill.rank-1 { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+.rank-pill.rank-2 { background: #334155; }
+.rank-pill.rank-3 { background: #92400e; }
+.review-title { font-size: clamp(1.3rem, 1.1rem + .8vw, 1.65rem); margin: 0; }
 .review-title a { color: var(--c-text); text-decoration: none; }
 .review-title a:hover { color: var(--c-primary); }
-.review-price { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.review-price { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .review-price .price { font-size: 1.3rem; font-weight: 800; }
 .review-price small { color: var(--c-muted); font-size: .8rem; }
 .best-for { background: #fff7ed; border-left: 4px solid var(--c-cta); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 12px 16px; }
@@ -248,10 +259,17 @@ button { font: inherit; }
 .pc-cons { background: var(--c-warn-soft); }
 .pc-cons h4 { color: var(--c-warn); }
 .pc-cons li::before { content: '!'; color: var(--c-warn); }
-.pc-not { background: var(--c-bad-soft); }
-@media (min-width: 640px) { .pc-not { grid-column: 1 / -1; } }
-.pc-not h4 { color: var(--c-bad); }
-.pc-not li::before { content: '✕'; color: var(--c-bad); }
+.pc-cons-red { background: var(--c-bad-soft); }
+.pc-cons-red h4 { color: var(--c-bad); }
+.pc-cons-red li::before { content: '✕'; color: var(--c-bad); }
+.not-ideal-box { margin-top: 14px; background: #f1f5f9; border: 1px solid var(--c-border); border-radius: var(--radius-sm); padding: 12px 16px; }
+.not-ideal-box h4 { font-size: .88rem; color: #334155; text-transform: uppercase; letter-spacing: .04em; margin: 0 0 6px; }
+.not-ideal-box ul { list-style: disc; padding-left: 18px; display: grid; gap: 4px; font-size: .9rem; color: #334155; }
+.review-cta-row { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.review-cta-row .btn-cta { border-radius: 999px; padding-inline: 22px; }
+.review-cta-links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.review-cta-links .link-secondary { margin-top: 0; }
+@media (max-width: 560px) { .review-cta-row .btn-cta { width: 100%; } }
 .spec-table-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 18px 0 8px; flex-wrap: wrap; }
 .spec-table-head h4 { margin: 0; }
 .spec-table { width: 100%; border-collapse: collapse; font-size: .9rem; }

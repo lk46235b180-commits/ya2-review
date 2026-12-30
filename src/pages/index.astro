@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TopSummaryGrid from '../components/TopSummaryGrid.astro';
+import ProductReviewCard from '../components/ProductReviewCard.astro';
 import ComparisonTable from '../components/ComparisonTable.astro';
 import MethodologyBox from '../components/MethodologyBox.astro';
 import RelatedArticles from '../components/RelatedArticles.astro';
@@ -12,7 +13,7 @@ import {
   getArticles,
   getCategories,
   getProductsByCategory,
-  getProductsByIds,
+  getProductsInOrder,
   getTagsByGroup,
   articleUrl,
   categoryUrl,
@@ -20,7 +21,7 @@ import {
 } from '../lib/data';
 
 const featured = getArticlesByType('ranking')[0];
-const featuredProducts = featured ? getProductsByIds(featured.products) : [];
+const topTenProducts = getProductsInOrder(10);
 const categories = getCategories();
 const groups = getTagsByGroup();
 const latest = getArticles().slice(0, 6);
@@ -49,11 +50,11 @@ const homeFaq = [
         <span class="badge badge-feature">✨ Updated {monthYear}</span>
         <h1 style="margin-top:12px">Choose the right wheelchair with hands-on reviews &amp; clear comparisons</h1>
         <p class="lead">
-          Independent testing across lightweight folding, electric power, transport, heavy-duty bariatric, and reclining wheelchairs.
+          Independent testing across lightweight folding, electric power, heavy-duty bariatric, and upright rollator mobility aids.
           Every review shows <strong>who it fits best</strong>—and <strong>who should skip it</strong>.
         </p>
         <div class="hero-actions">
-          {featured && <a class="btn btn-cta" href={articleUrl(featured)}>See Best Wheelchairs of 2026 <span class="arrow">→</span></a>}
+          <a class="btn btn-cta" href="#top-picks">Explore Top 10 Wheelchairs <span class="arrow">→</span></a>
           <a class="btn btn-outline" href="/compare/">Compare Models Side-by-Side</a>
         </div>
       </div>
@@ -73,20 +74,39 @@ const homeFaq = [
       </p>
     </div>
 
-    {
-      featured && (
-        <>
-          <div class="section-head" style="margin:24px 0 0">
-            <div>
-              <h2>🏆 {featured.title}</h2>
-              <p><a href={articleUrl(featured)}>Read the full buying guide →</a></p>
-            </div>
-          </div>
-          <TopSummaryGrid products={featuredProducts} from="home" title="Top Picks at a Glance" anchor={false} />
-          <ComparisonTable products={featuredProducts} fields={UNIVERSAL_SPEC_FIELDS} from="home" title="Quick Side-by-Side Comparison" anchor={false} />
-        </>
-      )
-    }
+    <div class="section-head" style="margin:24px 0 0">
+      <div>
+        <h2>🏆 Top 10 Wheelchairs of {new Date().getFullYear()}</h2>
+        <p>Click any model below to jump straight to its full review, or <a href={featured ? articleUrl(featured) : '/best/'}>open the dedicated buying guide →</a></p>
+      </div>
+    </div>
+
+    <TopSummaryGrid
+      products={topTenProducts}
+      from="home-top10"
+      title="Top 10 Picks at a Glance (#1 – #10)"
+      anchor={true}
+    />
+
+    <section class="section" aria-labelledby="best-wheelchairs-reviewed">
+      <div class="section-head">
+        <div>
+          <h2 id="best-wheelchairs-reviewed">The best wheelchairs, reviewed</h2>
+          <p>In-depth breakdown of all 10 models—including real photos, pros, trade-offs, and verified specifications.</p>
+        </div>
+      </div>
+      <div class="review-list">
+        {topTenProducts.map((p, i) => <ProductReviewCard product={p} rank={i + 1} from="home-review" />)}
+      </div>
+    </section>
+
+    <ComparisonTable
+      products={topTenProducts}
+      fields={UNIVERSAL_SPEC_FIELDS}
+      from="home-compare"
+      title="Quick Side-by-Side Comparison (Top 10)"
+      anchor={true}
+    />
 
     <section class="section" aria-labelledby="shop-by-type">
       <div class="section-head">

@@ -285,6 +285,7 @@ export const getTagsByGroup = () =>
   }));
 
 export const getProducts = () => [...products].sort(byRating);
+export const getProductsInOrder = (limit?: number) => (limit ? products.slice(0, limit) : [...products]);
 export const getProduct = (id: string) => products.find((p) => p.id === id);
 export const getProductsByCategory = (slug: string) => products.filter((p) => p.category === slug).sort(byRating);
 export const getProductsByTag = (slug: string) => products.filter((p) => p.tags.includes(slug)).sort(byRating);

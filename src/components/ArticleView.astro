@@ -113,7 +113,10 @@ const jsonLd = [
 
     <section class="section" aria-labelledby="detailed-reviews">
       <div class="section-head">
-        <h2 id="detailed-reviews">Model-by-Model Detailed Reviews</h2>
+        <div>
+          <h2 id="detailed-reviews">The best wheelchairs, reviewed</h2>
+          <p>Model-by-model breakdown with photos, pros, trade-offs, and verified specifications.</p>
+        </div>
       </div>
       <div class="review-list">
         {products.map((p, i) => <ProductReviewCard product={p} rank={i + 1} from={from} />)}
