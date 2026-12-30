@@ -9,6 +9,7 @@
     "preview": "astro preview",
     "images": "node scripts/gen-placeholders.mjs",
     "fetch:products": "node scripts/fetch-products.mjs",
+    "auto:publish": "node scripts/auto-publish.mjs",
     "astro": "astro"
   },
   "dependencies": {

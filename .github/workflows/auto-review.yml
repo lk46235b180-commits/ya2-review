@@ -1,0 +1,66 @@
+name: Auto-Publish Wheelchair Review
+
+on:
+  schedule:
+    # Runs daily at 08:00 AM Vietnam time (UTC+7 = 01:00 UTC)
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-review:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm install --no-fund --no-audit
+
+      - name: Discover new wheelchair & generate review
+        id: publish
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/auto-publish.mjs
+
+      - name: Verify Astro build
+        if: steps.publish.outputs.added == 'true'
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+        run: npm run build
+
+      - name: Create Pull Request for review
+        if: steps.publish.outputs.added == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "feat(review): add ${{ steps.publish.outputs.product_name }}"
+          branch: "auto-review/${{ steps.publish.outputs.product_id }}"
+          delete-branch: true
+          title: "New Wheelchair Review: ${{ steps.publish.outputs.product_name }}"
+          body: |
+            Automated wheelchair review generated from **Mobility Department** + **Gemini 2.5 Flash**.
+
+            ### Product Summary
+            - **Model:** ${{ steps.publish.outputs.product_name }}
+            - **Category:** `${{ steps.publish.outputs.product_category }}`
+            - **Price:** $${{ steps.publish.outputs.product_price }}
+            - **Affiliate URL:** ${{ steps.publish.outputs.affiliate_url }}
+
+            ### Pre-Merge Checklist
+            - [x] Real product images downloaded to `public/images/products/`
+            - [x] `affiliateUrl` includes `?aff=340`
+            - [x] `npm run build` passed with 0 errors
+            - [ ] Editorial review & click **Merge pull request** to publish
+          labels: |
+            auto-review
+            content
