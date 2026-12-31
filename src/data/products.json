@@ -31,9 +31,24 @@
       "Users outside the recommended 5'1\" to 6'1\" height range or over 300 lbs"
     ],
     "keySpecs": [
-      { "label": "Weight (no battery)", "value": "22 lbs", "numericValue": 22, "unitType": "weight" },
-      { "label": "Capacity", "value": "300 lbs", "numericValue": 300, "unitType": "weight" },
-      { "label": "Range (1 / 2 bat.)", "value": "14 mi", "numericValue": 14, "unitType": "distance" }
+      {
+        "label": "Weight (no battery)",
+        "value": "22 lbs",
+        "numericValue": 22,
+        "unitType": "weight"
+      },
+      {
+        "label": "Capacity",
+        "value": "300 lbs",
+        "numericValue": 300,
+        "unitType": "weight"
+      },
+      {
+        "label": "Range (1 / 2 bat.)",
+        "value": "14 mi",
+        "numericValue": 14,
+        "unitType": "distance"
+      }
     ],
     "specs": {
       "weightLbs": 22,
@@ -50,7 +65,13 @@
       "foldedDims": "28.3\" L × 11.8\" W × 27.5\" H",
       "wheels": "6.5\" front / 11\" rear flat-free"
     },
-    "tags": ["1000-2500", "under-25-lbs", "airline-approved", "indoor-tight-turns", "caregiver-friendly"],
+    "tags": [
+      "1000-2500",
+      "under-25-lbs",
+      "airline-approved",
+      "indoor-tight-turns",
+      "caregiver-friendly"
+    ],
     "affiliateUrl": "https://mobilitydepartment.com/products/paiseec-q5-ultra-lightweight-carbon-fiber-electric-wheelchair-22-lbs-folding-airline-friendly?aff=340",
     "affiliate": {
       "merchant": "Mobility Department",
@@ -90,9 +111,24 @@
       "Gravel trails, high thresholds, or uneven outdoor paths where 1.25\" ground clearance is limiting"
     ],
     "keySpecs": [
-      { "label": "Weight (with battery)", "value": "27 lbs", "numericValue": 27, "unitType": "weight" },
-      { "label": "Turning Radius", "value": "28 in", "numericValue": 28, "unitType": "length" },
-      { "label": "Seat Width", "value": "18 in", "numericValue": 18, "unitType": "length" }
+      {
+        "label": "Weight (with battery)",
+        "value": "27 lbs",
+        "numericValue": 27,
+        "unitType": "weight"
+      },
+      {
+        "label": "Turning Radius",
+        "value": "28 in",
+        "numericValue": 28,
+        "unitType": "length"
+      },
+      {
+        "label": "Seat Width",
+        "value": "18 in",
+        "numericValue": 18,
+        "unitType": "length"
+      }
     ],
     "specs": {
       "weightLbs": 27,
@@ -106,7 +142,13 @@
       "frame": "Carbon fiber (Red or Blue)",
       "wheels": "6.5\" front caster / 11\" rear propelling"
     },
-    "tags": ["over-2500", "airline-approved", "indoor-tight-turns", "all-day-comfort", "caregiver-friendly"],
+    "tags": [
+      "over-2500",
+      "airline-approved",
+      "indoor-tight-turns",
+      "all-day-comfort",
+      "caregiver-friendly"
+    ],
     "affiliateUrl": "https://mobilitydepartment.com/products/forcemech-ultralite-g10-carbon-fiber-powerchair-only-26-lbs?aff=340",
     "affiliate": {
       "merchant": "Mobility Department",
@@ -146,9 +188,24 @@
       "Users looking for an ultra-light sub-30 lb travel chair"
     ],
     "keySpecs": [
-      { "label": "Capacity", "value": "500 lbs", "numericValue": 500, "unitType": "weight" },
-      { "label": "Seat Width", "value": "21.5 in", "numericValue": 21.5, "unitType": "length" },
-      { "label": "Range (12Ah)", "value": "12 mi", "numericValue": 12, "unitType": "distance" }
+      {
+        "label": "Capacity",
+        "value": "500 lbs",
+        "numericValue": 500,
+        "unitType": "weight"
+      },
+      {
+        "label": "Seat Width",
+        "value": "21.5 in",
+        "numericValue": 21.5,
+        "unitType": "length"
+      },
+      {
+        "label": "Range (12Ah)",
+        "value": "12 mi",
+        "numericValue": 12,
+        "unitType": "distance"
+      }
     ],
     "specs": {
       "capacityLbs": 500,
@@ -162,7 +219,12 @@
       "unfoldedDims": "38\" × 28.5\" × 37\"",
       "foldedDims": "16.5\" × 28.5\" × 30\""
     },
-    "tags": ["over-2500", "outdoor-all-terrain", "all-day-comfort", "bariatric-400-plus"],
+    "tags": [
+      "over-2500",
+      "outdoor-all-terrain",
+      "all-day-comfort",
+      "bariatric-400-plus"
+    ],
     "affiliateUrl": "https://mobilitydepartment.com/products/mammoth-ex?aff=340",
     "affiliate": {
       "merchant": "Mobility Department",
@@ -202,9 +264,24 @@
       "Shoppers strictly looking for a manual wheelchair under $500"
     ],
     "keySpecs": [
-      { "label": "Weight (no riggings)", "value": "29 lbs", "numericValue": 29, "unitType": "weight" },
-      { "label": "Capacity", "value": "250 lbs", "numericValue": 250, "unitType": "weight" },
-      { "label": "Folded Width", "value": "12 in", "numericValue": 12, "unitType": "length" }
+      {
+        "label": "Weight (no riggings)",
+        "value": "29 lbs",
+        "numericValue": 29,
+        "unitType": "weight"
+      },
+      {
+        "label": "Capacity",
+        "value": "250 lbs",
+        "numericValue": 250,
+        "unitType": "weight"
+      },
+      {
+        "label": "Folded Width",
+        "value": "12 in",
+        "numericValue": 12,
+        "unitType": "length"
+      }
     ],
     "specs": {
       "weightLbs": 29,
@@ -215,7 +292,12 @@
       "frame": "Ultra-lightweight folding S-Ergo frame (Silver or Red)",
       "warranty": "6-month on parts"
     },
-    "tags": ["under-1000", "all-day-comfort", "indoor-tight-turns", "caregiver-friendly"],
+    "tags": [
+      "under-1000",
+      "all-day-comfort",
+      "indoor-tight-turns",
+      "caregiver-friendly"
+    ],
     "affiliateUrl": "https://mobilitydepartment.com/products/karman-s-ergo-305-ultra-lightweight-ergonomic-wheelchair?aff=340",
     "affiliate": {
       "merchant": "Mobility Department",
@@ -255,9 +337,24 @@
       "Caregivers seeking a sub-25 lb ultra-light chair"
     ],
     "keySpecs": [
-      { "label": "Net Weight", "value": "32.5 lbs", "numericValue": 32.5, "unitType": "weight" },
-      { "label": "Capacity", "value": "300 lbs", "numericValue": 300, "unitType": "weight" },
-      { "label": "Seat Width", "value": "17.5 in", "numericValue": 17.5, "unitType": "length" }
+      {
+        "label": "Net Weight",
+        "value": "32.5 lbs",
+        "numericValue": 32.5,
+        "unitType": "weight"
+      },
+      {
+        "label": "Capacity",
+        "value": "300 lbs",
+        "numericValue": 300,
+        "unitType": "weight"
+      },
+      {
+        "label": "Seat Width",
+        "value": "17.5 in",
+        "numericValue": 17.5,
+        "unitType": "length"
+      }
     ],
     "specs": {
       "weightLbs": 32.5,
@@ -268,7 +365,12 @@
       "frame": "Aircraft-grade aluminum with quick-detach wheels (6\" front / 22\" rear)",
       "warranty": "3-year frame, 1-year parts"
     },
-    "tags": ["under-1000", "airline-approved", "indoor-tight-turns", "caregiver-friendly"],
+    "tags": [
+      "under-1000",
+      "airline-approved",
+      "indoor-tight-turns",
+      "caregiver-friendly"
+    ],
     "affiliateUrl": "https://mobilitydepartment.com/products/x-1-comfygo-manual-lightweight-wheelchair?aff=340",
     "affiliate": {
       "merchant": "Mobility Department",
@@ -308,9 +410,24 @@
       "Deep grass, loose gravel, or wet-weather off-road use"
     ],
     "keySpecs": [
-      { "label": "Weight (no battery)", "value": "24 lbs", "numericValue": 24, "unitType": "weight" },
-      { "label": "Range", "value": "15 mi", "numericValue": 15, "unitType": "distance" },
-      { "label": "Capacity", "value": "300 lbs", "numericValue": 300, "unitType": "weight" }
+      {
+        "label": "Weight (no battery)",
+        "value": "24 lbs",
+        "numericValue": 24,
+        "unitType": "weight"
+      },
+      {
+        "label": "Range",
+        "value": "15 mi",
+        "numericValue": 15,
+        "unitType": "distance"
+      },
+      {
+        "label": "Capacity",
+        "value": "300 lbs",
+        "numericValue": 300,
+        "unitType": "weight"
+      }
     ],
     "specs": {
       "weightLbs": 24,
@@ -327,7 +444,14 @@
       "foldedDims": "28.3\" × 12.4\" × 27.5\"",
       "wheels": "7\" front / 10\" rear flat-free PU on magnesium rims"
     },
-    "tags": ["over-2500", "under-25-lbs", "airline-approved", "indoor-tight-turns", "all-day-comfort", "caregiver-friendly"],
+    "tags": [
+      "over-2500",
+      "under-25-lbs",
+      "airline-approved",
+      "indoor-tight-turns",
+      "all-day-comfort",
+      "caregiver-friendly"
+    ],
     "affiliateUrl": "https://mobilitydepartment.com/products/oas-air-carbon-electric-wheelchair?aff=340",
     "affiliate": {
       "merchant": "Mobility Department",
@@ -367,9 +491,24 @@
       "Frequent flyers prioritizing ultra-light carry weight"
     ],
     "keySpecs": [
-      { "label": "Range", "value": "15.5 mi", "numericValue": 15.5, "unitType": "distance" },
-      { "label": "Capacity", "value": "300 lbs", "numericValue": 300, "unitType": "weight" },
-      { "label": "Weight (no battery)", "value": "65.9 lbs", "numericValue": 65.9, "unitType": "weight" }
+      {
+        "label": "Range",
+        "value": "15.5 mi",
+        "numericValue": 15.5,
+        "unitType": "distance"
+      },
+      {
+        "label": "Capacity",
+        "value": "300 lbs",
+        "numericValue": 300,
+        "unitType": "weight"
+      },
+      {
+        "label": "Weight (no battery)",
+        "value": "65.9 lbs",
+        "numericValue": 65.9,
+        "unitType": "weight"
+      }
     ],
     "specs": {
       "weightLbs": 65.9,
@@ -383,7 +522,12 @@
       "frame": "FDA-cleared Class II folding frame with rear shock springs",
       "wheels": "8\" front caster / 12.5\" solid rear"
     },
-    "tags": ["under-1000", "airline-approved", "outdoor-all-terrain", "all-day-comfort"],
+    "tags": [
+      "under-1000",
+      "airline-approved",
+      "outdoor-all-terrain",
+      "all-day-comfort"
+    ],
     "affiliateUrl": "https://mobilitydepartment.com/products/reyhee-roamer-folding-electric-wheelchair?aff=340",
     "affiliate": {
       "merchant": "Mobility Department",
@@ -423,9 +567,24 @@
       "Narrow residential doorways under 28\" wide"
     ],
     "keySpecs": [
-      { "label": "Total Weight", "value": "24 lbs", "numericValue": 24, "unitType": "weight" },
-      { "label": "Frame Weight", "value": "14 lbs", "numericValue": 14, "unitType": "weight" },
-      { "label": "Capacity", "value": "250 lbs", "numericValue": 250, "unitType": "weight" }
+      {
+        "label": "Total Weight",
+        "value": "24 lbs",
+        "numericValue": 24,
+        "unitType": "weight"
+      },
+      {
+        "label": "Frame Weight",
+        "value": "14 lbs",
+        "numericValue": 14,
+        "unitType": "weight"
+      },
+      {
+        "label": "Capacity",
+        "value": "250 lbs",
+        "numericValue": 250,
+        "unitType": "weight"
+      }
     ],
     "specs": {
       "weightLbs": 24,
@@ -437,7 +596,12 @@
       "frame": "Super-lightweight folding frame (14 lb frame; 6\" front / 20\" rear wheels)",
       "warranty": "12-month limited warranty"
     },
-    "tags": ["under-1000", "under-25-lbs", "airline-approved", "caregiver-friendly"],
+    "tags": [
+      "under-1000",
+      "under-25-lbs",
+      "airline-approved",
+      "caregiver-friendly"
+    ],
     "affiliateUrl": "https://mobilitydepartment.com/products/journey-so-lite%C2%AE-super-lightweight-folding-wheelchair?aff=340",
     "affiliate": {
       "merchant": "Mobility Department",
@@ -458,7 +622,7 @@
     ],
     "imageAlt": "Karman Star 2 ultra-lightweight 28 lb compact folding wheelchair",
     "price": 570,
-    "rating": 9.0,
+    "rating": 9,
     "badge": "Best Compact Travel Manual",
     "summary": "At $570, the Karman Star 2 combines a 28 lb weight (without riggings), folding backrest and seat, and a narrow 12\" folded width for road trips and everyday errands.\n\nIt comes in 16\" × 17\" or 18\" × 17\" seat sizes (23\" or 25\" open width) with a breathable mesh sling, anti-bacterial AEIGIS cushion, backrest storage pouch, patented swing-away non-removable footrest, and 24\" flat-free rear wheels with ergonomic handrims.",
     "bestFor": "Daily manual users who want a compact folding backrest, breathable AEIGIS seating, and full 24\" self-propelling wheels for under $600.",
@@ -477,9 +641,24 @@
       "Users who require completely removable footrests or a 3-year frame warranty"
     ],
     "keySpecs": [
-      { "label": "Weight (no riggings)", "value": "28 lbs", "numericValue": 28, "unitType": "weight" },
-      { "label": "Folded Width", "value": "12 in", "numericValue": 12, "unitType": "length" },
-      { "label": "Capacity", "value": "250 lbs", "numericValue": 250, "unitType": "weight" }
+      {
+        "label": "Weight (no riggings)",
+        "value": "28 lbs",
+        "numericValue": 28,
+        "unitType": "weight"
+      },
+      {
+        "label": "Folded Width",
+        "value": "12 in",
+        "numericValue": 12,
+        "unitType": "length"
+      },
+      {
+        "label": "Capacity",
+        "value": "250 lbs",
+        "numericValue": 250,
+        "unitType": "weight"
+      }
     ],
     "specs": {
       "weightLbs": 28,
@@ -490,7 +669,12 @@
       "frame": "Pearl silver compact folding frame with folding backrest (7\" / 24\" flat-free)",
       "warranty": "6-month warranty"
     },
-    "tags": ["under-1000", "indoor-tight-turns", "all-day-comfort", "caregiver-friendly"],
+    "tags": [
+      "under-1000",
+      "indoor-tight-turns",
+      "all-day-comfort",
+      "caregiver-friendly"
+    ],
     "affiliateUrl": "https://mobilitydepartment.com/products/karman-star-2-ultra-lightweight-compact-wheelchair?aff=340",
     "affiliate": {
       "merchant": "Mobility Department",
@@ -530,9 +714,22 @@
       "Riders over 250 lbs or needing flip-back desk armrests"
     ],
     "keySpecs": [
-      { "label": "Weight (no riggings)", "value": "34 lbs", "numericValue": 34, "unitType": "weight" },
-      { "label": "Open Width", "value": "22–24 in" },
-      { "label": "Capacity", "value": "250 lbs", "numericValue": 250, "unitType": "weight" }
+      {
+        "label": "Weight (no riggings)",
+        "value": "34 lbs",
+        "numericValue": 34,
+        "unitType": "weight"
+      },
+      {
+        "label": "Open Width",
+        "value": "22–24 in"
+      },
+      {
+        "label": "Capacity",
+        "value": "250 lbs",
+        "numericValue": 250,
+        "unitType": "weight"
+      }
     ],
     "specs": {
       "weightLbs": 34,
@@ -543,7 +740,10 @@
       "frame": "Silver vein steel frame (8\" front / 24\" flat-free PU rear)",
       "warranty": "6-month warranty"
     },
-    "tags": ["under-1000", "indoor-tight-turns"],
+    "tags": [
+      "under-1000",
+      "indoor-tight-turns"
+    ],
     "affiliateUrl": "https://mobilitydepartment.com/products/karman-lt-800t-lightweight-steel-wheelchair?aff=340",
     "affiliate": {
       "merchant": "Mobility Department",
@@ -583,9 +783,24 @@
       "Shoppers looking for a heavy-duty power chair under $2,500"
     ],
     "keySpecs": [
-      { "label": "Capacity", "value": "440 lbs", "numericValue": 440, "unitType": "weight" },
-      { "label": "Weight", "value": "50 lbs", "numericValue": 50, "unitType": "weight" },
-      { "label": "Range (2 bat.)", "value": "24 mi", "numericValue": 24, "unitType": "distance" }
+      {
+        "label": "Capacity",
+        "value": "440 lbs",
+        "numericValue": 440,
+        "unitType": "weight"
+      },
+      {
+        "label": "Weight",
+        "value": "50 lbs",
+        "numericValue": 50,
+        "unitType": "weight"
+      },
+      {
+        "label": "Range (2 bat.)",
+        "value": "24 mi",
+        "numericValue": 24,
+        "unitType": "distance"
+      }
     ],
     "specs": {
       "capacityLbs": 440,
@@ -601,7 +816,14 @@
       "wheels": "6.9\" front / 12.8\" rear flat-free non-marking",
       "warranty": "1-year parts, 6-month batteries"
     },
-    "tags": ["over-2500", "airline-approved", "indoor-tight-turns", "outdoor-all-terrain", "all-day-comfort", "bariatric-400-plus"],
+    "tags": [
+      "over-2500",
+      "airline-approved",
+      "indoor-tight-turns",
+      "outdoor-all-terrain",
+      "all-day-comfort",
+      "bariatric-400-plus"
+    ],
     "affiliateUrl": "https://mobilitydepartment.com/products/pegasus-plus-hd-bariatric-foldable-wheelchair?aff=340",
     "affiliate": {
       "merchant": "Mobility Department",
@@ -641,9 +863,22 @@
       "Users who need an ultra-light sub-30 lb carbon fiber chair"
     ],
     "keySpecs": [
-      { "label": "Capacity", "value": "400 lbs", "numericValue": 400, "unitType": "weight" },
-      { "label": "Recline", "value": "Up to 40°" },
-      { "label": "Range (2 bat.)", "value": "18 mi", "numericValue": 18, "unitType": "distance" }
+      {
+        "label": "Capacity",
+        "value": "400 lbs",
+        "numericValue": 400,
+        "unitType": "weight"
+      },
+      {
+        "label": "Recline",
+        "value": "Up to 40°"
+      },
+      {
+        "label": "Range (2 bat.)",
+        "value": "18 mi",
+        "numericValue": 18,
+        "unitType": "distance"
+      }
     ],
     "specs": {
       "capacityLbs": 400,
@@ -659,7 +894,15 @@
       "wheels": "7\" front / 12.5\" solid rear flat-free",
       "warranty": "1-year parts warranty"
     },
-    "tags": ["over-2500", "airline-approved", "indoor-tight-turns", "outdoor-all-terrain", "all-day-comfort", "bariatric-400-plus", "caregiver-friendly"],
+    "tags": [
+      "over-2500",
+      "airline-approved",
+      "indoor-tight-turns",
+      "outdoor-all-terrain",
+      "all-day-comfort",
+      "bariatric-400-plus",
+      "caregiver-friendly"
+    ],
     "affiliateUrl": "https://mobilitydepartment.com/products/skyhawk-bariatric-reclining-folding-electric-wheelchair?aff=340",
     "affiliate": {
       "merchant": "Mobility Department",
@@ -680,7 +923,7 @@
     ],
     "imageAlt": "Phoenix HD folding lightweight aluminum power wheelchair",
     "price": 2287,
-    "rating": 9.0,
+    "rating": 9,
     "badge": "Best 22-Mile Travel Power",
     "summary": "Built from aircraft-quality aluminum, the Phoenix HD weighs 44 lbs without batteries (52 lbs with its two standard 150 Wh lithium-ion packs) and delivers up to 22 miles of range plus 12° hill climbing.\n\nIt features a roomy 19\" wide × 17\" deep memory foam seat, dual 180W brushless DC motors (3.75 mph), 7\" front / 12.5\" solid PU rear wheels, a 32\" turning radius, and a compact 25\" × 12.5\" × 29\" fold—bundled with 9 free travel accessories.",
     "bestFor": "Riders up to 265 lbs who want long 22-mile dual-battery range, a wider 19\" memory foam seat, and strong 12° hill climbing under $2,300.",
@@ -699,9 +942,24 @@
       "Solo caregivers who need an ultra-light sub-30 lb frame"
     ],
     "keySpecs": [
-      { "label": "Range (2 bat.)", "value": "22 mi", "numericValue": 22, "unitType": "distance" },
-      { "label": "Weight (no bat.)", "value": "44 lbs", "numericValue": 44, "unitType": "weight" },
-      { "label": "Seat Width", "value": "19 in", "numericValue": 19, "unitType": "length" }
+      {
+        "label": "Range (2 bat.)",
+        "value": "22 mi",
+        "numericValue": 22,
+        "unitType": "distance"
+      },
+      {
+        "label": "Weight (no bat.)",
+        "value": "44 lbs",
+        "numericValue": 44,
+        "unitType": "weight"
+      },
+      {
+        "label": "Seat Width",
+        "value": "19 in",
+        "numericValue": 19,
+        "unitType": "length"
+      }
     ],
     "specs": {
       "weightLbs": 44,
@@ -717,7 +975,12 @@
       "wheels": "7\" front / 12.5\" rear solid PU",
       "warranty": "1-year parts, 6-month batteries"
     },
-    "tags": ["1000-2500", "airline-approved", "indoor-tight-turns", "all-day-comfort"],
+    "tags": [
+      "1000-2500",
+      "airline-approved",
+      "indoor-tight-turns",
+      "all-day-comfort"
+    ],
     "affiliateUrl": "https://mobilitydepartment.com/products/phoenix-hd-power-wheelchair?aff=340",
     "affiliate": {
       "merchant": "Mobility Department",
@@ -757,9 +1020,24 @@
       "Users who strictly prefer zero-maintenance solid rear tires"
     ],
     "keySpecs": [
-      { "label": "Capacity", "value": "350 lbs", "numericValue": 350, "unitType": "weight" },
-      { "label": "Range", "value": "17 mi", "numericValue": 17, "unitType": "distance" },
-      { "label": "Weight (auto)", "value": "67 lbs", "numericValue": 67, "unitType": "weight" }
+      {
+        "label": "Capacity",
+        "value": "350 lbs",
+        "numericValue": 350,
+        "unitType": "weight"
+      },
+      {
+        "label": "Range",
+        "value": "17 mi",
+        "numericValue": 17,
+        "unitType": "distance"
+      },
+      {
+        "label": "Weight (auto)",
+        "value": "67 lbs",
+        "numericValue": 67,
+        "unitType": "weight"
+      }
     ],
     "specs": {
       "weightLbs": 67,
@@ -775,7 +1053,13 @@
       "wheels": "8\" solid front / 12\" inflatable rear",
       "warranty": "3-year frame, 1-year motor/battery/electronics"
     },
-    "tags": ["1000-2500", "airline-approved", "outdoor-all-terrain", "all-day-comfort", "caregiver-friendly"],
+    "tags": [
+      "1000-2500",
+      "airline-approved",
+      "outdoor-all-terrain",
+      "all-day-comfort",
+      "caregiver-friendly"
+    ],
     "affiliateUrl": "https://mobilitydepartment.com/products/majestic-iq-7000-remote-controlled-electric-wheelchair?aff=340",
     "affiliate": {
       "merchant": "Mobility Department",
@@ -815,9 +1099,24 @@
       "Users who need adjustable seat height or a manual chair under $500"
     ],
     "keySpecs": [
-      { "label": "Weight (no riggings)", "value": "25 lbs", "numericValue": 25, "unitType": "weight" },
-      { "label": "Folded Width", "value": "12 in", "numericValue": 12, "unitType": "length" },
-      { "label": "Capacity", "value": "250 lbs", "numericValue": 250, "unitType": "weight" }
+      {
+        "label": "Weight (no riggings)",
+        "value": "25 lbs",
+        "numericValue": 25,
+        "unitType": "weight"
+      },
+      {
+        "label": "Folded Width",
+        "value": "12 in",
+        "numericValue": 12,
+        "unitType": "length"
+      },
+      {
+        "label": "Capacity",
+        "value": "250 lbs",
+        "numericValue": 250,
+        "unitType": "weight"
+      }
     ],
     "specs": {
       "weightLbs": 25,
@@ -828,7 +1127,13 @@
       "frame": "Ultra-lightweight S-Ergo folding frame with folding backrest",
       "warranty": "6-month warranty"
     },
-    "tags": ["under-1000", "under-25-lbs", "indoor-tight-turns", "all-day-comfort", "caregiver-friendly"],
+    "tags": [
+      "under-1000",
+      "under-25-lbs",
+      "indoor-tight-turns",
+      "all-day-comfort",
+      "caregiver-friendly"
+    ],
     "affiliateUrl": "https://mobilitydepartment.com/products/karman-s-125-ergonomic-wheelchair?aff=340",
     "affiliate": {
       "merchant": "Mobility Department",
@@ -868,9 +1173,24 @@
       "Very petite users who fall below the 48\" minimum forearm handle height"
     ],
     "keySpecs": [
-      { "label": "Weight", "value": "20.5 lbs", "numericValue": 20.5, "unitType": "weight" },
-      { "label": "Capacity", "value": "300 lbs", "numericValue": 300, "unitType": "weight" },
-      { "label": "Folded Depth", "value": "12 in", "numericValue": 12, "unitType": "length" }
+      {
+        "label": "Weight",
+        "value": "20.5 lbs",
+        "numericValue": 20.5,
+        "unitType": "weight"
+      },
+      {
+        "label": "Capacity",
+        "value": "300 lbs",
+        "numericValue": 300,
+        "unitType": "weight"
+      },
+      {
+        "label": "Folded Depth",
+        "value": "12 in",
+        "numericValue": 12,
+        "unitType": "length"
+      }
     ],
     "specs": {
       "weightLbs": 20.5,
@@ -881,12 +1201,174 @@
       "frame": "Foldable Aluminum (10\" front / 8\" rear wheels, locking hand brakes)",
       "warranty": "Limited lifetime metal frame, 5-year brakes, 1-year parts"
     },
-    "tags": ["under-1000", "under-25-lbs", "indoor-tight-turns", "all-day-comfort", "caregiver-friendly"],
+    "tags": [
+      "under-1000",
+      "under-25-lbs",
+      "indoor-tight-turns",
+      "all-day-comfort",
+      "caregiver-friendly"
+    ],
     "affiliateUrl": "https://mobilitydepartment.com/products/nova-medical-phoenix-rise-up-rollator-upright-rolling-walker?aff=340",
     "affiliate": {
       "merchant": "Mobility Department",
       "url": "https://mobilitydepartment.com/products/nova-medical-phoenix-rise-up-rollator-upright-rolling-walker?aff=340"
     },
     "updatedAt": "2026-12-30"
+  },
+  {
+    "id": "air-hawk-foldable-power-wheelchair",
+    "modelCode": "airhawkpowerchair",
+    "name": "Air Hawk Foldable Electric Power Wheelchair",
+    "brand": "Discover Your Mobility",
+    "category": "electric-power",
+    "image": "/images/products/air-hawk-foldable-electric-power-wheelchair-1.png",
+    "images": [
+      "/images/products/air-hawk-foldable-electric-power-wheelchair-1.png",
+      "/images/products/air-hawk-foldable-electric-power-wheelchair-2.png"
+    ],
+    "imageAlt": "Air Hawk Foldable Electric Power Wheelchair in folded and ready-to-ride aluminum frame configuration",
+    "price": 2187,
+    "rating": 8.8,
+    "badge": "Best Long-Range Travel",
+    "summary": "The Air Hawk Foldable Electric Power Wheelchair pairs an aircraft-quality aluminum alloy frame with dual 180W brushless motors, keeping total weight to 41 lbs while supporting up to 264.5 lbs. It arrives fully assembled and folds down to 31.75 x 23.25 x 12.25 inches for car trunk storage or air and cruise travel.\n\nEquipped with two 24V Lithium Ion Phosphate batteries, it delivers up to 26 miles of travel range and handles inclines up to 23% (12.44 degrees). Included extras such as home and car chargers, an arm bag, cup holder, weather cover, safety flag, and umbrella add practical value out of the box.",
+    "bestFor": "Frequent travelers and daily users under 265 lbs who want a compact, airline-cleared folding power chair with extended dual-battery range.",
+    "pros": [
+      "Long 26-mile combined range using the included dual 24V Lithium Ion Phosphate batteries",
+      "Compact folded profile (12.25 inches thick) and FAA/TSA clearance for air and cruise travel",
+      "Tight 27.3-inch turning radius and 23-inch overall width for navigating indoor spaces",
+      "Strong 23% incline capability with dual 180W brushless motors and electromagnetic brakes"
+    ],
+    "cons": [
+      "264.5 lb maximum weight capacity is lower than standard 300 lb power chairs",
+      "At 41 lbs, lifting it into a trunk may still require two hands for some caregivers"
+    ],
+    "notFor": [
+      "Users weighing more than 264.5 lbs",
+      "Riders seeking travel speeds faster than 4 mph or larger outdoor off-road tires"
+    ],
+    "keySpecs": [
+      {
+        "label": "Weight",
+        "value": "41 lbs",
+        "numericValue": 41,
+        "unitType": "weight"
+      },
+      {
+        "label": "Capacity",
+        "value": "264.5 lbs",
+        "numericValue": 264.5,
+        "unitType": "weight"
+      },
+      {
+        "label": "Range",
+        "value": "26 mi",
+        "numericValue": 26,
+        "unitType": "distance"
+      }
+    ],
+    "specs": {
+      "weightLbs": 41,
+      "capacityLbs": 264.5,
+      "rangeMiles": 26,
+      "turningRadiusIn": 27.3,
+      "groundClearanceIn": 3.9,
+      "motor": "Brushless 24V DC, 180W x 2",
+      "battery": "Lithium Ion Phosphate, 24V DC, 144 Wh (dual battery pack)",
+      "frame": "Aluminum aircraft alloy",
+      "unfoldedDims": "35 x 23 x 35 in",
+      "foldedDims": "31.75 x 23.25 x 12.25 in",
+      "wheels": "6 x 2 in front, 8 x 2 in rear (polyurethane and rubber mix)"
+    },
+    "tags": [
+      "1000-2500",
+      "airline-approved",
+      "indoor-tight-turns",
+      "caregiver-friendly"
+    ],
+    "affiliateUrl": "https://mobilitydepartment.com/products/air-hawk-foldable-electric-power-wheelchair?aff=340",
+    "affiliate": {
+      "merchant": "Mobility Department",
+      "url": "https://mobilitydepartment.com/products/air-hawk-foldable-electric-power-wheelchair?aff=340"
+    },
+    "updatedAt": "2026-12-31"
+  },
+  {
+    "id": "matrix-ultra-carbon-fiber",
+    "modelCode": "matrixcarbon-12",
+    "name": "Matrix Ultra Carbon Fiber Wheelchair",
+    "brand": "Discover Your Mobility",
+    "category": "electric-power",
+    "image": "/images/products/matrix-carbon-fiber-wheelchair-1.jpg",
+    "images": [
+      "/images/products/matrix-carbon-fiber-wheelchair-1.jpg",
+      "/images/products/matrix-carbon-fiber-wheelchair-2.jpg"
+    ],
+    "imageAlt": "Matrix Ultra Carbon Fiber folding electric wheelchair in silver finish",
+    "price": 2587,
+    "rating": 9.1,
+    "badge": "Best Ultralight Power",
+    "summary": "The Matrix Ultra Carbon Fiber Wheelchair pairs a 34-pound carbon fiber frame with a 330-pound weight capacity and dual 250-watt brushless motors. Its compact folding design collapses to 12.5 inches thick, making car trunk loading and storage straightforward.\n\nEquipped with front and rear suspension, flat-free tires, and a tight 21-inch turning radius, it handles indoor spaces and moderate inclines with a top speed of 5 mph. Dual 24V 6Ah lithium-ion batteries provide up to 18 miles of range with the spare battery and recharge in 1.5 hours.",
+    "bestFor": "Frequent travelers and daily users seeking a lightweight, FAA-cleared folding power chair with fast charging and a tight turning radius.",
+    "pros": [
+      "Lightweight 34 lb carbon fiber frame with a 330 lb capacity",
+      "Tight 21\" turning radius and 12.5\" folded thickness for easy transport",
+      "Dual 250W brushless motors, front and rear suspension, and 5 mph top speed",
+      "Includes two 24V 6Ah batteries (18-mile range with spare), fast 1.5-hour charger, and accessories"
+    ],
+    "cons": [
+      "16\" x 16\" seat dimensions may feel narrow for broader users",
+      "Short 6-month battery and 1-year parts warranty excludes labor and wear components"
+    ],
+    "notFor": [
+      "Riders needing a wider seat than 16 inches or capacity over 330 lbs",
+      "Shoppers on a budget under $2,500 or wanting long-term labor coverage"
+    ],
+    "keySpecs": [
+      {
+        "label": "Weight",
+        "value": "34 lbs",
+        "numericValue": 34,
+        "unitType": "weight"
+      },
+      {
+        "label": "Capacity",
+        "value": "330 lbs",
+        "numericValue": 330,
+        "unitType": "weight"
+      },
+      {
+        "label": "Range",
+        "value": "18 mi",
+        "numericValue": 18,
+        "unitType": "distance"
+      }
+    ],
+    "specs": {
+      "weightLbs": 34,
+      "capacityLbs": 330,
+      "rangeMiles": 18,
+      "seatWidthIn": 16,
+      "foldedWidthIn": 24.25,
+      "turningRadiusIn": 21,
+      "motor": "250W Brushless / 24V x 2",
+      "battery": "24V 6Ah Lithium-ion x 2 (4 lbs each)",
+      "frame": "Carbon Fiber",
+      "unfoldedDims": "35.5\" L x 24.5\" W x 34.5\" H",
+      "foldedDims": "29.25\" H x 24.25\" W x 12.5\" Thick",
+      "wheels": "6\" Front / 8\" Rear Flat-Free Non-Marking",
+      "warranty": "1 year replacement/spare parts; 6 months batteries (excludes labor and wear items)"
+    },
+    "tags": [
+      "over-2500",
+      "airline-approved",
+      "indoor-tight-turns",
+      "caregiver-friendly"
+    ],
+    "affiliateUrl": "https://mobilitydepartment.com/products/matrix-carbon-fiber-wheelchair?aff=340",
+    "affiliate": {
+      "merchant": "Mobility Department",
+      "url": "https://mobilitydepartment.com/products/matrix-carbon-fiber-wheelchair?aff=340"
+    },
+    "updatedAt": "2026-12-31"
   }
 ]
