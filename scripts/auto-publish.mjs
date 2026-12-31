@@ -1,6 +1,6 @@
-// Auto-discovers 1 new wheelchair from Mobility Department (Shopify), downloads up to 2 images,
-// generates a structured English review via Gemini API (gemini-2.5-flash), and appends it safely
-// to src/data/products.json without modifying existing products.
+// Auto-discovers up to MAX_PRODUCTS_PER_RUN new wheelchairs from Mobility Department (Shopify),
+// downloads up to 2 images each, generates structured English reviews via Gemini API with
+// automatic model fallback, and appends them safely to src/data/products.json.
 //
 // Required env var: GEMINI_API_KEY
 // Usage: node scripts/auto-publish.mjs
@@ -8,6 +8,10 @@
 import { readFileSync, writeFileSync, appendFileSync, mkdirSync, unlinkSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+const MAX_PRODUCTS_PER_RUN = 2;
+const MODEL_PRIORITY = ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.5-flash-lite'];
+const API_DELAY_MS = 5000;
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PRODUCTS_FILE = join(ROOT, 'src/data/products.json');
@@ -19,8 +23,7 @@ const STORE_ORIGIN = 'https://mobilitydepartment.com';
 const AFF_PARAM = 'aff';
 const AFF_VALUE = '340';
 const MAX_IMAGES = 2;
-const GEMINI_MODEL = 'gemini-2.5-flash';
-const USER_AGENT = 'WheelchairPicksAutoPublisher/1.0 (+https://wheelchairpicks.pages.dev)';
+const USER_AGENT = 'WheelchairPicksAutoPublisher/1.1 (+https://wheelchairpicks.pages.dev)';
 
 const COLLECTION_ENDPOINTS = [
   `${STORE_ORIGIN}/collections/folding-electric-wheelchairs/products.json?limit=50`,
@@ -37,11 +40,18 @@ const NAMED_ENTITIES = {
   ldquo: '“', rdquo: '”', bull: '•', middot: '·', deg: '°', times: '×',
 };
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 function setGithubOutput(key, value) {
   const outFile = process.env.GITHUB_OUTPUT;
   if (!outFile) return;
-  const cleanVal = String(value ?? '').replace(/[\r\n]+/g, ' ').trim();
-  appendFileSync(outFile, `${key}=${cleanVal}\n`, 'utf8');
+  const str = String(value ?? '');
+  if (str.includes('\n')) {
+    const delim = `EOF_${key}_${Date.now()}`;
+    appendFileSync(outFile, `${key}<<${delim}\n${str}\n${delim}\n`, 'utf8');
+  } else {
+    appendFileSync(outFile, `${key}=${str.trim()}\n`, 'utf8');
+  }
 }
 
 function decodeEntities(str) {
@@ -149,7 +159,8 @@ function isWheelchairProduct(p) {
   return includePattern.test(title) || includePattern.test(type) || includePattern.test(tags);
 }
 
-async function discoverNewProduct(existingProducts) {
+/** Discovers up to `limit` new qualifying wheelchairs not yet in src/data/products.json. */
+async function discoverNewProducts(existingProducts, limit) {
   const existingHandles = new Set(
     existingProducts
       .map((p) => normalizeHandleFromUrl(p.affiliateUrl || p.affiliate?.url || ''))
@@ -157,8 +168,10 @@ async function discoverNewProduct(existingProducts) {
   );
   const existingNames = new Set(existingProducts.map((p) => String(p.name ?? '').toLowerCase().trim()));
   const seenHandles = new Set();
+  const found = [];
 
   for (const endpoint of COLLECTION_ENDPOINTS) {
+    if (found.length >= limit) break;
     try {
       const res = await fetch(endpoint, {
         headers: { Accept: 'application/json', 'User-Agent': USER_AGENT },
@@ -168,6 +181,7 @@ async function discoverNewProduct(existingProducts) {
       const items = Array.isArray(data?.products) ? data.products : [];
 
       for (const p of items) {
+        if (found.length >= limit) break;
         const handle = String(p.handle ?? '').toLowerCase();
         if (!handle || seenHandles.has(handle)) continue;
         seenHandles.add(handle);
@@ -176,13 +190,13 @@ async function discoverNewProduct(existingProducts) {
         if (existingNames.has(String(p.title ?? '').toLowerCase().trim())) continue;
         if (!isWheelchairProduct(p)) continue;
 
-        return p;
+        found.push(p);
       }
     } catch (err) {
       console.warn(`[warn] Failed scanning ${endpoint}: ${err.message}`);
     }
   }
-  return null;
+  return found;
 }
 
 function inferExtension(imgUrl, contentType) {
@@ -212,7 +226,7 @@ async function downloadImages(handle, images) {
     try {
       const res = await fetch(src, { headers: { 'User-Agent': USER_AGENT } });
       if (!res.ok) {
-        console.warn(`[warn] Image ${i + 1} HTTP ${res.status}: ${src}`);
+        console.warn(`  [warn] Image ${i + 1} HTTP ${res.status}: ${src}`);
         continue;
       }
       const ext = inferExtension(src, res.headers.get('content-type'));
@@ -225,7 +239,7 @@ async function downloadImages(handle, images) {
       savedAbs.push(absPath);
       savedPublic.push(`/images/products/${filename}`);
     } catch (err) {
-      console.warn(`[warn] Failed downloading image ${i + 1}: ${err.message}`);
+      console.warn(`  [warn] Failed downloading image ${i + 1}: ${err.message}`);
     }
   }
   return { savedPublic, savedAbs };
@@ -239,12 +253,12 @@ function cleanupFiles(absPaths) {
   }
 }
 
-async function generateReviewWithGemini({ apiKey, shopifyProduct, cleanDescription, extractedSpecs, validCategories, validTags }) {
+function buildReviewPrompt({ shopifyProduct, cleanDescription, extractedSpecs, validCategories, validTags }) {
   const firstVariant = shopifyProduct.variants?.[0];
   const price = Number(firstVariant?.price ?? 0);
   const sku = String(firstVariant?.sku || '').trim();
 
-  const prompt = `You are an objective mobility-equipment reviewer writing for WheelchairPicks.
+  return `You are an objective mobility-equipment reviewer writing SEO-friendly English reviews for WheelchairPicks.
 Using ONLY the verified Mobility Department product data below, generate a single JSON object matching our exact schema.
 STRICT RULES:
 - Never fabricate numbers, weights, ranges, or warranty terms that are not present in the source data.
@@ -297,33 +311,76 @@ ${JSON.stringify(
   null,
   2,
 )}`;
+}
 
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
-  const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ role: 'user', parts: [{ text: prompt }] }],
-      generationConfig: {
-        temperature: 0.25,
-        responseMimeType: 'application/json',
-      },
-    }),
-  });
+/**
+ * Calls Gemini generateContent with automatic fallback across MODEL_PRIORITY.
+ * Falls back on HTTP 404/429/500/503 (or any non-OK response) and invalid JSON output.
+ */
+async function generateReviewWithFallback({ apiKey, prompt }) {
+  const errors = [];
 
-  if (!res.ok) {
-    const errBody = await res.text().catch(() => '');
-    throw new Error(`Gemini API HTTP ${res.status}: ${errBody.slice(0, 300)}`);
+  for (const model of MODEL_PRIORITY) {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    console.log(`  Trying Gemini model: ${model}...`);
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: {
+            temperature: 0.25,
+            responseMimeType: 'application/json',
+          },
+        }),
+      });
+
+      if (!res.ok) {
+        const errBody = await res.text().catch(() => '');
+        const msg = `HTTP ${res.status} (${errBody.slice(0, 200).replace(/\s+/g, ' ')})`;
+        console.warn(`  [fallback] Model "${model}" failed with ${msg}. Switching to next model...`);
+        errors.push(`${model}: ${msg}`);
+        continue;
+      }
+
+      const payload = await res.json();
+      const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!rawText) {
+        const msg = 'Empty candidate text in response';
+        console.warn(`  [fallback] Model "${model}" returned ${msg}. Switching to next model...`);
+        errors.push(`${model}: ${msg}`);
+        continue;
+      }
+
+      const cleanedJson = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+      let parsed;
+      try {
+        parsed = JSON.parse(cleanedJson);
+      } catch (parseErr) {
+        const msg = `Invalid JSON (${parseErr.message})`;
+        console.warn(`  [fallback] Model "${model}" returned ${msg}. Switching to next model...`);
+        errors.push(`${model}: ${msg}`);
+        continue;
+      }
+
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        const msg = 'Response JSON is not an object';
+        console.warn(`  [fallback] Model "${model}" returned ${msg}. Switching to next model...`);
+        errors.push(`${model}: ${msg}`);
+        continue;
+      }
+
+      console.log(`  ✓ Model "${model}" succeeded.`);
+      return { generated: parsed, modelUsed: model };
+    } catch (netErr) {
+      const msg = `Network/runtime error (${netErr.message})`;
+      console.warn(`  [fallback] Model "${model}" failed with ${msg}. Switching to next model...`);
+      errors.push(`${model}: ${msg}`);
+    }
   }
 
-  const payload = await res.json();
-  const rawText = payload?.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!rawText) {
-    throw new Error('Gemini API returned an empty response.');
-  }
-
-  const cleanedJson = rawText.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
-  return JSON.parse(cleanedJson);
+  throw new Error(`All Gemini models failed:\n - ${errors.join('\n - ')}`);
 }
 
 function finalizeProduct({ generated, shopifyProduct, localImages, existingProducts, validCategories, validTags }) {
@@ -337,16 +394,11 @@ function finalizeProduct({ generated, shopifyProduct, localImages, existingProdu
   }
 
   let id = slugify(generated.id || shopifyProduct.handle);
-  if (!id || existingIds.has(id)) {
-    id = slugify(shopifyProduct.handle);
-  }
-  if (!id || existingIds.has(id)) {
-    id = `${id || 'wheelchair'}-${shopifyProduct.id}`;
-  }
+  if (!id || existingIds.has(id)) id = slugify(shopifyProduct.handle);
+  if (!id || existingIds.has(id)) id = `${id || 'wheelchair'}-${shopifyProduct.id}`;
 
   const category = categorySet.has(generated.category) ? generated.category : 'electric-power';
 
-  // Filter tags to valid slugs and enforce accurate price-bracket tag
   const filteredTags = (Array.isArray(generated.tags) ? generated.tags : [])
     .map(String)
     .filter((t) => tagSet.has(t) && !['under-1000', '1000-2500', 'over-2500'].includes(t));
@@ -429,6 +481,26 @@ function finalizeProduct({ generated, shopifyProduct, localImages, existingProdu
   };
 }
 
+function saveProductsSafely(productsList) {
+  const serialized = `${JSON.stringify(productsList, null, 2)}\n`;
+  // Round-trip parse guard to guarantee valid JSON before touching disk
+  const verified = JSON.parse(serialized);
+  if (!Array.isArray(verified) || verified.length === 0) {
+    throw new Error('Refusing to write empty or invalid products array.');
+  }
+  writeFileSync(PRODUCTS_FILE, serialized, 'utf8');
+}
+
+function buildPrSummaryTable(addedItems) {
+  const header = '| Model | Category | Price | Key Specs | AI Model | Affiliate Link |\n|---|---|---:|---|---|---|';
+  const rows = addedItems.map(({ product, modelUsed }) => {
+    const specsText = product.keySpecs.map((s) => `${s.label}: ${s.value}`).join(' · ');
+    const safeName = product.name.replace(/\|/g, '/');
+    return `| **${safeName}** (\`${product.id}\`) | \`${product.category}\` | $${product.price} | ${specsText} | \`${modelUsed}\` | [View on Mobility Dept](${product.affiliateUrl}) |`;
+  });
+  return `${header}\n${rows.join('\n')}`;
+}
+
 async function main() {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) {
@@ -437,72 +509,102 @@ async function main() {
     process.exit(1);
   }
 
-  const existingProducts = JSON.parse(readFileSync(PRODUCTS_FILE, 'utf8'));
+  let currentProducts = JSON.parse(readFileSync(PRODUCTS_FILE, 'utf8'));
   const validCategories = JSON.parse(readFileSync(CATEGORIES_FILE, 'utf8')).map((c) => c.slug);
   const validTags = JSON.parse(readFileSync(TAGS_FILE, 'utf8')).map((t) => t.slug);
 
-  console.log(`Loaded ${existingProducts.length} existing products. Scanning Mobility Department for 1 new wheelchair...`);
-  const candidate = await discoverNewProduct(existingProducts);
-  if (!candidate) {
-    console.log('No new qualifying wheelchair found. Exiting safely without changes.');
+  console.log(
+    `Loaded ${currentProducts.length} existing products. Scanning Mobility Department for up to ${MAX_PRODUCTS_PER_RUN} new wheelchairs...`,
+  );
+
+  const candidates = await discoverNewProducts(currentProducts, MAX_PRODUCTS_PER_RUN);
+  if (candidates.length === 0) {
+    console.log('No new qualifying wheelchairs found. Exiting safely without changes.');
     setGithubOutput('added', 'false');
     return;
   }
 
-  console.log(`Found candidate: "${candidate.title}" (handle: ${candidate.handle}, $${candidate.variants?.[0]?.price})`);
+  console.log(`Found ${candidates.length} candidate(s): ${candidates.map((c) => c.title).join(' | ')}`);
 
-  const { savedPublic, savedAbs } = await downloadImages(candidate.handle, candidate.images);
-  if (savedPublic.length === 0) {
-    console.error('[error] Could not download any product images. Exiting safely without modifying products.json.');
+  const addedItems = [];
+  const failedItems = [];
+
+  for (let idx = 0; idx < candidates.length; idx++) {
+    const candidate = candidates[idx];
+    console.log(`\n[${idx + 1}/${candidates.length}] Processing "${candidate.title}" ($${candidate.variants?.[0]?.price})...`);
+
+    if (idx > 0) {
+      console.log(`  Waiting ${API_DELAY_MS / 1000}s before next Gemini API call to respect rate limits...`);
+      await sleep(API_DELAY_MS);
+    }
+
+    const { savedPublic, savedAbs } = await downloadImages(candidate.handle, candidate.images);
+    if (savedPublic.length === 0) {
+      console.error(`  ✕ Skipping "${candidate.title}": could not download any product images.`);
+      failedItems.push({ title: candidate.title, reason: 'Image download failed' });
+      continue;
+    }
+
+    try {
+      const cleanDescription = stripHtml(candidate.body_html);
+      const extractedSpecs = extractSpecs(candidate.body_html);
+      const prompt = buildReviewPrompt({
+        shopifyProduct: candidate,
+        cleanDescription,
+        extractedSpecs,
+        validCategories,
+        validTags,
+      });
+
+      const { generated, modelUsed } = await generateReviewWithFallback({ apiKey, prompt });
+      const newProduct = finalizeProduct({
+        generated,
+        shopifyProduct: candidate,
+        localImages: savedPublic,
+        existingProducts: currentProducts,
+        validCategories,
+        validTags,
+      });
+
+      // Persist immediately after each successful product so partial progress is preserved safely
+      currentProducts = [...currentProducts, newProduct];
+      saveProductsSafely(currentProducts);
+
+      addedItems.push({ product: newProduct, modelUsed });
+      console.log(`  ✓ Saved "${newProduct.name}" (${newProduct.id}) using ${modelUsed}.`);
+    } catch (err) {
+      console.error(`  ✕ Failed for "${candidate.title}": ${err.message}`);
+      cleanupFiles(savedAbs);
+      failedItems.push({ title: candidate.title, reason: err.message });
+    }
+  }
+
+  if (addedItems.length === 0) {
+    console.error(`\n[error] All ${candidates.length} candidate(s) failed. No changes were written to products.json.`);
     setGithubOutput('added', 'false');
     process.exit(1);
   }
 
-  try {
-    const cleanDescription = stripHtml(candidate.body_html);
-    const extractedSpecs = extractSpecs(candidate.body_html);
+  const namesList = addedItems.map(({ product }) => product.name).join(', ');
+  const prTitle =
+    addedItems.length === 1
+      ? `New Wheelchair Review (1): ${namesList}`
+      : `New Wheelchair Reviews (${addedItems.length}): ${namesList}`;
+  const today = new Date().toISOString().slice(0, 10);
+  const branchName = `auto-review/${today}-${addedItems[0].product.id.slice(0, 24)}`;
+  const summaryTable = buildPrSummaryTable(addedItems);
 
-    console.log(`Generating English review with ${GEMINI_MODEL}...`);
-    const generated = await generateReviewWithGemini({
-      apiKey,
-      shopifyProduct: candidate,
-      cleanDescription,
-      extractedSpecs,
-      validCategories,
-      validTags,
-    });
-
-    const newProduct = finalizeProduct({
-      generated,
-      shopifyProduct: candidate,
-      localImages: savedPublic,
-      existingProducts,
-      validCategories,
-      validTags,
-    });
-
-    const updatedList = [...existingProducts, newProduct];
-    // Validate JSON serialization before writing
-    const serialized = `${JSON.stringify(updatedList, null, 2)}\n`;
-    JSON.parse(serialized);
-    writeFileSync(PRODUCTS_FILE, serialized, 'utf8');
-
-    console.log(`✓ Added "${newProduct.name}" (${newProduct.id}) to src/data/products.json.`);
-    console.log(`  Images: ${newProduct.images.join(', ')}`);
-    console.log(`  Affiliate URL: ${newProduct.affiliateUrl}`);
-
-    setGithubOutput('added', 'true');
-    setGithubOutput('product_id', newProduct.id);
-    setGithubOutput('product_name', newProduct.name);
-    setGithubOutput('product_price', String(newProduct.price));
-    setGithubOutput('product_category', newProduct.category);
-    setGithubOutput('affiliate_url', newProduct.affiliateUrl);
-  } catch (err) {
-    console.error(`[error] Failed to generate/save review: ${err.message}`);
-    cleanupFiles(savedAbs);
-    setGithubOutput('added', 'false');
-    process.exit(1);
+  console.log(`\n✓ Finished: ${addedItems.length}/${candidates.length} product(s) added to src/data/products.json.`);
+  if (failedItems.length > 0) {
+    console.warn(`  Note: ${failedItems.length} product(s) skipped due to errors (previously saved items remain intact).`);
   }
+
+  setGithubOutput('added', 'true');
+  setGithubOutput('count', String(addedItems.length));
+  setGithubOutput('product_names', namesList);
+  setGithubOutput('pr_title', prTitle);
+  setGithubOutput('branch_name', branchName);
+  setGithubOutput('pr_summary_table', summaryTable);
 }
 
 main().catch((err) => {

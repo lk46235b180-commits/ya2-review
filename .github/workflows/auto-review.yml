@@ -1,9 +1,9 @@
-name: Auto-Publish Wheelchair Review
+name: Auto-Publish Wheelchair Reviews
 
 on:
   schedule:
-    # Runs daily at 08:00 AM Vietnam time (UTC+7 = 01:00 UTC)
-    - cron: '0 1 * * *'
+    # Runs daily around 08:17 AM Vietnam time (UTC+7 = 01:17 UTC) to avoid top-of-hour queue delays
+    - cron: '17 1 * * *'
   workflow_dispatch:
 
 permissions:
@@ -27,7 +27,7 @@ jobs:
       - name: Install dependencies
         run: npm install --no-fund --no-audit
 
-      - name: Discover new wheelchair & generate review
+      - name: Discover new wheelchairs & generate reviews
         id: publish
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -43,22 +43,19 @@ jobs:
         if: steps.publish.outputs.added == 'true'
         uses: peter-evans/create-pull-request@v7
         with:
-          commit-message: "feat(review): add ${{ steps.publish.outputs.product_name }}"
-          branch: "auto-review/${{ steps.publish.outputs.product_id }}"
+          commit-message: "feat(reviews): add ${{ steps.publish.outputs.count }} wheelchair review(s) — ${{ steps.publish.outputs.product_names }}"
+          branch: "${{ steps.publish.outputs.branch_name }}"
           delete-branch: true
-          title: "New Wheelchair Review: ${{ steps.publish.outputs.product_name }}"
+          title: "${{ steps.publish.outputs.pr_title }}"
           body: |
-            Automated wheelchair review generated from **Mobility Department** + **Gemini 2.5 Flash**.
+            Automated wheelchair review batch generated from **Mobility Department** using Gemini API (with automatic model fallback).
 
-            ### Product Summary
-            - **Model:** ${{ steps.publish.outputs.product_name }}
-            - **Category:** `${{ steps.publish.outputs.product_category }}`
-            - **Price:** $${{ steps.publish.outputs.product_price }}
-            - **Affiliate URL:** ${{ steps.publish.outputs.affiliate_url }}
+            ### New Reviews Summary (${{ steps.publish.outputs.count }})
+            ${{ steps.publish.outputs.pr_summary_table }}
 
             ### Pre-Merge Checklist
             - [x] Real product images downloaded to `public/images/products/`
-            - [x] `affiliateUrl` includes `?aff=340`
+            - [x] Every `affiliateUrl` includes `?aff=340`
             - [x] `npm run build` passed with 0 errors
             - [ ] Editorial review & click **Merge pull request** to publish
           labels: |
