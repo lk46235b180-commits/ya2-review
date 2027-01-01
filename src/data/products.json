@@ -1370,5 +1370,162 @@
       "url": "https://mobilitydepartment.com/products/matrix-carbon-fiber-wheelchair?aff=340"
     },
     "updatedAt": "2026-12-31"
+  },
+  {
+    "id": "comfygo-majestic-iq-8000",
+    "modelCode": "MAJESTIC IQ-8000",
+    "name": "ComfyGo MAJESTIC IQ-8000 Electric Wheelchair",
+    "brand": "ComfyGo",
+    "category": "electric-power",
+    "image": "/images/products/majestic-iq-8000-remote-controlled-electric-wheelchair-1.jpg",
+    "images": [
+      "/images/products/majestic-iq-8000-remote-controlled-electric-wheelchair-1.jpg",
+      "/images/products/majestic-iq-8000-remote-controlled-electric-wheelchair-2.jpg"
+    ],
+    "imageAlt": "ComfyGo MAJESTIC IQ-8000 foldable remote-controlled electric wheelchair with headrest and solid tires",
+    "price": 1699,
+    "rating": 8.8,
+    "badge": "Best Travel Power Chair",
+    "summary": "The ComfyGo MAJESTIC IQ-8000 is a folding power wheelchair built with an aircraft-grade aluminum frame and dual 250W motors for everyday errands and travel. It offers two seat widths (17.5 or 20 inches), a reclining backrest with headrest, and a memory foam seat with cooling gel inserts.\n\nWith a 49-pound frame weight without the battery and a standard 12Ah lithium-ion battery that is airline and cruise approved, it balances portable storage with up to a 330-pound weight capacity. Caregivers and users also benefit from an included wireless remote control and a 360-degree joystick.",
+    "bestFor": "Frequent travelers and daily users seeking a customizable, folding power wheelchair with remote control operation and an airline-approved battery option.",
+    "pros": [
+      "Folds compactly and weighs 49 lbs without the 6-lb battery for easier trunk loading",
+      "Includes both a 360-degree smart joystick and a wireless remote control for caregiver assistance",
+      "Standard 12Ah lithium-ion battery is airline and cruise approved, with an optional 20Ah upgrade for longer trips",
+      "Reclining backrest, headrest, and gel-infused memory foam seat add support for extended sitting"
+    ],
+    "cons": [
+      "Turning radius of up to 47 inches is wider than compact indoor-focused power chairs",
+      "Optional 20Ah battery for extended range is not approved for airline or cruise travel"
+    ],
+    "notFor": [
+      "Users needing a tight indoor turning radius in narrow hallways or small bathrooms",
+      "Individuals requiring a bariatric weight capacity above 330 lbs"
+    ],
+    "keySpecs": [
+      {
+        "label": "Weight",
+        "value": "55 lbs (w/ battery)",
+        "numericValue": 55,
+        "unitType": "weight"
+      },
+      {
+        "label": "Capacity",
+        "value": "330 lbs",
+        "numericValue": 330,
+        "unitType": "weight"
+      },
+      {
+        "label": "Range",
+        "value": "Up to 13+ mi (12Ah)",
+        "numericValue": 13,
+        "unitType": "distance"
+      }
+    ],
+    "specs": {
+      "weightLbs": 55,
+      "capacityLbs": 330,
+      "rangeMiles": 13,
+      "seatWidthIn": 17.5,
+      "foldedWidthIn": 14,
+      "turningRadiusIn": 47,
+      "motor": "DC 24V 250W x 2 (500W total)",
+      "battery": "12Ah or 20Ah Li-ion (6 lbs)",
+      "frame": "Aircraft-grade aluminum",
+      "unfoldedDims": "38\" x 23.5\" x 37\" (17.5\" seat) / 38.5\" x 26\" x 38\" (20\" seat)",
+      "foldedDims": "23.5\" x 14\" x 30\" (17.5\" seat) / 26\" x 14.5\" x 30\" (20\" seat)",
+      "wheels": "8\" solid front / 12\" solid rear"
+    },
+    "tags": [
+      "1000-2500",
+      "airline-approved",
+      "all-day-comfort",
+      "caregiver-friendly"
+    ],
+    "affiliateUrl": "https://mobilitydepartment.com/products/majestic-iq-8000-remote-controlled-electric-wheelchair?aff=340",
+    "affiliate": {
+      "merchant": "Mobility Department",
+      "url": "https://mobilitydepartment.com/products/majestic-iq-8000-remote-controlled-electric-wheelchair?aff=340"
+    },
+    "updatedAt": "2027-01-01"
+  },
+  {
+    "id": "eagle-hd-power-wheelchair",
+    "modelCode": "EHDDM-1",
+    "name": "Eagle HD 400 lb Folding Power Wheelchair",
+    "brand": "Discover Your Mobility",
+    "category": "heavy-duty-bariatric",
+    "image": "/images/products/eagle-hd-power-wheelchair-1.jpg",
+    "images": [
+      "/images/products/eagle-hd-power-wheelchair-1.jpg",
+      "/images/products/eagle-hd-power-wheelchair-2.png"
+    ],
+    "imageAlt": "Discover Your Mobility Eagle HD 400 lb heavy-duty folding power wheelchair",
+    "price": 2787,
+    "rating": 8.9,
+    "badge": "Best Heavy-Duty Folder",
+    "summary": "Built from industrial-grade #7003 aircraft aluminum, the Eagle HD pairs a 400 lb weight capacity with a foldable frame that weighs 50 lbs without batteries (58 lbs with both battery packs installed). Powered by dual 250W brushless DC motors and two 24V 6Ah lithium-ion batteries, it reaches a 3.75 mph top speed, climbs grades up to 12 degrees, and carries a rated driving range of 22 miles.\n\nDesigned for convenience and comfort, it folds down to 23\" x 13\" x 31\", features Dura-Shock suspension with 12.5-inch rear tires, and includes a left- or right-mountable Sensi-Touch joystick alongside flip-up armrests and a freewheel mode for manual pushing.",
+    "bestFor": "Buyers needing a 400 lb bariatric weight capacity in a folding power wheelchair capable of handling outdoor terrain, inclines, and daily travel.",
+    "pros": [
+      "Supports up to 400 lbs while weighing 50 lbs without batteries (58 lbs with both installed)",
+      "Dual 250W brushless motors and 12.5-inch rear tires handle grades up to 12 degrees",
+      "Compact 23\" x 13\" x 31\" fold with two included 6Ah lithium-ion batteries for a 22-mile rated range",
+      "Flip-up armrests, swappable left/right joystick, freewheel mode, and 14 included accessories"
+    ],
+    "cons": [
+      "At $2,787 and 58 lbs with batteries, it requires a higher budget and moderate lifting strength for vehicle loading",
+      "32-inch turning radius and 3.75 mph top speed are better suited to open areas than very tight indoor spaces"
+    ],
+    "notFor": [
+      "Shoppers seeking a budget-friendly power wheelchair under $2,500",
+      "Caregivers or travelers who require an ultra-lightweight chair under 35 lbs for frequent solo lifting"
+    ],
+    "keySpecs": [
+      {
+        "label": "Weight",
+        "value": "58 lbs (w/ batteries)",
+        "numericValue": 58,
+        "unitType": "weight"
+      },
+      {
+        "label": "Capacity",
+        "value": "400 lbs",
+        "numericValue": 400,
+        "unitType": "weight"
+      },
+      {
+        "label": "Range",
+        "value": "22 mi",
+        "numericValue": 22,
+        "unitType": "distance"
+      }
+    ],
+    "specs": {
+      "weightLbs": 58,
+      "capacityLbs": 400,
+      "rangeMiles": 22,
+      "seatWidthIn": 19,
+      "foldedWidthIn": 13,
+      "turningRadiusIn": 32,
+      "motor": "Dual 250W brushless DC motors",
+      "battery": "Dual 24V 6Ah Lithium-Ion (144 Wh)",
+      "frame": "#7003 aircraft-grade aluminum alloy",
+      "unfoldedDims": "34\" x 24\" x 36\" (L x W x H)",
+      "foldedDims": "23\" x 13\" x 31\" (L x W x H)",
+      "wheels": "7\" x 1.77\" front PU casters, 12.5\" x 2.25\" rear tires"
+    },
+    "tags": [
+      "over-2500",
+      "bariatric-400-plus",
+      "outdoor-all-terrain",
+      "all-day-comfort",
+      "caregiver-friendly"
+    ],
+    "affiliateUrl": "https://mobilitydepartment.com/products/eagle-hd-power-wheelchair?aff=340",
+    "affiliate": {
+      "merchant": "Mobility Department",
+      "url": "https://mobilitydepartment.com/products/eagle-hd-power-wheelchair?aff=340"
+    },
+    "updatedAt": "2027-01-01"
   }
 ]
