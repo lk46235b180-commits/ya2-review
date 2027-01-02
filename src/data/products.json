@@ -1527,5 +1527,162 @@
       "url": "https://mobilitydepartment.com/products/eagle-hd-power-wheelchair?aff=340"
     },
     "updatedAt": "2027-01-01"
+  },
+  {
+    "id": "electra-7-hd-wheelchair",
+    "modelCode": "ELETRA7DMM-1",
+    "name": "Electra 7 HD Heavy Duty Folding Electric Wheelchair",
+    "brand": "Discover Your Mobility",
+    "category": "heavy-duty-bariatric",
+    "image": "/images/products/electra-7-hd-wheelchair-1.jpg",
+    "images": [
+      "/images/products/electra-7-hd-wheelchair-1.jpg",
+      "/images/products/electra-7-hd-wheelchair-2.png"
+    ],
+    "imageAlt": "Discover Your Mobility Electra 7 HD folding heavy-duty electric wheelchair with wide seat and rear-wheel drive tires",
+    "price": 2987,
+    "rating": 8.8,
+    "badge": "Best Heavy-Duty Folding",
+    "summary": "The Electra 7 HD pairs a 400 lb weight capacity with a folding aircraft-quality aluminum alloy frame and dual 250W brushless DC motors. Equipped with a 21-inch seat (expandable to 24 inches with an optional kit) and two lithium batteries delivering up to 28 miles of driving range, it handles both indoor travel and uneven outdoor paths.\n\nIt comes bundled with practical accessories including home and car chargers, a cup holder, cane holder, arm bag, umbrella with clamp, safety flag, and weather cover. While the 58 lb operating weight is substantial for manual lifting into a trunk, its 23 x 13 x 31 inch folded footprint and airline approval make it adaptable for frequent travelers.",
+    "bestFor": "Larger riders needing a 400 lb capacity folding power chair with extended battery range and travel-ready accessories.",
+    "pros": [
+      "High 400 lb weight capacity with a wide 21-inch seat expandable up to 24 inches",
+      "Long 28-mile driving range powered by two 24V 6Ah lithium batteries and dual 250W motors",
+      "Folds compactly to 23 x 13 x 31 inches and is approved for airline and public transport",
+      "Generous accessory bundle included at no extra cost, including car and home chargers"
+    ],
+    "cons": [
+      "Weighs 58 lbs with both batteries installed (50 lbs without), which can be heavy for one person to lift",
+      "Limited warranty excludes labor, installation, and wear items such as tires, brakes, and upholstery"
+    ],
+    "notFor": [
+      "Buyers seeking an ultra-lightweight power chair under 40 lbs for effortless solo trunk loading",
+      "Users who prioritize high top speeds over 3.75 mph or require tight sub-25-inch indoor turning radii"
+    ],
+    "keySpecs": [
+      {
+        "label": "Weight",
+        "value": "58 lbs",
+        "numericValue": 58,
+        "unitType": "weight"
+      },
+      {
+        "label": "Capacity",
+        "value": "400 lbs",
+        "numericValue": 400,
+        "unitType": "weight"
+      },
+      {
+        "label": "Range",
+        "value": "28 mi",
+        "numericValue": 28,
+        "unitType": "distance"
+      }
+    ],
+    "specs": {
+      "weightLbs": 58,
+      "capacityLbs": 400,
+      "rangeMiles": 28,
+      "seatWidthIn": 21,
+      "foldedWidthIn": 13,
+      "turningRadiusIn": 32,
+      "motor": "Dual 250W brushless DC motors (24V)",
+      "battery": "Two 24V 6Ah lithium batteries (144 Wh)",
+      "frame": "Aircraft-quality aluminum alloy",
+      "unfoldedDims": "34\" L x 24\" W x 36\" H",
+      "foldedDims": "23\" L x 13\" W x 31\" H",
+      "wheels": "7\" x 1.77\" solid front casters; 12.5\" x 2.25\" solid rear tires",
+      "warranty": "1 year on replacement/spare parts; 6 months on batteries (excludes labor and wear items)"
+    },
+    "tags": [
+      "over-2500",
+      "bariatric-400-plus",
+      "airline-approved",
+      "outdoor-all-terrain"
+    ],
+    "affiliateUrl": "https://mobilitydepartment.com/products/electra-7-hd-wheelchair?aff=340",
+    "affiliate": {
+      "merchant": "Mobility Department",
+      "url": "https://mobilitydepartment.com/products/electra-7-hd-wheelchair?aff=340"
+    },
+    "updatedAt": "2027-01-02"
+  },
+  {
+    "id": "majestic-iq-9000-electric-wheelchair",
+    "modelCode": "newmajestic9",
+    "name": "MAJESTIC IQ-9000 Long Range Electric Wheelchair With Auto Recline",
+    "brand": "ComfyGo",
+    "category": "electric-power",
+    "image": "/images/products/majestic-iq-9000-long-range-electric-wheelchair-with-auto-re-1.jpg",
+    "images": [
+      "/images/products/majestic-iq-9000-long-range-electric-wheelchair-with-auto-re-1.jpg",
+      "/images/products/majestic-iq-9000-long-range-electric-wheelchair-with-auto-re-2.jpg"
+    ],
+    "imageAlt": "ComfyGo MAJESTIC IQ-9000 Long Range Electric Wheelchair in black with smart joystick",
+    "price": 2249,
+    "rating": 8.8,
+    "badge": "Advanced Auto-Recline",
+    "summary": "The MAJESTIC IQ-9000 combines a foldable aircraft-grade aluminum frame with an auto-recline feature that adjusts up to 55 degrees for enhanced seating comfort.\n\nEquipped with dual 220W motors and a long-range battery system, it delivers up to 19 miles of travel on a single charge while supporting up to 330 lbs.",
+    "bestFor": "Active users seeking an upgraded power wheelchair with long travel range and automated recline comfort.",
+    "pros": [
+      "Auto-recline functionality up to 55 degrees",
+      "Impressive maximum travel range of up to 19 miles",
+      "Folds compactly for convenient trunk storage",
+      "Supports up to 330 lbs capacity depending on seat selection"
+    ],
+    "cons": [
+      "Weighs 52 lbs without batteries, making it heavier to lift unassisted",
+      "Turning radius requires up to 47 inches of clearance"
+    ],
+    "notFor": [
+      "Users needing an ultra-lightweight manual travel chair",
+      "Environments with extremely narrow indoor navigation spaces"
+    ],
+    "keySpecs": [
+      {
+        "label": "Weight",
+        "value": "52 lbs",
+        "numericValue": 52,
+        "unitType": "weight"
+      },
+      {
+        "label": "Capacity",
+        "value": "330 lbs",
+        "numericValue": 330,
+        "unitType": "weight"
+      },
+      {
+        "label": "Range",
+        "value": "19 mi",
+        "numericValue": 19,
+        "unitType": "distance"
+      }
+    ],
+    "specs": {
+      "weightLbs": 52,
+      "capacityLbs": 330,
+      "rangeMiles": 19,
+      "seatWidthIn": 17.5,
+      "foldedWidthIn": 23.5,
+      "turningRadiusIn": 47,
+      "motor": "DC 24V / 220W X2",
+      "battery": "7.5AH Li-ion x 2pcs / 20 AH Li-ion",
+      "frame": "Aircraft-grade aluminum",
+      "unfoldedDims": "38.5” x 23.5” x 37.5”",
+      "foldedDims": "31.5“ x 23.5” x 16”",
+      "wheels": "Front 8 inch, Rear 12 inch",
+      "warranty": "3-year frame, 1-year motor, 1-year battery, 1-year electronic parts"
+    },
+    "tags": [
+      "1000-2500",
+      "all-day-comfort",
+      "outdoor-all-terrain"
+    ],
+    "affiliateUrl": "https://mobilitydepartment.com/products/majestic-iq-9000-long-range-electric-wheelchair-with-auto-recline?aff=340",
+    "affiliate": {
+      "merchant": "Mobility Department",
+      "url": "https://mobilitydepartment.com/products/majestic-iq-9000-long-range-electric-wheelchair-with-auto-recline?aff=340"
+    },
+    "updatedAt": "2027-01-02"
   }
 ]
